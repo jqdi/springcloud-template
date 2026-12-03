@@ -1,18 +1,23 @@
 package com.company.adminapi.controller;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 
+import cn.hutool.core.util.StrUtil;
 import com.company.adminapi.feign.client.UserInfoFeign;
 import com.company.adminapi.feign.client.UserOauthFeign;
+import com.company.adminapi.req.AssignUserReq;
 import com.company.framework.globalresponse.ExceptionUtil;
 import com.company.framework.util.RegexUtil;
 import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
 import com.company.user.api.request.UserInfoReq;
+import com.company.user.api.request.UserOauthReq;
 import com.company.user.api.response.UserInfoResp;
 import com.company.user.api.response.UserOauthResp;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,7 +44,7 @@ import com.company.token.accesscontrol.annotation.RequireLogin;
 
 @RequireLogin
 @RestController
-@RequestMapping("/sysUser")
+@RequestMapping("/user")
 public class UserController {
 
 	@Autowired
@@ -74,60 +79,166 @@ public class UserController {
 	@OperationLog(title = "分配用户", businessType = BusinessType.INSERT)
 	@RequirePermissions("system:sysUser:save")
 	@PostMapping("/assignUser")
-	public Boolean assignUser(@RequestBody SysUserReq sysUserReq) {
-//		sysUserFeign.save(sysUserReq);
-
-        String email = sysUserReq.getEmail();
-        String phonenumber = sysUserReq.getPhonenumber();
-        String account = sysUserReq.getAccount();
-        if (!RegexUtil.checkEmail(email)) {
-            ExceptionUtil.throwException("邮箱格式错误");
+	public Boolean assignUser(@RequestBody AssignUserReq assignUserReq) {
+        String mobile = assignUserReq.getMobile();
+        String email = assignUserReq.getEmail();
+        String username = assignUserReq.getAccount();
+        if(StrUtil.isAllBlank(mobile, email, username)) {
+            ExceptionUtil.throwException("手机号、邮箱、用户名不能全为空");
         }
 
-        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, email);
-        if (userOauthResp != null && userOauthResp.getUserId() != null) {
-            ExceptionUtil.throwException("邮箱已注册，可以直接登录！");
+        Set<Integer> userIdSet = new HashSet<>();
+
+        UserOauthResp userOauthRespMobile = null;
+        if (StrUtil.isNotBlank(mobile)) {
+            userOauthRespMobile = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, mobile);
+            if (userOauthRespMobile != null) {
+                userIdSet.add(userOauthRespMobile.getUserId());
+            }
         }
 
-//        String password = sysUserReq.getPassword();
-        UserInfoReq userInfoReq = new UserInfoReq();
-        userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
-        userInfoReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
-        userInfoReq.setIdentifier(email);
-        userInfoReq.setCertificate(regByEmailReq.getCode());
-        userInfoReq.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
-//		userInfoReq.setAvatar(null);
-//		userInfoReq.setNickname(null);
-        UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
-
-        UserInfoReq userInfoReq = new UserInfoReq();
-        userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
-        userInfoReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
-        userInfoReq.setIdentifier(sysUserReq.getAccount());
-        // userInfoReq.setCertificate(certificate);
-        userInfoReq.setNickname(sysUserReq.getNickname());
-        userInfoReq.setAvatar(sysUserReq.getAvatar());
-
-        UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
-        if (userInfoResp == null) {
-            return null;
+        UserOauthResp userOauthRespEmail = null;
+        if (StrUtil.isNotBlank(email)) {
+            userOauthRespEmail = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, email);
+            if (userOauthRespEmail != null) {
+                userIdSet.add(userOauthRespEmail.getUserId());
+            }
         }
-        Integer id = userInfoResp.getId();
-        if (id == null) {
-            return null;
-        }
-//        return String.valueOf(id);
 
-		SysUserResp sysUserResp = sysUserFeign.getByAccount(sysUserReq.getAccount());
+        UserOauthResp userOauthRespUsername = null;
+        if (StrUtil.isNotBlank(username)) {
+            userOauthRespUsername = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.USERNAME, username);
+            if (userOauthRespUsername != null) {
+                userIdSet.add(userOauthRespUsername.getUserId());
+            }
+        }
+
+        // 如果有多个用户ID，那么这多个用户ID必须一致，否则报错
+        if (userIdSet.size() > 1) {
+            ExceptionUtil.throwException("手机号、邮箱、用户名不匹配");
+        }
+
+        // 只要有1个能查到用户ID，就使用这个用户ID
+        Integer userId = null;
+        if (userIdSet.size() == 1) {
+            userId = userIdSet.iterator().next();
+        }
+
+        // 如果有用户ID，就使用这个用户ID
+        if (userId != null) {
+            // 判断该用户是否已经有‘管理端’客户端类型
+            if (true) {
+                ExceptionUtil.throwException("用户已分配");
+            }
+            // 将查不到这个用户ID的信息绑定到该用户ID
+            if (StrUtil.isNotBlank(mobile) && userOauthRespMobile == null) {
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
+                userOauthReq.setIdentifier(mobile);
+                userOauthFeign.bindOauth(userOauthReq);
+            }
+            if (StrUtil.isNotBlank(email) && userOauthRespEmail == null) {
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
+                userOauthReq.setIdentifier(email);
+                userOauthFeign.bindOauth(userOauthReq);
+            }
+            if (StrUtil.isNotBlank(username) && userOauthRespUsername == null) {
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.USERNAME);
+                userOauthReq.setIdentifier(username);
+                userOauthFeign.bindOauth(userOauthReq);
+            }
+            return true;
+        }
+
+        // 需要建新用户
+        if (StrUtil.isNotBlank(mobile)) {
+            userId = findOrCreateUserIdByMobile(mobile);
+
+            if (StrUtil.isNotBlank(email)) {
+                UserOauthReq userOauthReqEmail = new UserOauthReq();
+                userOauthReqEmail.setUserId(userId);
+                userOauthReqEmail.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
+                userOauthReqEmail.setIdentifier(email);
+                userOauthFeign.bindOauth(userOauthReqEmail);
+            }
+
+            if (StrUtil.isNotBlank(username)) {
+                UserOauthReq userOauthReqUsername = new UserOauthReq();
+                userOauthReqUsername.setUserId(userId);
+                userOauthReqUsername.setIdentityType(UserOauthEnum.IdentityType.USERNAME);
+                userOauthReqUsername.setIdentifier(username);
+                userOauthFeign.bindOauth(userOauthReqUsername);
+            }
+        }
+
+        if (StrUtil.isNotBlank(email)) {
+            userId = findOrCreateUserIdByEmail(email);
+
+            if (StrUtil.isNotBlank(username)) {
+                UserOauthReq userOauthReqUsername = new UserOauthReq();
+                userOauthReqUsername.setUserId(userId);
+                userOauthReqUsername.setIdentityType(UserOauthEnum.IdentityType.USERNAME);
+                userOauthReqUsername.setIdentifier(username);
+                userOauthFeign.bindOauth(userOauthReqUsername);
+            }
+        }
+
+        userId = findOrCreateUserIdByUsername(username);
+
+//		SysUserResp sysUserResp = sysUserFeign.getByAccount(sysUserReq.getAccount());
 		SaveNewPasswordReq req = new SaveNewPasswordReq();
-		req.setSysUserId(sysUserResp.getId());
+		req.setSysUserId(userId);
 		// todo: 设置高复杂度密码，并邮件发送
-		req.setPassword("12345678");
+		req.setPassword(assignUserReq.getPassword());
 		sysUserPasswordFeign.saveNewPassword(req);
 		return true;
 	}
 
-	@OperationLog(title = "用户信息更新", businessType = BusinessType.UPDATE)
+    private Integer findOrCreateUserIdByMobile(String mobile) {
+        if (!RegexUtil.checkMobile(mobile)) {
+            ExceptionUtil.throwException("手机号格式错误");
+        }
+        UserInfoReq userInfoReq = new UserInfoReq();
+        userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
+        userInfoReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
+        userInfoReq.setIdentifier(mobile);
+        userInfoReq.setCertificate(null);
+        UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
+        return userInfoResp.getId();
+    }
+
+    private Integer findOrCreateUserIdByEmail(String email) {
+        if (!RegexUtil.checkEmail(email)) {
+            ExceptionUtil.throwException("邮箱格式错误");
+        }
+        UserInfoReq userInfoReq = new UserInfoReq();
+        userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
+        userInfoReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
+        userInfoReq.setIdentifier(email);
+        userInfoReq.setCertificate(null);
+        UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
+        return userInfoResp.getId();
+    }
+
+    private Integer findOrCreateUserIdByUsername(String username) {
+        if (!RegexUtil.checkUsername(username)) {
+            ExceptionUtil.throwException("用户名格式错误");
+        }
+        UserInfoReq userInfoReq = new UserInfoReq();
+        userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
+        userInfoReq.setIdentityType(UserOauthEnum.IdentityType.USERNAME);
+        userInfoReq.setIdentifier(username);
+        userInfoReq.setCertificate(null);
+        UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
+        return userInfoResp.getId();
+    }
+
+    @OperationLog(title = "用户信息更新", businessType = BusinessType.UPDATE)
 	@RequirePermissions("system:sysUser:update")
 	@PostMapping("/update")
 	public Boolean update(@RequestBody SysUserReq sysUserReq) {
