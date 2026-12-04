@@ -96,12 +96,12 @@ public class UserInfoController implements UserInfoApi {
             userOauth = new UserOauth().setUserId(userInfo.getId()).setIdentityType(identityType.getCode())
                 .setIdentifier(identifier).setCertificate(userInfoReq.getCertificate());
             userOauthMapper.insert(userOauth);
-            if (StringUtils.isNotBlank(userInfoReq.getPassword())) {
-                UserOauth userOauthPassword =
-                    new UserOauth().setUserId(userInfo.getId()).setIdentityType(UserOauthEnum.IdentityType.PASSWORD.getCode())
-                        .setIdentifier(userInfo.getId().toString()).setCertificate(userInfoReq.getPassword());
-                userOauthMapper.insert(userOauthPassword);
-            }
+//            if (StringUtils.isNotBlank(userInfoReq.getPassword())) {
+//                UserOauth userOauthPassword =
+//                    new UserOauth().setUserId(userInfo.getId()).setIdentityType(UserOauthEnum.IdentityType.PASSWORD.getCode())
+//                        .setIdentifier(userInfo.getId().toString()).setCertificate(userInfoReq.getPassword());
+//                userOauthMapper.insert(userOauthPassword);
+//            }
 
             // 发布注册事件
             Map<String, Object> params = Maps.newHashMap();

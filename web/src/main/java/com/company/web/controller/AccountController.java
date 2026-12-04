@@ -9,6 +9,7 @@ import javax.validation.constraints.NotBlank;
 
 import com.company.framework.context.SpringContextUtil;
 import com.company.user.api.enums.UserClientEnum;
+import com.company.user.api.request.UserOauthReq;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -117,11 +118,18 @@ public class AccountController {
 		userInfoReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
 		userInfoReq.setIdentifier(email);
 		userInfoReq.setCertificate(regByEmailReq.getCode());
-		userInfoReq.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
+//		userInfoReq.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
 //		userInfoReq.setAvatar(null);
 //		userInfoReq.setNickname(null);
 		UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
 		log.info("userId:{}", userInfoResp.getId());
+
+        UserOauthReq userOauthReq = new UserOauthReq();
+        userOauthReq.setUserId(userInfoResp.getId());
+        userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+        userOauthReq.setIdentifier(String.valueOf(userInfoResp.getId()));
+        userOauthReq.setCertificate(PassWordUtil.md5(regByEmailReq.getPassword()));
+        userOauthFeign.bindOauth(userOauthReq);
 
 		return Collections.singletonMap("value", "注册成功");
 	}
@@ -167,11 +175,18 @@ public class AccountController {
 		userInfoReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
 		userInfoReq.setIdentifier(identifier);
 		userInfoReq.setCertificate(regByMobileReq.getCode());
-		userInfoReq.setPassword(PassWordUtil.md5(regByMobileReq.getPassword()));
+//		userInfoReq.setPassword(PassWordUtil.md5(regByMobileReq.getPassword()));
 //		userInfoReq.setAvatar(null);
 //		userInfoReq.setNickname(null);
 		UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
 		log.info("userId:{}", userInfoResp.getId());
+
+        UserOauthReq userOauthReq = new UserOauthReq();
+        userOauthReq.setUserId(userInfoResp.getId());
+        userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+        userOauthReq.setIdentifier(String.valueOf(userInfoResp.getId()));
+        userOauthReq.setCertificate(PassWordUtil.md5(regByMobileReq.getPassword()));
+        userOauthFeign.bindOauth(userOauthReq);
 
 		return Collections.singletonMap("value", "注册成功");
 	}

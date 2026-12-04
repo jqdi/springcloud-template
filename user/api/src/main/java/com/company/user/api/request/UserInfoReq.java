@@ -22,7 +22,7 @@ public class UserInfoReq {
 	private String identifier;
 
 	private String certificate;
-	private String password;
+//	private String password;
 
 	private String nickname;
 	private String avatar;

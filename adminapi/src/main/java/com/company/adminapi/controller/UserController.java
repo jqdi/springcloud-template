@@ -85,6 +85,7 @@ public class UserController {
         String username = assignUserReq.getAccount();
         if(StrUtil.isAllBlank(mobile, email, username)) {
             ExceptionUtil.throwException("手机号、邮箱、用户名不能全为空");
+            return false;
         }
 
         Set<Integer> userIdSet = new HashSet<>();
@@ -116,6 +117,7 @@ public class UserController {
         // 如果有多个用户ID，那么这多个用户ID必须一致，否则报错
         if (userIdSet.size() > 1) {
             ExceptionUtil.throwException("手机号、邮箱、用户名不匹配");
+            return false;
         }
 
         // 只要有1个能查到用户ID，就使用这个用户ID
@@ -124,11 +126,13 @@ public class UserController {
             userId = userIdSet.iterator().next();
         }
 
+        String password = assignUserReq.getPassword();
         // 如果有用户ID，就使用这个用户ID
         if (userId != null) {
             // 判断该用户是否已经有‘管理端’客户端类型
             if (true) {
                 ExceptionUtil.throwException("用户已分配");
+                return false;
             }
             // 将查不到这个用户ID的信息绑定到该用户ID
             if (StrUtil.isNotBlank(mobile) && userOauthRespMobile == null) {
@@ -152,13 +156,29 @@ public class UserController {
                 userOauthReq.setIdentifier(username);
                 userOauthFeign.bindOauth(userOauthReq);
             }
+            if (StrUtil.isNotBlank(password)) {
+                // 密码只有1个，可以记录到userOauth（二选一）
+                /*
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+                userOauthReq.setIdentifier(String.valueOf(userId));
+                userOauthReq.setCertificate(password);
+                userOauthFeign.bindOauth(userOauthReq);
+                */
+
+                // 密码会过期，单独设计表存储（二选一）
+                SaveNewPasswordReq req = new SaveNewPasswordReq();
+                req.setSysUserId(userId);
+                req.setPassword(assignUserReq.getPassword());
+                sysUserPasswordFeign.saveNewPassword(req);
+            }
             return true;
         }
 
         // 需要建新用户
         if (StrUtil.isNotBlank(mobile)) {
             userId = findOrCreateUserIdByMobile(mobile);
-
             if (StrUtil.isNotBlank(email)) {
                 UserOauthReq userOauthReqEmail = new UserOauthReq();
                 userOauthReqEmail.setUserId(userId);
@@ -166,7 +186,6 @@ public class UserController {
                 userOauthReqEmail.setIdentifier(email);
                 userOauthFeign.bindOauth(userOauthReqEmail);
             }
-
             if (StrUtil.isNotBlank(username)) {
                 UserOauthReq userOauthReqUsername = new UserOauthReq();
                 userOauthReqUsername.setUserId(userId);
@@ -174,11 +193,28 @@ public class UserController {
                 userOauthReqUsername.setIdentifier(username);
                 userOauthFeign.bindOauth(userOauthReqUsername);
             }
+            if (StrUtil.isNotBlank(password)) {
+                // 密码只有1个，可以记录到userOauth（二选一）
+                /*
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+                userOauthReq.setIdentifier(String.valueOf(userId));
+                userOauthReq.setCertificate(password);
+                userOauthFeign.bindOauth(userOauthReq);
+                */
+
+                // 密码会过期，单独设计表存储（二选一）
+                SaveNewPasswordReq req = new SaveNewPasswordReq();
+                req.setSysUserId(userId);
+                req.setPassword(assignUserReq.getPassword());
+                sysUserPasswordFeign.saveNewPassword(req);
+            }
+            return true;
         }
 
         if (StrUtil.isNotBlank(email)) {
             userId = findOrCreateUserIdByEmail(email);
-
             if (StrUtil.isNotBlank(username)) {
                 UserOauthReq userOauthReqUsername = new UserOauthReq();
                 userOauthReqUsername.setUserId(userId);
@@ -186,17 +222,49 @@ public class UserController {
                 userOauthReqUsername.setIdentifier(username);
                 userOauthFeign.bindOauth(userOauthReqUsername);
             }
+            if (StrUtil.isNotBlank(password)) {
+                // 密码只有1个，可以记录到userOauth（二选一）
+                /*
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+                userOauthReq.setIdentifier(String.valueOf(userId));
+                userOauthReq.setCertificate(password);
+                userOauthFeign.bindOauth(userOauthReq);
+                */
+
+                // 密码会过期，单独设计表存储（二选一）
+                SaveNewPasswordReq req = new SaveNewPasswordReq();
+                req.setSysUserId(userId);
+                req.setPassword(assignUserReq.getPassword());
+                sysUserPasswordFeign.saveNewPassword(req);
+            }
+            return true;
         }
 
-        userId = findOrCreateUserIdByUsername(username);
+        if (StrUtil.isNotBlank(username)) {
+            userId = findOrCreateUserIdByUsername(username);
+            if (StrUtil.isNotBlank(password)) {
+                // 密码只有1个，可以记录到userOauth（二选一）
+                /*
+                UserOauthReq userOauthReq = new UserOauthReq();
+                userOauthReq.setUserId(userId);
+                userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+                userOauthReq.setIdentifier(String.valueOf(userId));
+                userOauthReq.setCertificate(password);
+                userOauthFeign.bindOauth(userOauthReq);
+                */
 
-//		SysUserResp sysUserResp = sysUserFeign.getByAccount(sysUserReq.getAccount());
-		SaveNewPasswordReq req = new SaveNewPasswordReq();
-		req.setSysUserId(userId);
-		// todo: 设置高复杂度密码，并邮件发送
-		req.setPassword(assignUserReq.getPassword());
-		sysUserPasswordFeign.saveNewPassword(req);
-		return true;
+                // 密码会过期，单独设计表存储（二选一）
+                SaveNewPasswordReq req = new SaveNewPasswordReq();
+                req.setSysUserId(userId);
+                req.setPassword(assignUserReq.getPassword());
+                sysUserPasswordFeign.saveNewPassword(req);
+            }
+            return true;
+        }
+        // 没有手机号、邮箱、用户名，正常逻辑到不了这里
+		return false;
 	}
 
     private Integer findOrCreateUserIdByMobile(String mobile) {
@@ -207,7 +275,6 @@ public class UserController {
         userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
         userInfoReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
         userInfoReq.setIdentifier(mobile);
-        userInfoReq.setCertificate(null);
         UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
         return userInfoResp.getId();
     }
@@ -220,7 +287,6 @@ public class UserController {
         userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
         userInfoReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
         userInfoReq.setIdentifier(email);
-        userInfoReq.setCertificate(null);
         UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
         return userInfoResp.getId();
     }
@@ -233,7 +299,6 @@ public class UserController {
         userInfoReq.setClientType(UserClientEnum.ClientType.MANAGE);
         userInfoReq.setIdentityType(UserOauthEnum.IdentityType.USERNAME);
         userInfoReq.setIdentifier(username);
-        userInfoReq.setCertificate(null);
         UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
         return userInfoResp.getId();
     }

@@ -52,6 +52,8 @@ public class UserOauthController implements UserOauthApi {
 		UserOauthEnum.IdentityType identityType = userInfoReq.getIdentityType();
 		UserOauth userOauth = userOauthMapper.selectByIdentityTypeIdentifier(identityType, userInfoReq.getIdentifier());
         if (userOauth != null) {
+            userOauth.setCertificate(userInfoReq.getCertificate());
+            userOauthMapper.updateById(userOauth);
             return true;
         }
         userOauth = new UserOauth().setUserId(userInfoReq.getUserId()).setIdentityType(userInfoReq.getIdentityType().getCode())
