@@ -1,0 +1,37 @@
+package com.company.user.service;
+
+import org.springframework.stereotype.Component;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.company.user.api.enums.UserOauthEnum;
+import com.company.user.entity.UserOauth;
+import com.company.user.mapper.user.UserOauthMapper;
+
+@Component
+public class UserOauthService extends ServiceImpl<UserOauthMapper, UserOauth> implements IService<UserOauth> {
+
+    public Boolean bindOauth(Integer userId, UserOauthEnum.IdentityType identityType, String identifier, String certificate) {
+        // userOauthMapper.bindOauth(userId, identityType, identifier, certificate);
+        UserOauth userOauth1 = baseMapper.selectByUserIdIdentityType(userId, identityType);
+        UserOauth userOauth2 = baseMapper.selectByIdentityTypeIdentifier(identityType, identifier);
+        if (userOauth1 != null && userOauth2 != null && !userOauth1.getUserId().equals(userOauth2.getUserId())) {
+            // 绑定失败
+            return false;
+        }
+        if (userOauth1 != null) {
+            UserOauth userOauth4Update = new UserOauth().setId(userOauth1.getId()).setCertificate(certificate);
+            baseMapper.updateById(userOauth4Update);
+            return true;
+        }
+        if (userOauth2 != null) {
+            UserOauth userOauth4Update = new UserOauth().setId(userOauth2.getId()).setCertificate(certificate);
+            baseMapper.updateById(userOauth4Update);
+            return true;
+        }
+        UserOauth userOauth = new UserOauth().setUserId(userId).setIdentityType(identityType.getCode()).setIdentifier(identifier)
+            .setCertificate(certificate);
+        baseMapper.insert(userOauth);
+        return true;
+    }
+}

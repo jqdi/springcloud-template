@@ -40,7 +40,7 @@ import cn.hutool.core.date.LocalDateTimeUtil;
 @RestController
 @RequestMapping("/sysUserPassword")
 public class SysUserPasswordController implements SysUserPasswordApi {
-	private static final String NOTIFY_URL_REMINDPASSWORDEXPIRE = FeignConstants
+    public static final String NOTIFY_URL_REMINDPASSWORDEXPIRE = FeignConstants
 			.feignUrl("/sysUserPassword/remindPasswordExpire");
 
 	@Autowired

@@ -61,65 +61,10 @@ public class UserInfoController implements UserInfoApi {
      */
     @Override
     public UserInfoResp findOrCreateUser(@RequestBody @Valid UserInfoReq userInfoReq) {
-        UserClientEnum.ClientType clientType = userInfoReq.getClientType();
-        UserOauthEnum.IdentityType identityType = userInfoReq.getIdentityType();
-        String identifier = userInfoReq.getIdentifier();
-
-        UserOauth userOauthDB = userOauthMapper.selectByIdentityTypeIdentifier(identityType, identifier);
-        if (userOauthDB != null) {
-            UserClient userClientDB = userClientMapper.selectByUserIdClientType(userOauthDB.getUserId(), clientType);
-            if (userClientDB == null) {
-                UserClient userClient = new UserClient().setUserId(userOauthDB.getUserId()).setClientType(clientType.getCode());
-                userClientMapper.insert(userClient);
-            }
-            UserInfoResp userInfoResp = new UserInfoResp().setId(userOauthDB.getUserId());
-            return userInfoResp;
-        }
-
-        String key = String.format("lock:register:%s", identifier);
-        Integer userId0 = lockClient.doInLock(key, () -> {
-            UserOauth userOauth = userOauthMapper.selectByIdentityTypeIdentifier(identityType, identifier);
-            if (userOauth != null) {
-                return userOauth.getUserId();
-            }
-
-            String nickname = Optional.ofNullable(userInfoReq.getNickname()).orElse(defaultNickname);
-            String avatar = Optional.ofNullable(userInfoReq.getNickname()).orElse(defaultAvatar);
-
-            UserInfo userInfo = new UserInfo().setNickname(nickname).setAvatar(avatar);
-            userInfoService.save(userInfo);
-
-            UserClient userClient = new UserClient().setUserId(userInfo.getId()).setClientType(clientType.getCode());
-            userClientMapper.insert(userClient);
-
-            // userOauthMapper.bindOauth(userInfo.getId(), identityType, identifier, userInfoReq.getCertificate());
-            userOauth = new UserOauth().setUserId(userInfo.getId()).setIdentityType(identityType.getCode())
-                .setIdentifier(identifier).setCertificate(userInfoReq.getCertificate());
-            userOauthMapper.insert(userOauth);
-//            if (StringUtils.isNotBlank(userInfoReq.getPassword())) {
-//                UserOauth userOauthPassword =
-//                    new UserOauth().setUserId(userInfo.getId()).setIdentityType(UserOauthEnum.IdentityType.PASSWORD.getCode())
-//                        .setIdentifier(userInfo.getId().toString()).setCertificate(userInfoReq.getPassword());
-//                userOauthMapper.insert(userOauthPassword);
-//            }
-
-            // 发布注册事件
-            Map<String, Object> params = Maps.newHashMap();
-            params.put("userId", userInfo.getId());
-            params.put("clientType", clientType.getCode());
-            params.put("identityType", identityType.getCode());
-            params.put("identifier", identifier);
-            params.put("nickname", userInfo.getNickname());
-            params.put("avatar", userInfo.getAvatar());
-            params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
-            messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_REGISTER.EXCHANGE);
-
-            return userInfo.getId();
-        });
-
-        UserInfoResp userInfoResp = new UserInfoResp().setId(userId0);
-
-        return userInfoResp;
+        Integer userId = userInfoService.findOrCreateUser(userInfoReq.getClientType(), userInfoReq.getIdentityType(),
+            userInfoReq.getIdentifier(), userInfoReq.getCertificate(), userInfoReq.getNickname(), userInfoReq.getAvatar());
+        UserInfo userInfo = userInfoService.getById(userId);
+        return new UserInfoResp().setId(userId).setNickname(userInfo.getNickname());
     }
 
     @Override

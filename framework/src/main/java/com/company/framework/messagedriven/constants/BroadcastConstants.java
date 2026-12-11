@@ -57,6 +57,28 @@ public interface BroadcastConstants {
 		String USER_DEVICE_QUEUE = PREFIX + "-user_device";
 	}
 
+	// 用户创建事件
+	interface USER_CREATE {
+		// 交换机
+		String EXCHANGE = BroadcastConstants.PREFIX + "-user_create";
+
+		String PREFIX = BroadcastConstants.PREFIX + "-user_create";
+		// 队列
+		String BIND_EMAIL_QUEUE = PREFIX + "-bind_email";
+		String BIND_MOBILE_QUEUE = PREFIX + "-bind_mobile";
+	}
+
+    // 用户绑定客户端事件（可理解为单客户端注册事件）
+    interface USER_BIND_CLIENT {
+        // 交换机
+        String EXCHANGE = BroadcastConstants.PREFIX + "-user_bind_client";
+
+        String PREFIX = BroadcastConstants.PREFIX + "-user_bind_client";
+        // 队列
+        String BIND_EMAIL_QUEUE = PREFIX + "-bind_email";
+        String BIND_MOBILE_QUEUE = PREFIX + "-bind_mobile";
+    }
+
 	// 用户注册事件
 	interface USER_REGISTER {
 		// 交换机
