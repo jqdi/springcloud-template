@@ -7,8 +7,12 @@ import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 
+import com.company.adminapi.feign.client.UserInfoFeign;
+import com.company.adminapi.feign.client.UserPasswordFeign;
 import com.company.framework.context.SpringContextUtil;
 import com.company.token.TokenParams;
+import com.company.user.api.enums.UserClientEnum;
+import com.company.user.api.response.UserPasswordTipsResp;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -22,8 +26,6 @@ import com.company.framework.context.HeaderContextUtil;
 import com.company.framework.globalresponse.ExceptionUtil;
 import com.company.framework.messagedriven.MessageSender;
 import com.company.framework.messagedriven.constants.BroadcastConstants;
-import com.company.adminapi.feign.client.SysUserPasswordFeign;
-import com.company.system.api.response.SysUserPasswordTipsResp;
 import com.company.token.TokenService;
 import com.company.token.accesscontrol.annotation.RequireLogin;
 import com.company.adminapi.feign.client.VerifyCodeFeign;
@@ -44,7 +46,9 @@ import io.github.jqdi.easylogin.spring.boot.starter.LoginType;
 public class AccountController {
 
 	@Autowired
-	private SysUserPasswordFeign sysUserPasswordFeign;
+	private UserInfoFeign userInfoFeign;
+	@Autowired
+	private UserPasswordFeign userPasswordFeign;
 	@Autowired
 	private TokenService tokenService;
 	@Autowired
@@ -70,44 +74,50 @@ public class AccountController {
 	@PostMapping(value = "/login")
     public LoginResp login(@Valid @RequestBody LoginReq loginReq) {
         String account = loginReq.getAccount();
-        String sysUserIdStr = null;
+        String userIdStr = null;
         try {
-            sysUserIdStr = loginClient.login(LoginParams.builder()
+            userIdStr = loginClient.login(LoginParams.builder()
                 .usernamePasswordCode(account, loginReq.getPassword(), loginReq.getUuid() + ":" + loginReq.getCode()).build());
         } catch (LoginException e) {
             ExceptionUtil.throwException(e.getMessage());
         }
-        Integer sysUserId = Integer.valueOf(sysUserIdStr);
+        Integer userId = Integer.valueOf(userIdStr);
 
-        SysUserPasswordTipsResp sysUserPasswordTipsResp = sysUserPasswordFeign.getPasswordTipsBySysUserId(sysUserId);
-        if (!sysUserPasswordTipsResp.getCanUse()) {
-            ExceptionUtil.throwException(sysUserPasswordTipsResp.getPasswordTips());
+        Boolean exists = userInfoFeign.clientTypeExistByUser(userId, UserClientEnum.ClientType.MANAGE);
+        if (!exists) {
+            ExceptionUtil.throwException("账号不存在");
+        }
+
+        UserPasswordTipsResp userPasswordTipsResp = userPasswordFeign.getPasswordTipsByUserId(userId);
+        if (!userPasswordTipsResp.getCanUse()) {
+            ExceptionUtil.throwException(userPasswordTipsResp.getPasswordTips());
         }
 
 		String device = SpringContextUtil.getProperty("spring.application.name"); // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
-		TokenParams tokenParams = new TokenParams(String.valueOf(sysUserId), device);
+		TokenParams tokenParams = new TokenParams(String.valueOf(userId), device);
 		String tokenValue = tokenService.generate(tokenParams);
 		if (StringUtils.isNoneBlank(tokenPrefix)) {
 			tokenValue = tokenPrefix + " " + tokenValue;
 		}
 
-		publishLoginEvent(sysUserId, device, account);
+		publishLoginEvent(userId, device, account);
 
         LoginResp resp = new LoginResp();
         resp.setToken(tokenValue);
-		resp.setTips(sysUserPasswordTipsResp.getPasswordTips());
+		resp.setTips(userPasswordTipsResp.getPasswordTips());
         return resp;
 	}
 
 	// 发布登录事件
-	private void publishLoginEvent(Integer sysUserId, String device, String account) {
+	private void publishLoginEvent(Integer userId, String device, String account) {
 		Map<String, Object> params = Maps.newHashMap();
+		params.put("clientType", UserClientEnum.ClientType.MANAGE.getCode());
 		params.put("device", device);
-		params.put("sysUserId", sysUserId);
+		params.put("userId", userId);
 		params.put("account", account);
 		params.put("loginTime", LocalDateTimeUtil.formatNormal(LocalDateTime.now()));
 		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
-		messageSender.sendBroadcastMessage(params, BroadcastConstants.SYS_USER_LOGIN.EXCHANGE);
+		messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_LOGIN.EXCHANGE);
 	}
 
 	@RequireLogin

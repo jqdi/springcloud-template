@@ -3,35 +3,26 @@ package com.company.user.controller;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.company.framework.context.HeaderContextUtil;
-import com.company.framework.lock.LockClient;
-import com.company.framework.messagedriven.MessageSender;
-import com.company.framework.messagedriven.constants.BroadcastConstants;
 import com.company.framework.util.PropertyUtils;
 import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
 import com.company.user.api.interfaces.UserInfoApi;
-import com.company.user.api.request.UserInfoReq;
+import com.company.user.api.request.AssignUserReq;
+import com.company.user.api.request.RegisterUserReq;
 import com.company.user.api.response.UserInfoResp;
-import com.company.user.entity.UserClient;
 import com.company.user.entity.UserInfo;
-import com.company.user.entity.UserOauth;
-import com.company.user.mapper.user.UserClientMapper;
-import com.company.user.mapper.user.UserOauthMapper;
 import com.company.user.service.UserInfoService;
-import com.google.common.collect.Maps;
 
 @RestController
 @RequestMapping("/userinfo")
@@ -39,32 +30,42 @@ public class UserInfoController implements UserInfoApi {
 
     @Autowired
     private UserInfoService userInfoService;
-    @Autowired
-    private UserOauthMapper userOauthMapper;
-    @Autowired
-    private UserClientMapper userClientMapper;
-    @Autowired
-    private MessageSender messageSender;
-    @Autowired
-    private LockClient lockClient;
-
-    @Value("${newuser.default.nickname:}")
-    private String defaultNickname;
-    @Value("${newuser.default.avatar:}")
-    private String defaultAvatar;
 
     /**
-     * <pre>
-     * 1.如果账号存在，直接返回已绑定的用户ID
-     * 2.如果账号不存在，新增用户并绑定账号，返回新增用户ID
-     * </pre>
+     * 注册用户（一般用于C端用户注册）
      */
     @Override
-    public UserInfoResp findOrCreateUser(@RequestBody @Valid UserInfoReq userInfoReq) {
-        Integer userId = userInfoService.findOrCreateUser(userInfoReq.getClientType(), userInfoReq.getIdentityType(),
-            userInfoReq.getIdentifier(), userInfoReq.getCertificate(), userInfoReq.getNickname(), userInfoReq.getAvatar());
+    public UserInfoResp registerUser(@RequestBody @Valid RegisterUserReq registerUserReq) {
+        UserClientEnum.ClientType clientType = registerUserReq.getClientType();
+        UserOauthEnum.IdentityType identityType = registerUserReq.getIdentityType();
+        String identifier = registerUserReq.getIdentifier();
+        String nickname = registerUserReq.getNickname();
+        String avatar = registerUserReq.getAvatar();
+
+        Integer userId = userInfoService.registerUser(clientType, identityType, identifier, nickname, avatar);
         UserInfo userInfo = userInfoService.getById(userId);
         return new UserInfoResp().setId(userId).setNickname(userInfo.getNickname());
+    }
+
+    /**
+     * 分配用户（一般用于运营后台）
+     */
+    @Override
+    public Integer assignUser(@RequestBody @Valid AssignUserReq assignUserReq) {
+        UserClientEnum.ClientType clientType = assignUserReq.getClientType();
+        String mobile = assignUserReq.getMobile();
+        String email = assignUserReq.getEmail();
+        String username = assignUserReq.getUsername();
+
+        return userInfoService.assignUser(clientType, mobile, email, username);
+    }
+
+    /**
+     * 判断用户是否存在指定客户端类型
+     */
+    @Override
+    public Boolean clientTypeExistByUser(@NotNull Integer userId, @NotNull UserClientEnum.ClientType clientType) {
+        return userInfoService.clientTypeExistByUser(userId, clientType);
     }
 
     @Override

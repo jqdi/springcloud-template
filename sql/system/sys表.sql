@@ -256,25 +256,6 @@ CREATE TABLE `sys_user`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户信息表';
 
 -- ----------------------------
--- Table structure for sys_user_password
--- ----------------------------
-DROP TABLE IF EXISTS `sys_user_password`;
-CREATE TABLE `sys_user_password`  (
-  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `sys_user_id` int(10) UNSIGNED NOT NULL COMMENT 'sys_user.id',
-  `password` varchar(128) NOT NULL DEFAULT '' COMMENT '密码',
-  `expire_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '过期时间',
-  `expire_login_times` int(11) NOT NULL DEFAULT 0 COMMENT '过期后登录次数',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
-  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
-  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
-  PRIMARY KEY (`id`) USING BTREE,
-  INDEX `idx_sysuserid`(`sys_user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户密码表';
-
--- ----------------------------
 -- Table structure for sys_user_role
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_role`;

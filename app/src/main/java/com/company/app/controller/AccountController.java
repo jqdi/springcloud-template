@@ -11,6 +11,7 @@ import javax.validation.constraints.NotBlank;
 
 import com.company.framework.context.SpringContextUtil;
 import com.company.token.TokenParams;
+import com.company.user.api.enums.UserClientEnum;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -140,6 +141,7 @@ public class AccountController {
 
 		// 发布登录事件
 		Map<String, Object> params = Maps.newHashMap();
+        params.put("clientType", UserClientEnum.ClientType.USER.getCode());
 		params.put("device", device);
 		params.put("userId", userId);
 		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());

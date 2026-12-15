@@ -50,3 +50,21 @@ CREATE TABLE `user_client` (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `uniq_ui_ct` (`user_id`,`client_type`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='用户客户端表';
+
+
+DROP TABLE IF EXISTS `user_password`;
+CREATE TABLE `user_password`  (
+  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` int(11) UNSIGNED NOT NULL COMMENT 'user_info.id',
+  `password` varchar(128) NOT NULL DEFAULT '' COMMENT '密码',
+  `expire_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '过期时间',
+  `expire_login_times` int(11) NOT NULL DEFAULT 0 COMMENT '过期后登录次数',
+
+  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_userid`(`user_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户密码表';

@@ -12,7 +12,7 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AssignUserReq {
 	@NotBlank(message = "账号不能为空")
-	String account;
+	String username;
 
 	String mobile;
 

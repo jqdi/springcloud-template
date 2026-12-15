@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 
 @Data
 @Accessors(chain = true)
-public class UserInfoReq {
+public class RegisterUserReq {
     @NotNull(message = "客户端类型不能为空")
     private UserClientEnum.ClientType clientType;
 
@@ -20,9 +20,6 @@ public class UserInfoReq {
 
 	@NotBlank(message = "账号不能为空")
 	private String identifier;
-
-	private String certificate;
-//	private String password;
 
 	private String nickname;
 	private String avatar;

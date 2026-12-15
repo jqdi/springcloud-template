@@ -8,8 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.company.framework.messagedriven.BaseStrategy;
-import com.company.system.entity.SysUserPassword;
-import com.company.system.service.SysUserPasswordService;
 
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.LocalDateTimeUtil;
