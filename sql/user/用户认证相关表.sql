@@ -68,3 +68,31 @@ CREATE TABLE `user_password`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_userid`(`user_id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户密码表';
+
+-- ----------------------------
+-- Table structure for login_record
+-- ----------------------------
+DROP TABLE IF EXISTS `login_record`;
+CREATE TABLE `login_record`  (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` int(11) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'user_info.id',
+  `login_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '登录时间',
+  `account` varchar(32) NOT NULL DEFAULT '' COMMENT '登录账户',
+  `device` varchar(16) NOT NULL DEFAULT '' COMMENT '设备(ADMIN:admin端)',
+  `platform` varchar(32) NOT NULL DEFAULT '' COMMENT '平台',
+  `operator` varchar(32) NOT NULL DEFAULT '' COMMENT '操作系统',
+  `version` varchar(32) NOT NULL DEFAULT '' COMMENT '版本',
+  `deviceid` varchar(32) NOT NULL DEFAULT '' COMMENT '设备ID',
+  `channel` varchar(32) NOT NULL DEFAULT '' COMMENT '渠道',
+  `ip` varchar(32) NOT NULL DEFAULT '' COMMENT 'ip',
+  `address` varchar(255) NOT NULL DEFAULT '' COMMENT '登录地区(根据ip获得)',
+  `source` varchar(32) NOT NULL DEFAULT '' COMMENT '来源',
+  `lang` varchar(32) NOT NULL DEFAULT '' COMMENT '语言',
+  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_userid`(`user_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户登录日志表';

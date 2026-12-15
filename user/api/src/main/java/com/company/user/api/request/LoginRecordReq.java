@@ -1,22 +1,17 @@
-package com.company.system.entity;
+package com.company.user.api.request;
 
 import java.time.LocalDateTime;
-
-import com.baomidou.mybatisplus.annotation.TableName;
-
-import com.company.datasource.mybatisplus.activerecord.AuditableModel;
 
 import lombok.Data;
 
 /**
- * 系统访问记录
- * 
+ * 用户登录日志
+ *
  * @author CodeGenerator
- * @date 2023-04-14
+ * @date 2026-12-15
  */
 @Data
-@TableName("sys_logininfo")
-public class SysLogininfo extends AuditableModel<SysLogininfo> {
+public class LoginRecordReq {
 
 	/**
 	 * id
@@ -24,10 +19,10 @@ public class SysLogininfo extends AuditableModel<SysLogininfo> {
 	private Integer id;
 
 	/**
-	 * sys_user.id
+	 * user_info.id
 	 */
-	private Integer sysUserId;
-	
+	private Integer userId;
+
 	/**
 	 * 登录时间
 	 */
@@ -39,7 +34,7 @@ public class SysLogininfo extends AuditableModel<SysLogininfo> {
 	private String account;
 
 	/**
-	 * 设备(WEB:web端)
+	 * 设备(ADMIN:admin端)
 	 */
 	private String device;
 
@@ -62,7 +57,7 @@ public class SysLogininfo extends AuditableModel<SysLogininfo> {
 	 * 设备ID
 	 */
 	private String deviceid;
-	
+
 	/**
 	 * 渠道
 	 */
@@ -93,6 +88,14 @@ public class SysLogininfo extends AuditableModel<SysLogininfo> {
 	 */
 	private String remark;
 
+	/**
+	 * 创建时间
+	 */
+	private LocalDateTime createTime;
 
+	/**
+	 * 更新时间
+	 */
+	private LocalDateTime updateTime;
 
 }

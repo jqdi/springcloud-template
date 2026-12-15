@@ -1,7 +1,7 @@
 package com.company.adminapi.excel;
 
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.company.adminapi.easyexcel.converter.SysUserConverter;
+import com.company.adminapi.easyexcel.converter.UserInfoConverter;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * @date 2023-04-14
  */
 @Data
-public class SysLogininfoExcel {
+public class LoginRecordExcel {
 
 	/**
 	 * id
@@ -22,10 +22,10 @@ public class SysLogininfoExcel {
 	private Integer id;
 
 	/**
-	 * sys_user.id
+	 * user_info.id
 	 */
-	@ExcelProperty(value = "登录用户", converter = SysUserConverter.class)
-	private Integer sysUserId;
+	@ExcelProperty(value = "登录用户", converter = UserInfoConverter.class)
+	private Integer userId;
 
 	/**
 	 * 登录时间

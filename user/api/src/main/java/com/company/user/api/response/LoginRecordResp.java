@@ -1,4 +1,4 @@
-package com.company.system.api.request;
+package com.company.user.api.response;
 
 import java.time.LocalDateTime;
 
@@ -6,12 +6,12 @@ import lombok.Data;
 
 /**
  * 用户登录日志
- * 
+ *
  * @author CodeGenerator
- * @date 2023-04-14
+ * @date 2026-12-15
  */
 @Data
-public class SysLogininfoReq {
+public class LoginRecordResp {
 
 	/**
 	 * id
@@ -19,9 +19,9 @@ public class SysLogininfoReq {
 	private Integer id;
 
 	/**
-	 * sys_user.id
+	 * user_info.id
 	 */
-	private Integer sysUserId;
+	private Integer userId;
 
 	/**
 	 * 登录时间

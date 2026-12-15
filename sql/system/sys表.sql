@@ -92,33 +92,7 @@ CREATE TABLE `sys_dict_type`  (
   UNIQUE INDEX `uniq_dicttype`(`dict_type`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '字典类型表';
 
--- ----------------------------
--- Table structure for sys_logininfo
--- ----------------------------
-DROP TABLE IF EXISTS `sys_logininfo`;
-CREATE TABLE `sys_logininfo`  (
-  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `sys_user_id` int(11) NOT NULL COMMENT 'sys_user.id',
-  `login_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '登录时间',
-  `account` varchar(32) NOT NULL DEFAULT '' COMMENT '登录账户',
-  `device` varchar(16) NOT NULL DEFAULT '' COMMENT '设备(ADMIN:admin端)',
-  `platform` varchar(32) NOT NULL DEFAULT '' COMMENT '平台',
-  `operator` varchar(32) NOT NULL DEFAULT '' COMMENT '操作系统',
-  `version` varchar(32) NOT NULL DEFAULT '' COMMENT '版本',
-  `deviceid` varchar(32) NOT NULL DEFAULT '' COMMENT '设备ID',
-  `channel` varchar(32) NOT NULL DEFAULT '' COMMENT '渠道',
-  `ip` varchar(32) NOT NULL DEFAULT '' COMMENT 'ip',
-  `address` varchar(255) NOT NULL DEFAULT '' COMMENT '登录地区(根据ip获得)',
-  `source` varchar(32) NOT NULL DEFAULT '' COMMENT '来源',
-  `lang` varchar(32) NOT NULL DEFAULT '' COMMENT '语言',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
-  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
-  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
-  PRIMARY KEY (`id`) USING BTREE,
-  INDEX `idx_sysuserid`(`sys_user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户登录日志表';
+
 
 -- ----------------------------
 -- Table structure for sys_menu
