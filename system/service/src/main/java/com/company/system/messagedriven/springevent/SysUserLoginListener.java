@@ -21,24 +21,11 @@ public class SysUserLoginListener {
 	public void loginRecord(MessageEvent event) {
 		String jsonStrMsg = event.getJsonStrMsg();
 		String exchange = event.getExchange();
-		if (!BroadcastConstants.SYS_USER_LOGIN.EXCHANGE.equals(exchange)) {
+		if (!BroadcastConstants.USER_LOGIN.EXCHANGE.equals(exchange)) {
 			return;
 		}
 		Map<String, Object> headers = event.getHeaders();
-		String strategyName = StrategyConstants.SYS_LOGINRECORD_STRATEGY;
-		String paramsClassName = MapUtils.getString(headers, HeaderConstants.HEADER_PARAMS_CLASS);
-		ConsumerUtils.handleByStrategy(jsonStrMsg, strategyName, paramsClassName);
-	}
-
-	@EventListener
-	public void incrExpireLoginTimes(MessageEvent event) {
-		String jsonStrMsg = event.getJsonStrMsg();
-		String exchange = event.getExchange();
-		if (!BroadcastConstants.SYS_USER_LOGIN.EXCHANGE.equals(exchange)) {
-			return;
-		}
-		Map<String, Object> headers = event.getHeaders();
-		String strategyName = StrategyConstants.INCR_EXPIRELOGINTIMES_STRATEGY;
+		String strategyName = StrategyConstants.LOGINRECORD_STRATEGY;
 		String paramsClassName = MapUtils.getString(headers, HeaderConstants.HEADER_PARAMS_CLASS);
 		ConsumerUtils.handleByStrategy(jsonStrMsg, strategyName, paramsClassName);
 	}

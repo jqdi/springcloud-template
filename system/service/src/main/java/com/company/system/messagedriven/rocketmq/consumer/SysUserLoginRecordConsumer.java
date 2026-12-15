@@ -17,8 +17,8 @@ import java.util.Map;
 
 @Component
 @RocketMQMessageListener(
-		topic = BroadcastConstants.SYS_USER_LOGIN.EXCHANGE,
-		consumerGroup = BroadcastConstants.SYS_USER_LOGIN.SYS_LOGIN_RECORD_QUEUE
+		topic = BroadcastConstants.USER_LOGIN.EXCHANGE,
+		consumerGroup = BroadcastConstants.USER_LOGIN.LOGIN_RECORD_QUEUE
 )
 @Slf4j
 @Conditional(RocketMQAutoConfiguration.RocketMQCondition.class)
@@ -28,7 +28,7 @@ public class SysUserLoginRecordConsumer implements RocketMQListener<MessageExt> 
 		Map<String, String> properties = messageExt.getProperties();
 		String jsonStrMsg = new String(messageExt.getBody(), Charset.forName("UTF-8"));
 
-		properties.put(HeaderConstants.HEADER_STRATEGY_NAME, StrategyConstants.SYS_LOGINRECORD_STRATEGY);
+		properties.put(HeaderConstants.HEADER_STRATEGY_NAME, StrategyConstants.LOGINRECORD_STRATEGY);
 		ConsumerUtils.handleByStrategy(jsonStrMsg, properties);
 	}
 }

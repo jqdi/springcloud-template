@@ -32,7 +32,7 @@ public class SysUserLoginConsumer {
                 Map<String, Object> messageMap = JsonUtil.toEntity(messageBody, Map.class);
 
                 String body = MapUtils.getString(messageMap, "body");
-                String strategyName = StrategyConstants.SYS_LOGINRECORD_STRATEGY;
+                String strategyName = StrategyConstants.LOGINRECORD_STRATEGY;
                 String paramsClass = MapUtils.getString(messageMap, HeaderConstants.HEADER_PARAMS_CLASS);
                 ConsumerUtils.handleByStrategy(body, strategyName, paramsClass);
             }
@@ -41,32 +41,8 @@ public class SysUserLoginConsumer {
 
     @Bean
     public Object registerLoginRecordConsumer(RedisMessageListenerContainer container, MessageListener loginRecordMessageListener) {
-        String channel = BroadcastConstants.SYS_USER_LOGIN.EXCHANGE;
+        String channel = BroadcastConstants.USER_LOGIN.EXCHANGE;
         container.addMessageListener(loginRecordMessageListener, new ChannelTopic(channel));
-        return new Object();
-    }
-
-    @Bean
-    public MessageListener incrExpireLoginTimesMessageListener() {
-        return new MessageListener() {
-            @Override
-            public void onMessage(Message message, byte[] pattern) {
-                String messageBody = new String(message.getBody(), StandardCharsets.UTF_8);
-                @SuppressWarnings("unchecked")
-                Map<String, Object> messageMap = JsonUtil.toEntity(messageBody, Map.class);
-
-                String body = MapUtils.getString(messageMap, "body");
-                String strategyName = StrategyConstants.INCR_EXPIRELOGINTIMES_STRATEGY;
-                String paramsClass = MapUtils.getString(messageMap, HeaderConstants.HEADER_PARAMS_CLASS);
-                ConsumerUtils.handleByStrategy(body, strategyName, paramsClass);
-            }
-        };
-    }
-
-    @Bean
-    public Object registerIncrExpireLoginTimesConsumer(RedisMessageListenerContainer container, MessageListener incrExpireLoginTimesMessageListener) {
-        String channel = BroadcastConstants.SYS_USER_LOGIN.EXCHANGE;
-        container.addMessageListener(incrExpireLoginTimesMessageListener, new ChannelTopic(channel));
         return new Object();
     }
 }
