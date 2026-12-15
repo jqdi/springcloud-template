@@ -15,7 +15,7 @@ import com.company.system.messagedriven.strategy.StrategyConstants;
 
 @Component
 @ConditionalOnProperty(prefix = "template.enable", name = "message-driven", havingValue = "springevent")
-public class SysUserLoginListener {
+public class UserLoginListener {
 
 	@EventListener
 	public void loginRecord(MessageEvent event) {

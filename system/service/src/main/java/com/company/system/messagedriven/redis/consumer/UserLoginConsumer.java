@@ -20,7 +20,7 @@ import java.util.Map;
 
 @Component
 @Conditional(RedisMQAutoConfiguration.RedisMQCondition.class)
-public class SysUserLoginConsumer {
+public class UserLoginConsumer {
 
     @Bean
     public MessageListener loginRecordMessageListener() {

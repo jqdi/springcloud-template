@@ -18,7 +18,7 @@ import com.company.system.messagedriven.strategy.StrategyConstants;
 
 @Component
 @Conditional(RabbitMQAutoConfiguration.RabbitMQCondition.class)
-public class SysUserLoginConsumer {
+public class UserLoginConsumer {
 
 	@RabbitListener(bindings = @QueueBinding(value = @Queue(value = BroadcastConstants.USER_LOGIN.LOGIN_RECORD_QUEUE, durable = "false", autoDelete = "true"), exchange = @Exchange(value = BroadcastConstants.USER_LOGIN.EXCHANGE, type = ExchangeTypes.FANOUT, durable = "false", autoDelete = "true")))
 	public void loginRecord(String jsonStrMsg, Channel channel, Message message) {
