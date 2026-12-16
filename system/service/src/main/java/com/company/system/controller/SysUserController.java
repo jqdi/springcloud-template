@@ -189,7 +189,7 @@ public class SysUserController implements SysUserApi {
 
 	@Override
 	public Boolean assignRole(@RequestBody SysUserAssignRoleReq req) {
-		sysUserRoleService.assignRole(req.getSysUserId(), req.getSysRoleIds());
+		sysUserRoleService.assignRole(req.getUserId(), req.getSysRoleIds());
 		return true;
 	}
 }

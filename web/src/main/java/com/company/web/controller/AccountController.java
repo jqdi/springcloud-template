@@ -134,7 +134,7 @@ public class AccountController {
         /*
         // 密码会过期或者需要记录用户历史密码，单独设计表存储（二选一）
         SaveNewPasswordReq req = new SaveNewPasswordReq();
-        req.setSysUserId(userId);
+        req.setUserId(userId);
         req.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
         sysUserPasswordFeign.saveNewPassword(req);
         */
@@ -197,7 +197,7 @@ public class AccountController {
         /*
         // 密码会过期或者需要记录用户历史密码，单独设计表存储（二选一）
         SaveNewPasswordReq req = new SaveNewPasswordReq();
-        req.setSysUserId(userId);
+        req.setUserId(userId);
         req.setPassword(PassWordUtil.md5(regByMobileReq.getPassword()));
         sysUserPasswordFeign.saveNewPassword(req);
         */

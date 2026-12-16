@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 public interface UserPasswordApi {
 
 	@GetMapping("/getPasswordByUserId")
-    Map<String, String> getPasswordByUserId(@RequestParam("sysUserId") Integer sysUserId);
+    Map<String, String> getPasswordByUserId(@RequestParam("userId") Integer userId);
 
 	@GetMapping("/getPasswordTipsByUserId")
-    UserPasswordTipsResp getPasswordTipsByUserId(@RequestParam("sysUserId") Integer sysUserId);
+    UserPasswordTipsResp getPasswordTipsByUserId(@RequestParam("userId") Integer userId);
 
 	@PostMapping("/saveNewPassword")
 	Void saveNewPassword(@RequestBody SaveNewPasswordReq saveNewPasswordReq);

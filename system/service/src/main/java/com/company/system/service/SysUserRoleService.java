@@ -18,15 +18,15 @@ public class SysUserRoleService extends ServiceImpl<SysUserRoleMapper, SysUserRo
 	}
 
 	@Transactional(rollbackFor = Exception.class)
-	public void assignRole(Integer sysUserId, Set<Integer> roleIds) {
-		Set<Integer> oldRoleIdSet = this.listRoleIdByUserId(sysUserId);
+	public void assignRole(Integer userId, Set<Integer> roleIds) {
+		Set<Integer> oldRoleIdSet = this.listRoleIdByUserId(userId);
 		Set<Integer> roleIdsToDel = oldRoleIdSet.stream().filter(v -> !roleIds.contains(v)).collect(Collectors.toSet());
 		if (!roleIdsToDel.isEmpty()) {
-			baseMapper.revoke(sysUserId, roleIdsToDel);
+			baseMapper.revoke(userId, roleIdsToDel);
 		}
 		Set<Integer> roleIdsToInsert = roleIds.stream().filter(v -> !oldRoleIdSet.contains(v)).collect(Collectors.toSet());
 		if (!roleIdsToInsert.isEmpty()) {
-			baseMapper.grant(sysUserId, roleIdsToInsert);
+			baseMapper.grant(userId, roleIdsToInsert);
 		}
 	}
 

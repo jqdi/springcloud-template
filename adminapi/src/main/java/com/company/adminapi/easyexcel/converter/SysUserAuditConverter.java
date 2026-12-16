@@ -41,12 +41,12 @@ public class SysUserAuditConverter implements Converter<String> {
 		if (StringUtils.isBlank(auditBy)) {
 			return new WriteCellData<>(StringUtils.EMPTY);
 		}
-		Integer sysUserId = AuditUserUtil.parseUserId(auditBy);
-		if (sysUserId == null) {
+		Integer userId = AuditUserUtil.parseUserId(auditBy);
+		if (userId == null) {
 			return new WriteCellData<>(auditBy);
 		}
 		SysUserCache sysUserCache = SpringContextUtil.getBean(SysUserCache.class);
-		SysUserResp sysUserResp = sysUserCache.getById(sysUserId);
+		SysUserResp sysUserResp = sysUserCache.getById(userId);
 		if (sysUserResp == null || sysUserResp.getNickname() == null) {
 			return new WriteCellData<>(auditBy);
 		}

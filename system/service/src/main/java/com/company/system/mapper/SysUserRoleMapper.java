@@ -15,8 +15,8 @@ public interface SysUserRoleMapper extends BaseMapper<SysUserRole> {
 	@Select("select count(*) from sys_user_role as ur join sys_role as r on r.id = ur.role_id where ur.user_id = #{userId} and r.role_key = #{roleKey} and r.status = 'ON'")
 	int countByUserIdRoleKey(@Param("userId") Integer userId, @Param("roleKey") String roleKey);
 
-	Integer grant(@Param("sysUserId") Integer sysUserId, @Param("roleIds") Set<Integer> roleIds);
+	Integer grant(@Param("userId") Integer userId, @Param("roleIds") Set<Integer> roleIds);
 
-	Integer revoke(@Param("sysUserId") Integer sysUserId, @Param("roleIds") Set<Integer> roleIds);
+	Integer revoke(@Param("userId") Integer userId, @Param("roleIds") Set<Integer> roleIds);
 
 }
