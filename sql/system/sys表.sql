@@ -126,7 +126,7 @@ CREATE TABLE `sys_menu`  (
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`  (
   `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `sys_user_id` int(11) NOT NULL COMMENT 'sys_user.id',
+  `user_id` int(11) NOT NULL COMMENT 'user_info.id',
   `title` varchar(64) NOT NULL DEFAULT '' COMMENT '模块标题',
   `business_type` int(2) NOT NULL DEFAULT 0 COMMENT '业务类型(0:其它,1:新增,2:修改,3:删除)',
   `method` varchar(128) NOT NULL DEFAULT '' COMMENT '方法名称',

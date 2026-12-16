@@ -1,7 +1,7 @@
 package com.company.adminapi.excel;
 
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.company.adminapi.easyexcel.converter.SysUserConverter;
+import com.company.adminapi.easyexcel.converter.UserInfoConverter;
 import com.company.adminapi.easyexcel.converter.SysUserAuditConverter;
 import lombok.Data;
 
@@ -23,10 +23,10 @@ public class SysOperLogExcel {
 	private Integer id;
 
 	/**
-	 * sys_user.id
+	 * user_info.id
 	 */
-	@ExcelProperty(value = "操作人", converter = SysUserConverter.class)
-	private Integer sysUserId;
+	@ExcelProperty(value = "操作人", converter = UserInfoConverter.class)
+	private Integer userId;
 	
 	/**
 	 * 模块标题

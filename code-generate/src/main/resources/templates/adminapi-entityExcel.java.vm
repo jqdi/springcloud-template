@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 import com.alibaba.excel.annotation.ExcelProperty;
 import ${adminapiPackage}.easyexcel.converter.SysUserAuditConverter;
-import ${adminapiPackage}.easyexcel.converter.SysUserConverter;
+import ${adminapiPackage}.easyexcel.converter.UserInfoConverter;
 
 import lombok.Data;
 
@@ -23,8 +23,8 @@ public class ${entity}Excel {
 ## 审计字段createBy、updateBy格式为device:userId，需转换为用户昵称
 #if($field.propertyName == "createBy" || $field.propertyName == "updateBy")
 	@ExcelProperty(value = "${field.comment}", converter = SysUserAuditConverter.class)
-#elseif($field.propertyName == "sysUserId")
-	@ExcelProperty(value = "${field.comment}", converter = SysUserConverter.class)
+#elseif($field.propertyName == "userId")
+	@ExcelProperty(value = "${field.comment}", converter = UserInfoConverter.class)
 #else
 	@ExcelProperty(value = "${field.comment}")
 #end

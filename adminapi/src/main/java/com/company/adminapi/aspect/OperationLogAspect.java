@@ -86,7 +86,7 @@ public class OperationLogAspect {
 		HttpServletRequest request = HttpContextUtil.request();
 
 		SysOperLogDto params = new SysOperLogDto();
-		params.setSysUserId(userId);
+		params.setUserId(userId);
 		params.setOperUrl(StringUtils.left(request.getRequestURI(), 255));
 		params.setOperIp(HttpContextUtil.requestip());
 
