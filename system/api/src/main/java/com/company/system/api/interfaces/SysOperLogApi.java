@@ -25,10 +25,4 @@ public interface SysOperLogApi {
 	@PostMapping("/save")
 	Boolean save(@RequestBody SysOperLogReq sysOperLogReq);
 
-	@PostMapping("/update")
-	Boolean update(@RequestBody SysOperLogReq sysOperLogReq);
-
-	@PostMapping("/remove")
-	Boolean remove(@RequestBody List<Integer> idList);
-
 }

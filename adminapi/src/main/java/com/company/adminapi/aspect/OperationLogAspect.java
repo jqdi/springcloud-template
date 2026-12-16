@@ -81,12 +81,12 @@ public class OperationLogAspect {
 	 * 封装请求入参和响应结果，并保存到数据库
 	 */
 	private void handleLog(JoinPoint joinPoint, OperationLog operationLog, Exception exception, Object jsonResult) {
-		Integer sysUserId = HeaderContextUtil.currentUserIdInt();
+		Integer userId = HeaderContextUtil.currentUserIdInt();
 
 		HttpServletRequest request = HttpContextUtil.request();
 
 		SysOperLogDto params = new SysOperLogDto();
-		params.setSysUserId(sysUserId);
+		params.setSysUserId(userId);
 		params.setOperUrl(StringUtils.left(request.getRequestURI(), 255));
 		params.setOperIp(HttpContextUtil.requestip());
 

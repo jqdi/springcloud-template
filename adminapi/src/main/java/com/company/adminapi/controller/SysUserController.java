@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.company.adminapi.annotation.OperationLog;
 import com.company.adminapi.annotation.RequirePermissions;
-import com.company.adminapi.controller.converter.SysUserIdNicknameConverter;
+import com.company.adminapi.controller.converter.UserIdNicknameConverter;
 import com.company.adminapi.converter.annotation.RespConverter;
 import com.company.adminapi.easyexcel.ExcelUtil;
 import com.company.adminapi.enums.OperationLogEnum.BusinessType;
@@ -47,8 +47,8 @@ public class SysUserController {
     @Autowired
     private UserPasswordFeign userPasswordFeign;
 
-	@RespConverter(field = "createBy", newField = "createByNickname", dataSource = SysUserIdNicknameConverter.class)
-	@RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = SysUserIdNicknameConverter.class)
+	@RespConverter(field = "createBy", newField = "createByNickname", dataSource = UserIdNicknameConverter.class)
+	@RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = UserIdNicknameConverter.class)
 	@RequirePermissions("system:sysUser:query")
 	@GetMapping("/page")
 	public PageResp<com.company.adminapi.resp.SysUserResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String account, String nickname, String email, String phonenumber, String sex, String avatar, String status, Integer deptId, String userRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
@@ -57,8 +57,8 @@ public class SysUserController {
         return PageResp.of(pageResp.getTotal(), respList);
 	}
 
-	@RespConverter(field = "createBy", newField = "createByNickname", dataSource = SysUserIdNicknameConverter.class)
-	@RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = SysUserIdNicknameConverter.class)
+	@RespConverter(field = "createBy", newField = "createByNickname", dataSource = UserIdNicknameConverter.class)
+	@RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = UserIdNicknameConverter.class)
 	@RequirePermissions("system:sysUser:query")
 	@GetMapping("/query")
 	public com.company.adminapi.resp.SysUserResp query(@NotNull Integer id) {

@@ -2,7 +2,7 @@ package com.company.adminapi.controller.converter;
 
 
 import com.company.adminapi.converter.ds.ConverterDataSource;
-import com.company.adminapi.feign.client.SysUserFeign;
+import com.company.adminapi.feign.client.UserInfoFeign;
 import com.company.adminapi.util.AuditUserUtil;
 import com.company.framework.context.SpringContextUtil;
 
@@ -15,26 +15,26 @@ import java.util.Set;
 /**
  * 系统用户（id转nickname），兼容审计字段的 device:userId 格式
  */
-public class SysUserIdNicknameConverter implements ConverterDataSource {
+public class UserIdNicknameConverter implements ConverterDataSource {
 
 	@Override
 	public Map<Object, String> getFieldConverterValue(Set<Object> fieldValueSet) {
 		Map<Object, Integer> fieldValueIdMap = new HashMap<>();
-		Set<Integer> sysUserIdSet = new HashSet<>();
+		Set<Integer> userIdSet = new HashSet<>();
 		for (Object fieldValue : fieldValueSet) {
-			Integer sysUserId = AuditUserUtil.parseUserId(fieldValue);
-			if (sysUserId == null) {
+			Integer userId = AuditUserUtil.parseUserId(fieldValue);
+			if (userId == null) {
 				continue;
 			}
-			fieldValueIdMap.put(fieldValue, sysUserId);
-			sysUserIdSet.add(sysUserId);
+			fieldValueIdMap.put(fieldValue, userId);
+			userIdSet.add(userId);
 		}
-		if (sysUserIdSet.isEmpty()) {
+		if (userIdSet.isEmpty()) {
 			return Collections.emptyMap();
 		}
 
-		SysUserFeign sysUserFeign = SpringContextUtil.getBean(SysUserFeign.class);
-		Map<Integer, String> idNicknameMap = sysUserFeign.mapNicknameById(sysUserIdSet);
+        UserInfoFeign userInfoFeign = SpringContextUtil.getBean(UserInfoFeign.class);
+		Map<Integer, String> idNicknameMap = userInfoFeign.mapNicknameById(userIdSet);
 		if (idNicknameMap == null) {
 			return Collections.emptyMap();
 		}
