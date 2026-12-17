@@ -5,9 +5,9 @@ CREATE TABLE `coupon_use_condition` (
   `descrpition` varchar(255) DEFAULT NULL COMMENT '描述',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `uniq_beanname` (`bean_name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='营销-优惠券使用条件';
@@ -28,9 +28,9 @@ CREATE TABLE `coupon_template` (
   `use_description` text COMMENT '使用说明',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='优惠券模板';
 
@@ -42,9 +42,9 @@ CREATE TABLE `coupon_template_condition` (
   `use_condition_value` varchar(255) DEFAULT '' COMMENT '使用条件值',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   KEY `idx_coupontemplateid` (`coupon_template_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='营销-优惠券模板-使用条件';
@@ -65,9 +65,9 @@ CREATE TABLE `user_coupon` (
   `max_num` int(11) NOT NULL COMMENT '最大叠加数',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_userid` (`user_id`),
   KEY `idx_coupontemplateid` (`coupon_template_id`)
@@ -85,9 +85,9 @@ CREATE TABLE `coupon_grant` (
   `draw_condition` varchar(255) DEFAULT '' COMMENT '领取条件',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_coupontemplateid` (`coupon_template_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='营销-优惠券发放';

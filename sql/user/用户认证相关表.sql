@@ -9,9 +9,9 @@ CREATE TABLE `user_info` (
   `avatar` varchar(32) DEFAULT NULL COMMENT '头像',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
 
@@ -29,9 +29,9 @@ CREATE TABLE `user_oauth` (
   `certificate` varchar(255) DEFAULT NULL COMMENT '凭证(站内的保存密码，站外的不保存或保存token)',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `uniq_ui_it` (`user_id`,`identity_type`),
   UNIQUE KEY `uniq_identifier_it` (`identifier`,`identity_type`)
@@ -44,9 +44,9 @@ CREATE TABLE `user_client` (
   `client_type` varchar(16) DEFAULT NULL COMMENT '客户端类型(MANAGE:管理端,USER:用户端,MERCHANT:商户端,RIDER:骑手端)',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `uniq_ui_ct` (`user_id`,`client_type`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='用户客户端表';
@@ -62,9 +62,9 @@ CREATE TABLE `user_password`  (
 
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_userid`(`user_id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户密码表';
@@ -90,9 +90,9 @@ CREATE TABLE `login_record`  (
   `lang` varchar(32) NOT NULL DEFAULT '' COMMENT '语言',
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_userid`(`user_id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户登录日志表';

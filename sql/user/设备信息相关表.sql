@@ -13,9 +13,9 @@ CREATE TABLE `device_info` (
 
  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
- `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+ `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
- `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+ `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
  PRIMARY KEY (`id`) USING BTREE,
  UNIQUE KEY `uk_deviceid_appcode` (`deviceid`,`app_code`),
  KEY `idx_appcode` (`app_code`)
@@ -32,9 +32,9 @@ CREATE TABLE `user_device` (
 
  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
- `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+ `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
- `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+ `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
  PRIMARY KEY (`id`) USING BTREE,
  unique KEY `uniq_userid_deviceid` (`user_id`,`deviceid`),
  KEY `idx_deviceid` (`deviceid`)

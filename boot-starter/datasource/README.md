@@ -132,7 +132,7 @@ public class UserInfo extends AuditableModel<UserInfo> {
     private Integer id;
     private String username;
     // 继承的审计字段：createTime, createBy, updateTime, updateBy
-    // createBy/updateBy 为 String，格式为 device:userId（登录设备:用户ID）
+    // createBy/updateBy 为 Integer，存储用户ID
 }
 ```
 
@@ -145,8 +145,8 @@ public class UserAuditableModelProvider implements AuditableModelProvider {
     @Override
     public AuditableModel<?> getAuditableModel() {
         AuditableModel<Model<?>> model = new AuditableModel<>();
-        // 从当前登录用户获取信息，createBy/updateBy 格式为 device:userId
-        String auditBy = getCurrentDevice() + ":" + getCurrentUserId();
+        // 从当前登录用户获取信息，createBy/updateBy 存储用户ID
+        Integer auditBy = getCurrentUserId();
         model.setCreateBy(auditBy);
         model.setCreateTime(LocalDateTime.now());
         model.setUpdateBy(auditBy);

@@ -87,7 +87,7 @@ public class SysMenuResp {
 	/**
 	 * 创建人
 	 */
-	private String createBy;
+	private Integer createBy;
 
 	/**
 	 * 更新时间
@@ -97,7 +97,7 @@ public class SysMenuResp {
 	/**
 	 * 更新人
 	 */
-	private String updateBy;
+	private Integer updateBy;
 
 	private List<SysMenuResp> childrenList;
 

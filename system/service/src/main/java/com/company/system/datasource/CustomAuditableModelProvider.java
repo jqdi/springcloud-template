@@ -10,10 +10,14 @@ import com.company.framework.context.HeaderContextUtil;
 
 @Component
 public class CustomAuditableModelProvider implements AuditableModelProvider {
+    private static final int DEFAULT_CURRENT_USER_ID = 0;
 
     @Override
     public AuditableModel<?> getAuditableModel() {
-        String userId = HeaderContextUtil.currentUserId();
+        Integer userId = HeaderContextUtil.currentUserIdInt();
+        if (userId == null) {
+            userId = DEFAULT_CURRENT_USER_ID;
+        }
         LocalDateTime now = LocalDateTime.now();
 
         AuditableModel<?> auditableModel = new AuditableModel<>();

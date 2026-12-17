@@ -18,9 +18,9 @@ CREATE TABLE `order_pay` (
   
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_order_code` (`order_code`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='订单支付表';
@@ -43,9 +43,9 @@ CREATE TABLE `order_pay_refund` (
   
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_refundordercode` (`refund_order_code`) USING BTREE,
   KEY `idx_ordercode` (`order_code`) USING HASH
@@ -62,9 +62,9 @@ CREATE TABLE `pay_notify` (
   
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='支付通知表';
 
@@ -83,9 +83,9 @@ CREATE TABLE `financial_flow` (
   
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_order_code` (`order_code`),
   KEY `idx_trade_way` (`trade_way`),
@@ -109,9 +109,9 @@ CREATE TABLE `pay_refund_apply` (
   
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_ordercode` (`order_code`),
   KEY `idx_rs_vs` (`refund_status`,`verify_status`)
@@ -137,9 +137,9 @@ CREATE TABLE `inner_callback` (
   
   `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   KEY `idx_status_ndt` (`status`,`next_dispose_time`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='内部回调表';

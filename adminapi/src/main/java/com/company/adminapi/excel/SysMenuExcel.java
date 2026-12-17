@@ -98,7 +98,7 @@ public class SysMenuExcel {
 	 * 创建人
 	 */
 	@ExcelProperty(value = "创建人", converter = UserInfoConverter.class)
-	private String createBy;
+	private Integer createBy;
 
 	/**
 	 * 更新时间
@@ -110,6 +110,6 @@ public class SysMenuExcel {
 	 * 更新人
 	 */
 	@ExcelProperty(value = "更新人", converter = UserInfoConverter.class)
-	private String updateBy;
+	private Integer updateBy;
 
 }

@@ -76,7 +76,7 @@ public class SysUserResp {
 	/**
 	 * 创建人
 	 */
-	private String createBy;
+	private Integer createBy;
 
 	/**
 	 * 更新时间
@@ -86,6 +86,6 @@ public class SysUserResp {
 	/**
 	 * 更新人
 	 */
-	private String updateBy;
+	private Integer updateBy;
 
 }
