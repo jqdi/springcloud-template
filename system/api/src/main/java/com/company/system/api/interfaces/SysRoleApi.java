@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Set;
 
 public interface SysRoleApi {
 
@@ -35,4 +36,6 @@ public interface SysRoleApi {
 	@PostMapping("/grantMenu")
 	Boolean grantMenu(@RequestBody SysRoleGrantMenuReq req);
 
+    @GetMapping("/permissionsByUserId")
+    Set<String> permissionsByUserId(@RequestParam("userId") Integer userId);
 }

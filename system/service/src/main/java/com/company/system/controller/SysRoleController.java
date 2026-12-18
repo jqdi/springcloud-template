@@ -1,8 +1,13 @@
 package com.company.system.controller;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.company.system.constant.Constants;
+import com.company.system.entity.SysMenu;
+import com.company.system.service.SysMenuService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
@@ -32,6 +37,8 @@ public class SysRoleController implements SysRoleApi {
 	private SysRoleService sysRoleService;
 	@Autowired
 	private SysRoleMenuService sysRoleMenuService;
+	@Autowired
+	private SysMenuService sysMenuService;
 
 	private QueryWrapper<SysRole> toQueryWrapper(String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		QueryWrapper<SysRole> queryWrapper = new QueryWrapper<>();
@@ -133,4 +140,22 @@ public class SysRoleController implements SysRoleApi {
 		sysRoleMenuService.grantMenu(req.getRoleId(), req.getMenuIds());
 		return true;
 	}
+
+	@Override
+    public Set<String> permissionsByUserId(Integer userId) {
+        Set<String> permissions = new HashSet<>();
+        boolean isAdmin = sysRoleService.hasRole(userId, Constants.SUPER_ROLE);
+        if (isAdmin) {
+            permissions.add("*:*:*");
+        } else {
+            List<SysMenu> menuList = sysMenuService.getByUserId(userId);
+            menuList.forEach(v -> {
+                if (StringUtils.isNotBlank(v.getPerms())) {
+                    permissions.addAll(Arrays.asList(v.getPerms().trim().split(",")));
+                }
+            });
+        }
+		return permissions;
+	}
+
 }

@@ -8,12 +8,15 @@ import java.util.stream.Collectors;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import com.company.common.response.PageResp;
 import com.company.framework.util.PropertyUtils;
 import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
@@ -31,6 +34,56 @@ public class UserInfoController implements UserInfoApi {
     @Autowired
     private UserInfoService userInfoService;
 
+    private QueryWrapper<UserInfo> toQueryWrapper(String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        QueryWrapper<UserInfo> queryWrapper = new QueryWrapper<>();
+        if (StringUtils.isNotBlank(nickname)) {
+            queryWrapper.like("nickname", nickname);
+        }
+        if (StringUtils.isNotBlank(createTimeStart)) {
+            queryWrapper.ge("create_time", createTimeStart + " 00:00:00");
+        }
+        if (StringUtils.isNotBlank(createTimeEnd)) {
+            queryWrapper.le("create_time", createTimeEnd + " 23:59:59");
+        }
+        if (StringUtils.isNotBlank(updateTimeStart)) {
+            queryWrapper.ge("update_time", updateTimeStart + " 00:00:00");
+        }
+        if (StringUtils.isNotBlank(updateTimeEnd)) {
+            queryWrapper.le("update_time", updateTimeEnd + " 23:59:59");
+        }
+        return queryWrapper;
+    }
+
+    @Override
+    public PageResp<UserInfoResp> page(Long current, Long size, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+
+        long count = userInfoService.count(queryWrapper);
+
+        queryWrapper.orderByDesc("id");
+        List<UserInfo> list = userInfoService.list(PageDTO.of(current, size), queryWrapper);
+
+        List<UserInfoResp> respList = PropertyUtils.copyArrayProperties(list, UserInfoResp.class);
+        return PageResp.of(count, respList);
+    }
+
+    @Override
+    public List<UserInfoResp> list(String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+
+        queryWrapper.orderByDesc("id");
+        List<UserInfo> list = userInfoService.list(queryWrapper);
+
+        List<UserInfoResp> respList = PropertyUtils.copyArrayProperties(list, UserInfoResp.class);
+        return respList;
+    }
+
+    @Override
+    public UserInfoResp query(Integer id) {
+        UserInfo userInfo = userInfoService.getById(id);
+        return PropertyUtils.copyProperties(userInfo, UserInfoResp.class);
+    }
+    
     /**
      * 注册用户（一般用于C端用户注册）
      */

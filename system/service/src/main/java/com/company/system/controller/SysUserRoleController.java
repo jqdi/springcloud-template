@@ -3,6 +3,7 @@ package com.company.system.controller;
 import java.util.List;
 import java.util.Set;
 
+import com.company.system.api.request.SysUserAssignRoleReq;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
@@ -151,4 +152,10 @@ public class SysUserRoleController implements SysUserRoleApi {
 		}
 		return permsSet.contains(permission);
 	}
+
+    @Override
+    public Boolean assignRole(@RequestBody SysUserAssignRoleReq req) {
+        sysUserRoleService.assignRole(req.getUserId(), req.getSysRoleIds());
+        return true;
+    }
 }

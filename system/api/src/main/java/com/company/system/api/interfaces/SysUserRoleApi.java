@@ -1,6 +1,7 @@
 package com.company.system.api.interfaces;
 
 
+import com.company.system.api.request.SysUserAssignRoleReq;
 import com.company.system.api.request.SysUserRoleReq;
 import com.company.common.response.PageResp;
 import com.company.system.api.response.SysUserRoleResp;
@@ -38,4 +39,7 @@ public interface SysUserRoleApi {
 	@GetMapping("/hasPermission")
 	Boolean hasPermission(@RequestParam("userId") Integer userId,
 			@RequestParam("permission") String permission);
+
+    @PostMapping("/assignRole")
+    Boolean assignRole(@RequestBody SysUserAssignRoleReq req);
 }
