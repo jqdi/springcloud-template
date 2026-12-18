@@ -206,30 +206,6 @@ CREATE TABLE `sys_role_menu`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '角色和菜单关联表';
 
 -- ----------------------------
--- Table structure for sys_user
--- ----------------------------
-DROP TABLE IF EXISTS `sys_user`;
-CREATE TABLE `sys_user`  (
-  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `account` varchar(32) NOT NULL DEFAULT '' COMMENT '账号',
-  `nickname` varchar(32) NOT NULL DEFAULT '' COMMENT '昵称',
-  `email` varchar(64) NOT NULL DEFAULT '' COMMENT '用户邮箱',
-  `phonenumber` varchar(32) NOT NULL DEFAULT '' COMMENT '手机号码',
-  `sex` char(1) NOT NULL DEFAULT '0' COMMENT '用户性别(0:男,1:女,2:未知)',
-  `avatar` varchar(255) NOT NULL DEFAULT '' COMMENT '头像地址',
-  `status` varchar(8) NOT NULL DEFAULT 'ON' COMMENT '帐号状态(ON:正常,OFF:停用)',
-  `dept_id` int(11) NOT NULL DEFAULT 0 COMMENT '部门ID',
-  `user_remark` varchar(255) NOT NULL DEFAULT '' COMMENT '用户备注',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
-  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
-  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
-  PRIMARY KEY (`id`) USING BTREE,
-  UNIQUE INDEX `uniq_account`(`account`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户信息表';
-
--- ----------------------------
 -- Table structure for sys_user_role
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_role`;
