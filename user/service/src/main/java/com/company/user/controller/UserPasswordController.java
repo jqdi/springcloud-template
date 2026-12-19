@@ -6,11 +6,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.Map;
 
-import com.company.user.api.enums.UserOauthEnum;
-import com.company.user.entity.UserInfo;
-import com.company.user.entity.UserOauth;
-import com.company.user.mapper.user.UserOauthMapper;
-import com.company.user.service.UserInfoService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,15 +21,19 @@ import com.company.tool.api.request.RetryerInfoReq;
 import com.company.tool.api.request.SendEmailReq;
 import com.company.tool.api.request.SendSmsReq;
 import com.company.tool.api.response.RetryerResp;
+import com.company.user.api.enums.UserOauthEnum;
 import com.company.user.api.interfaces.UserPasswordApi;
 import com.company.user.api.request.SaveNewPasswordReq;
 import com.company.user.api.response.UserPasswordTipsResp;
+import com.company.user.entity.UserOauth;
 import com.company.user.entity.UserPassword;
 import com.company.user.feign.FeignConstants;
 import com.company.user.feign.client.EmailFeign;
 import com.company.user.feign.client.RetryerFeign;
 import com.company.user.feign.client.SmsFeign;
 import com.company.user.request.RemindPasswordExpireReq;
+import com.company.user.service.UserInfoService;
+import com.company.user.service.UserOauthService;
 import com.company.user.service.UserPasswordService;
 import com.google.common.collect.Maps;
 
@@ -49,9 +48,7 @@ public class UserPasswordController implements UserPasswordApi {
 	@Autowired
 	private UserPasswordService userPasswordService;
 	@Autowired
-	private UserInfoService userInfoService;
-	@Autowired
-	private UserOauthMapper userOauthMapper;
+	private UserOauthService userOauthService;
 	@Autowired
 	private RetryerFeign retryerFeign;
 	@Autowired
@@ -109,7 +106,12 @@ public class UserPasswordController implements UserPasswordApi {
     }
 
 	@Override
-	public Void saveNewPassword(SaveNewPasswordReq saveNewPasswordReq) {
+    public Void saveNewPassword(SaveNewPasswordReq saveNewPasswordReq) {
+        UserPassword lastUserPassword = userPasswordService.getLastByUserId(saveNewPasswordReq.getUserId());
+        if (lastUserPassword != null && StringUtils.equals(saveNewPasswordReq.getPassword(), lastUserPassword.getPassword())) {
+            return null;
+        }
+
 		UserPassword userPassword = new UserPassword();
 		userPassword.setUserId(saveNewPasswordReq.getUserId());
 		userPassword.setPassword(saveNewPasswordReq.getPassword());
@@ -165,7 +167,7 @@ public class UserPasswordController implements UserPasswordApi {
 		long days = LocalDateTimeUtil.between(now, userPassword.getExpireTime(), ChronoUnit.DAYS);
 		String daysStr = String.valueOf(days + 1);
 
-        UserOauth userOauthEmail = userOauthMapper.selectByUserIdIdentityType(userId, UserOauthEnum.IdentityType.EMAIL);
+        UserOauth userOauthEmail = userOauthService.selectByUserIdIdentityType(userId, UserOauthEnum.IdentityType.EMAIL);
 		if (userOauthEmail != null) {// 发邮件
 			SendEmailReq sendEmailReq = new SendEmailReq();
             String email = userOauthEmail.getIdentifier();
@@ -179,7 +181,7 @@ public class UserPasswordController implements UserPasswordApi {
 			emailFeign.send(sendEmailReq);
 		}
 
-        UserOauth userOauthMobile = userOauthMapper.selectByUserIdIdentityType(userId, UserOauthEnum.IdentityType.MOBILE);
+        UserOauth userOauthMobile = userOauthService.selectByUserIdIdentityType(userId, UserOauthEnum.IdentityType.MOBILE);
 		if (userOauthMobile != null) {// 发短信
 			SendSmsReq sendEmailReq = new SendSmsReq();
             String mobile = userOauthMobile.getIdentifier();

@@ -1,5 +1,6 @@
 package com.company.user.service;
 
+import com.company.framework.lock.annotation.Lock;
 import org.springframework.stereotype.Component;
 
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -11,6 +12,7 @@ import com.company.user.mapper.user.UserOauthMapper;
 @Component
 public class UserOauthService extends ServiceImpl<UserOauthMapper, UserOauth> implements IService<UserOauth> {
 
+    @Lock("'lock:bindOauth:'+#userId")
     public Boolean bindOauth(Integer userId, UserOauthEnum.IdentityType identityType, String identifier, String certificate) {
         // userOauthMapper.bindOauth(userId, identityType, identifier, certificate);
         UserOauth userOauth1 = baseMapper.selectByUserIdIdentityType(userId, identityType);
@@ -33,5 +35,13 @@ public class UserOauthService extends ServiceImpl<UserOauthMapper, UserOauth> im
             .setCertificate(certificate);
         baseMapper.insert(userOauth);
         return true;
+    }
+
+    public UserOauth selectByIdentityTypeIdentifier(UserOauthEnum.IdentityType identityType, String identifier) {
+        return baseMapper.selectByIdentityTypeIdentifier(identityType, identifier);
+    }
+
+    public UserOauth selectByUserIdIdentityType(Integer userId, UserOauthEnum.IdentityType identityType) {
+        return baseMapper.selectByUserIdIdentityType(userId, identityType);
     }
 }

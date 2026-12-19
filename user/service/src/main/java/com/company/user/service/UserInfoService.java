@@ -137,6 +137,14 @@ public class UserInfoService extends ServiceImpl<UserInfoMapper, UserInfo> imple
             if (StrUtil.isNotBlank(username) && userOauthUsername == null) {
                 userOauthService.bindOauth(userId, UserOauthEnum.IdentityType.USERNAME, username, null);
             }
+            userClientMapper.insert(new UserClient().setUserId(userId).setClientType(clientType.getCode()));
+
+            // 发布绑定新客户端事件（可理解为单客户端注册事件）
+            Map<String, Object> params = Maps.newHashMap();
+            params.put("userId", userId);
+            params.put("clientType", clientType.getCode());
+            params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+            messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_BIND_CLIENT.EXCHANGE);
             return userId;
         }
 
