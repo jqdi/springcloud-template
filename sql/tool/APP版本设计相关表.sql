@@ -5,7 +5,7 @@ CREATE TABLE `app_info` (
   `platform` varchar(16) NOT NULL COMMENT '平台(Android、iOS)',
   `logo` varchar(255) DEFAULT NULL COMMENT '图标',
 
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -31,7 +31,7 @@ CREATE TABLE `app_version` (
   `total_count` bigint(20) NOT NULL DEFAULT 0 COMMENT '总设备量（创建/发布时统计 device_info 设备数）',
   `update_count` bigint(20) NOT NULL DEFAULT 0 COMMENT '已升级设备数（device_info.version = 本记录 version 的设备数）',
 
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

@@ -19,7 +19,7 @@ CREATE TABLE `order` (
   `sub_order_url` varchar(128) NOT NULL DEFAULT '' COMMENT '子订单查询地址',
   `attach` varchar(255) DEFAULT null COMMENT '附加参数',
 
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -42,8 +42,8 @@ CREATE TABLE `order_product` (
   `product_name` varchar(255) NOT NULL DEFAULT '' COMMENT '商品名称',
   `product_image` varchar(255) NOT NULL DEFAULT '' COMMENT '商品小图',
   `attach` varchar(255) DEFAULT null COMMENT '附加参数',
-  
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

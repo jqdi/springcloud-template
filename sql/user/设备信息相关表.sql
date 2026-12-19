@@ -11,7 +11,7 @@ CREATE TABLE `device_info` (
  `request_user_agent` varchar(255) DEFAULT NULL COMMENT '请求UserAgent',
  `time` datetime DEFAULT NULL COMMENT '时间',
 
- `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+ `remark` varchar(255) NULL COMMENT '备注',
  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -30,7 +30,7 @@ CREATE TABLE `user_device` (
  `last_login_time` datetime DEFAULT NULL COMMENT '最后登录时间',
  `last_logout_time` datetime DEFAULT NULL COMMENT '最后登出时间',
 
- `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+ `remark` varchar(255) NULL COMMENT '备注',
  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

@@ -9,7 +9,7 @@ CREATE TABLE `member_buy_order` (
   `add_days` int(11) NOT NULL DEFAULT '0' COMMENT '续期增加天数',
   `refund_service_amount` decimal(12,2) NOT NULL DEFAULT '0.00' COMMENT '退款手续费',
 
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

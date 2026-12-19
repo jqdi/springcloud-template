@@ -3,7 +3,7 @@ CREATE TABLE `user_source` (
   `deviceid` varchar(32) NOT NULL DEFAULT '' COMMENT '设备ID',
   `source` varchar(32) NOT NULL DEFAULT '' COMMENT '来源',
   `time` datetime NOT NULL COMMENT '时间',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

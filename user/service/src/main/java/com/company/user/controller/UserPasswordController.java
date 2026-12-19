@@ -32,7 +32,6 @@ import com.company.user.feign.client.EmailFeign;
 import com.company.user.feign.client.RetryerFeign;
 import com.company.user.feign.client.SmsFeign;
 import com.company.user.request.RemindPasswordExpireReq;
-import com.company.user.service.UserInfoService;
 import com.company.user.service.UserOauthService;
 import com.company.user.service.UserPasswordService;
 import com.google.common.collect.Maps;

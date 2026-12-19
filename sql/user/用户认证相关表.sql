@@ -1,7 +1,3 @@
-
--- ----------------------------
--- Table structure for user_info
--- ----------------------------
 DROP TABLE IF EXISTS `user_info`;
 CREATE TABLE `user_info` (
   `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'id',
@@ -18,9 +14,6 @@ CREATE TABLE `user_info` (
 
 INSERT INTO `user_info` (`id`, `nickname`, `avatar`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, '管理员', 'https://vue.ruoyi.vip/static/img/profile.473f5971.jpg', NULL, '2026-12-19 18:46:18', 1, '2026-12-19 18:47:12', 1);
 
--- ----------------------------
--- Table structure for user_oauth
--- ----------------------------
 DROP TABLE IF EXISTS `user_oauth`;
 CREATE TABLE `user_oauth` (
   `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'id',
@@ -46,8 +39,8 @@ CREATE TABLE `user_client` (
   `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'id',
   `user_id` int(11) NOT NULL COMMENT 'user_info.id',
   `client_type` varchar(16) DEFAULT NULL COMMENT '客户端类型(MANAGE:管理端,USER:用户端,MERCHANT:商户端,RIDER:骑手端)',
-  `remark` varchar(255) NULL COMMENT '备注',
 
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -77,9 +70,6 @@ CREATE TABLE `user_password`  (
 
 INSERT INTO `user_password` (`id`, `user_id`, `password`, `expire_time`, `expire_login_times`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'e10adc3949ba59abbe56e057f20f883e', '9999-12-31 23:59:59', 0, '', '2026-12-19 18:39:35', 1, '2026-12-19 18:49:38', 1);
 
--- ----------------------------
--- Table structure for login_record
--- ----------------------------
 DROP TABLE IF EXISTS `login_record`;
 CREATE TABLE `login_record`  (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
