@@ -34,14 +34,14 @@ public class SysUserResp {
     /**
      * 用户邮箱
      */
-    @Sensitive(DesensitizedType.EMAIL) // 需要对字段做脱敏，继承原类覆盖原属性并增加注解
+    @Sensitive(DesensitizedType.EMAIL) // 需要对字段做脱敏
     private String email;
 
     /**
      * 手机号码
      */
-    @Sensitive(DesensitizedType.MOBILE) // 需要对字段做脱敏，继承原类覆盖原属性并增加注解
-    private String phonenumber;
+    @Sensitive(DesensitizedType.MOBILE) // 需要对字段做脱敏
+    private String mobile;
 
     /**
      * 用户性别(0:男,1:女,2:未知)
@@ -64,16 +64,6 @@ public class SysUserResp {
     private Integer deptId;
 
     /**
-     * 用户备注
-     */
-    private String userRemark;
-
-    /**
-     * 备注
-     */
-    private String remark;
-
-    /**
      * 创建时间
      */
     private LocalDateTime createTime;
@@ -82,14 +72,4 @@ public class SysUserResp {
      * 创建人
      */
     private Integer createBy;
-
-    /**
-     * 更新时间
-     */
-    private LocalDateTime updateTime;
-
-    /**
-     * 更新人
-     */
-    private Integer updateBy;
 }

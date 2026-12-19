@@ -79,8 +79,6 @@ public class SysUserController {
 //        resp.setRemark(userInfoResp.getRemark());
 //        resp.setCreateTime(userInfoResp.getCreateTime());
 //        resp.setCreateBy(userInfoResp.getCreateBy());
-//        resp.setUpdateTime(userInfoResp.getUpdateTime());
-//        resp.setUpdateBy(userInfoResp.getUpdateBy());
 		return resp;
 	}
 
