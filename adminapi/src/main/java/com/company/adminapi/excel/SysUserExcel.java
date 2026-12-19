@@ -26,7 +26,7 @@ public class SysUserExcel {
 	 * 账号
 	 */
 	@ExcelProperty(value = "账号")
-	private String account;
+	private String username;
 
 	/**
 	 * 昵称

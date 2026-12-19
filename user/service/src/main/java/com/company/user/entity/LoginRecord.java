@@ -36,7 +36,7 @@ public class LoginRecord extends AuditableModel<LoginRecord> {
 	/**
 	 * 登录账户
 	 */
-	private String account;
+	private String username;
 
 	/**
 	 * 设备(WEB:web端)

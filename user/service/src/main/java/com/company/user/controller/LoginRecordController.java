@@ -23,7 +23,7 @@ public class LoginRecordController implements LoginRecordApi {
 	@Autowired
 	private LoginRecordService loginRecordService;
 
-	private QueryWrapper<LoginRecord> toQueryWrapper(Integer userId, String loginTimeStart, String loginTimeEnd, String account, String device, String platform, String operator, String version, String deviceid, String channel, String ip, String address, String source, String lang, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	private QueryWrapper<LoginRecord> toQueryWrapper(Integer userId, String loginTimeStart, String loginTimeEnd, String username, String device, String platform, String operator, String version, String deviceid, String channel, String ip, String address, String source, String lang, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		QueryWrapper<LoginRecord> queryWrapper = new QueryWrapper<>();
 		if (userId != null) {
 			queryWrapper.eq("user_id", userId);
@@ -34,8 +34,8 @@ public class LoginRecordController implements LoginRecordApi {
 		if (StringUtils.isNotBlank(loginTimeEnd)) {
 			queryWrapper.le("login_time", loginTimeEnd + " 23:59:59");
 		}
-		if (StringUtils.isNotBlank(account)) {
-			queryWrapper.like("account", account);
+		if (StringUtils.isNotBlank(username)) {
+			queryWrapper.like("username", username);
 		}
 		if (StringUtils.isNotBlank(device)) {
 			queryWrapper.like("device", device);
@@ -83,8 +83,8 @@ public class LoginRecordController implements LoginRecordApi {
 	}
 
 	@Override
-	public PageResp<LoginRecordResp> page(Long current, Long size, Integer userId, String loginTimeStart, String loginTimeEnd, String account, String device, String platform, String operator, String version, String deviceid, String channel, String ip, String address, String source, String lang, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
-		QueryWrapper<LoginRecord> queryWrapper = toQueryWrapper(userId, loginTimeStart, loginTimeEnd, account, device, platform, operator, version, deviceid, channel, ip, address, source, lang, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+	public PageResp<LoginRecordResp> page(Long current, Long size, Integer userId, String loginTimeStart, String loginTimeEnd, String username, String device, String platform, String operator, String version, String deviceid, String channel, String ip, String address, String source, String lang, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+		QueryWrapper<LoginRecord> queryWrapper = toQueryWrapper(userId, loginTimeStart, loginTimeEnd, username, device, platform, operator, version, deviceid, channel, ip, address, source, lang, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
 		long count = loginRecordService.count(queryWrapper);
 		if (count == 0) {
@@ -99,8 +99,8 @@ public class LoginRecordController implements LoginRecordApi {
 	}
 
 	@Override
-	public List<LoginRecordResp> list(Integer userId, String loginTimeStart, String loginTimeEnd, String account, String device, String platform, String operator, String version, String deviceid, String channel, String ip, String address, String source, String lang, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
-		QueryWrapper<LoginRecord> queryWrapper = toQueryWrapper(userId, loginTimeStart, loginTimeEnd, account, device, platform, operator, version, deviceid, channel, ip, address, source, lang, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+	public List<LoginRecordResp> list(Integer userId, String loginTimeStart, String loginTimeEnd, String username, String device, String platform, String operator, String version, String deviceid, String channel, String ip, String address, String source, String lang, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+		QueryWrapper<LoginRecord> queryWrapper = toQueryWrapper(userId, loginTimeStart, loginTimeEnd, username, device, platform, operator, version, deviceid, channel, ip, address, source, lang, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
 		queryWrapper.orderByDesc("id");
 		List<LoginRecord> list = loginRecordService.list(queryWrapper);

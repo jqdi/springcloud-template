@@ -12,11 +12,11 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LoginReq {
 	@NotBlank(message = "账号不能为空")
-	String account;
+	String username;
 
 	@NotBlank(message = "密码不能为空")
 	String password;
-	
+
 	String uuid;
 
 	String code;

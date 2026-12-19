@@ -77,7 +77,7 @@ CREATE TABLE `login_record`  (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'id',
   `user_id` int(11) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'user_info.id',
   `login_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '登录时间',
-  `account` varchar(32) NOT NULL DEFAULT '' COMMENT '登录账户',
+  `username` varchar(32) NOT NULL DEFAULT '' COMMENT '登录账户',
   `device` varchar(16) NOT NULL DEFAULT '' COMMENT '设备(ADMIN:admin端)',
   `platform` varchar(32) NOT NULL DEFAULT '' COMMENT '平台',
   `operator` varchar(32) NOT NULL DEFAULT '' COMMENT '操作系统',

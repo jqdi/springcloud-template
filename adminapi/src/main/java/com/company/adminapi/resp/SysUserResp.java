@@ -24,7 +24,7 @@ public class SysUserResp {
     /**
      * 账号
      */
-    private String account;
+    private String username;
 
     /**
      * 昵称

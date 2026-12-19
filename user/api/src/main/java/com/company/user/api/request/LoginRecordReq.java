@@ -31,7 +31,7 @@ public class LoginRecordReq {
 	/**
 	 * 登录账户
 	 */
-	private String account;
+	private String username;
 
 	/**
 	 * 设备(ADMIN:admin端)

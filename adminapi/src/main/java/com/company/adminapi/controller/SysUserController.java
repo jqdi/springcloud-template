@@ -53,7 +53,7 @@ public class SysUserController {
 	@RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = UserIdNicknameConverter.class)
 	@RequirePermissions("system:sysUser:query")
 	@GetMapping("/page")
-	public PageResp<SysUserResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String account, String nickname, String email, String phonenumber, String sex, String avatar, String status, Integer deptId, String userRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public PageResp<SysUserResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String username, String nickname, String email, String phonenumber, String sex, String avatar, String status, Integer deptId, String userRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
         PageResp<UserInfoResp> pageResp = userInfoFeign.page(current, size, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 		List<SysUserResp> respList = PropertyUtils.copyArrayProperties(pageResp.getList(), SysUserResp.class);
         return PageResp.of(pageResp.getTotal(), respList);
@@ -139,7 +139,7 @@ public class SysUserController {
 	@OperationLog(title = "用户信息导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
 	@RequirePermissions("system:sysUser:export")
 	@GetMapping("/export")
-	public void export(HttpServletResponse response, String account, String nickname, String email, String phonenumber, String sex, String avatar, String status, Integer deptId, String userRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public void export(HttpServletResponse response, String username, String nickname, String email, String phonenumber, String sex, String avatar, String status, Integer deptId, String userRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		List<UserInfoResp> listResp = userInfoFeign.list(nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
         List<SysUserExcel> excelList = listResp.stream().map(v -> {
             SysUserExcel sysUserExcel = new SysUserExcel();

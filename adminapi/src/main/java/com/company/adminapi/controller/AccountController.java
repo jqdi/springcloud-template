@@ -73,11 +73,11 @@ public class AccountController {
 
 	@PostMapping(value = "/login")
     public LoginResp login(@Valid @RequestBody LoginReq loginReq) {
-        String account = loginReq.getAccount();
+        String username = loginReq.getUsername();
         String userIdStr = null;
         try {
             userIdStr = loginClient.login(LoginParams.builder()
-                .usernamePasswordCode(account, loginReq.getPassword(), loginReq.getUuid() + ":" + loginReq.getCode()).build());
+                .usernamePasswordCode(username, loginReq.getPassword(), loginReq.getUuid() + ":" + loginReq.getCode()).build());
         } catch (LoginException e) {
             ExceptionUtil.throwException(e.getMessage());
         }
@@ -100,7 +100,7 @@ public class AccountController {
 			tokenValue = tokenPrefix + " " + tokenValue;
 		}
 
-		publishLoginEvent(userId, device, account);
+		publishLoginEvent(userId, device, username);
 
         LoginResp resp = new LoginResp();
         resp.setToken(tokenValue);
@@ -109,12 +109,12 @@ public class AccountController {
 	}
 
 	// 发布登录事件
-	private void publishLoginEvent(Integer userId, String device, String account) {
+	private void publishLoginEvent(Integer userId, String device, String username) {
 		Map<String, Object> params = Maps.newHashMap();
 		params.put("clientType", UserClientEnum.ClientType.MANAGE.getCode());
 		params.put("device", device);
 		params.put("userId", userId);
-		params.put("account", account);
+		params.put("username", username);
 		params.put("loginTime", LocalDateTimeUtil.formatNormal(LocalDateTime.now()));
 		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
 		messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_LOGIN.EXCHANGE);

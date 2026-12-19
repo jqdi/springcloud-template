@@ -136,7 +136,7 @@ public class AccountController {
         SaveNewPasswordReq req = new SaveNewPasswordReq();
         req.setUserId(userId);
         req.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
-        sysUserPasswordFeign.saveNewPassword(req);
+        userPasswordFeign.saveNewPassword(req);
         */
 
 		return Collections.singletonMap("value", "注册成功");
@@ -199,7 +199,7 @@ public class AccountController {
         SaveNewPasswordReq req = new SaveNewPasswordReq();
         req.setUserId(userId);
         req.setPassword(PassWordUtil.md5(regByMobileReq.getPassword()));
-        sysUserPasswordFeign.saveNewPassword(req);
+        userPasswordFeign.saveNewPassword(req);
         */
 
         return Collections.singletonMap("value", "注册成功");
