@@ -8,6 +8,6 @@ import com.company.user.api.enums.UserClientEnum;
 import com.company.user.entity.UserClient;
 
 public interface UserClientMapper extends BaseMapper<UserClient> {
-    @Select("select * from user_client where user_id = #{userId} and identity_type = #{clientType.code}")
+    @Select("select * from user_client where user_id = #{userId} and client_type = #{clientType.code}")
     UserClient selectByUserIdClientType(@Param("userId") Integer userId, @Param("clientType") UserClientEnum.ClientType clientType);
 }

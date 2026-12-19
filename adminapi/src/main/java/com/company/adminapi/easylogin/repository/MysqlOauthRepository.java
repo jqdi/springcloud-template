@@ -22,7 +22,7 @@ public class MysqlOauthRepository implements OauthRepository {
 
 	@Override
 	public String getUserId(String identityType, String identifier) {
-        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.valueOf(identityType), identifier);
+        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.of(identityType), identifier);
 		if (userOauthResp == null) {
 			ExceptionUtil.throwException("账号不存在");
 		}
