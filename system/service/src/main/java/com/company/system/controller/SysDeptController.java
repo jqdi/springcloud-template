@@ -1,10 +1,16 @@
 package com.company.system.controller;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
+import com.company.system.api.request.SysUserAssignDeptReq;
+import com.company.system.service.SysUserDeptService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,6 +31,8 @@ public class SysDeptController implements SysDeptApi {
 
 	@Autowired
 	private SysDeptService sysDeptService;
+    @Autowired
+    private SysUserDeptService sysUserDeptService;
 
 	private QueryWrapper<SysDept> toQueryWrapper(Integer parentId, String parentIds, String name, Integer orderNum, String status) {
 		QueryWrapper<SysDept> queryWrapper = new QueryWrapper<>();
@@ -99,4 +107,25 @@ public class SysDeptController implements SysDeptApi {
 		boolean success = sysDeptService.removeByIds(idList);
 		return success;
 	}
+
+    @Override
+    public Set<Integer> listDeptIdByUserId(Integer userId) {
+        return sysUserDeptService.listDeptIdByUserId(userId);
+    }
+
+    @Override
+    public Set<Integer> listUserIdByDeptId(Integer deptId) {
+        return sysUserDeptService.listUserIdByDeptId(deptId);
+    }
+
+    @Override
+    public Boolean assignDept(@RequestBody SysUserAssignDeptReq req) {
+        sysUserDeptService.assignDept(req.getUserId(), req.getDeptIds());
+        return true;
+    }
+
+    @Override
+    public Map<Integer, Set<Integer>> mapDeptIdsByUserIds(Collection<Integer> userIds) {
+        return sysUserDeptService.mapDeptIdsByUserIds(userIds);
+    }
 }

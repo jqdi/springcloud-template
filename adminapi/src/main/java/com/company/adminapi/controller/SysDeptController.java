@@ -10,6 +10,7 @@ import com.company.common.response.PageResp;
 import com.company.framework.util.PropertyUtils;
 import com.company.adminapi.feign.client.SysDeptFeign;
 import com.company.system.api.request.SysDeptReq;
+import com.company.system.api.request.SysUserAssignDeptReq;
 import com.company.system.api.response.SysDeptResp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
@@ -20,6 +21,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 import java.util.List;
+import java.util.Set;
 
 @Validated
 @RestController
@@ -72,6 +74,25 @@ public class SysDeptController {
 		List<SysDeptResp> listResp = sysDeptFeign.list(parentId, parentIds, name, orderNum, status);
 		List<SysDeptExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysDeptExcel.class);
 		ExcelUtil.write2httpResponse(response, "部门", SysDeptExcel.class, excelList);
+	}
+
+	@RequirePermissions("system:sysDept:query")
+	@GetMapping("/listDeptIdByUserId")
+	public Set<Integer> listDeptIdByUserId(Integer userId) {
+		return sysDeptFeign.listDeptIdByUserId(userId);
+	}
+
+	@RequirePermissions("system:sysDept:query")
+	@GetMapping("/listUserIdByDeptId")
+	public Set<Integer> listUserIdByDeptId(Integer deptId) {
+		return sysDeptFeign.listUserIdByDeptId(deptId);
+	}
+
+	@OperationLog(title = "用户分配部门", businessType = BusinessType.GRANT)
+	@RequirePermissions("system:sysDept:assignDept")
+	@PostMapping("/assignDept")
+	public Boolean assignDept(@RequestBody SysUserAssignDeptReq req) {
+		return sysDeptFeign.assignDept(req);
 	}
 
 }

@@ -34,12 +34,18 @@ public class UserOauthController implements UserOauthApi {
 	@Override
 	public Map<String, String> selectIdentifier(Integer userId, UserOauthEnum.IdentityType identityType) {
 		UserOauth userOauth = userOauthService.selectByUserIdIdentityType(userId, identityType);
+		if (userOauth == null) {
+			return Collections.emptyMap();
+		}
         return Collections.singletonMap("value", userOauth.getIdentifier());
 	}
 
 	@Override
 	public Map<String, String> selectCertificate(Integer userId, UserOauthEnum.IdentityType identityType) {
 		UserOauth userOauth = userOauthService.selectByUserIdIdentityType(userId, identityType);
+		if (userOauth == null) {
+			return Collections.emptyMap();
+		}
         return Collections.singletonMap("value", userOauth.getCertificate());
 	}
 

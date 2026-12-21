@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.system.mapper.SysUserDeptMapper">
+
+    <insert id="grant">
+        insert into sys_user_dept(user_id, dept_id)
+        values
+        <foreach collection="deptIds" item="deptId" separator=",">
+            (#{userId}, #{deptId})
+        </foreach>
+    </insert>
+
+    <delete id="revoke">
+        delete from sys_user_dept
+        where user_id = #{userId}
+        <choose>
+            <when test="deptIds != null and deptIds.size() > 0">
+                and dept_id in
+                <foreach collection="deptIds" item="deptId" open="(" separator="," close=")">
+                    #{deptId}
+                </foreach>
+            </when>
+            <otherwise>
+                and false
+            </otherwise>
+        </choose>
+    </delete>
+</mapper>
