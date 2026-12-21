@@ -120,6 +120,8 @@ public class SysUserController {
         Map<String, String> userIdIdentityTypeIdentifierMap = userOauthRespList.stream().collect(Collectors
             .toMap(v -> v.getUserId() + "_" + UserOauthEnum.IdentityType.of(v.getIdentityType()), UserOauthResp::getIdentifier));
 
+        Map<Integer, Set<Integer>> userDeptMap = sysDeptFeign.mapDeptIdsByUserIds(userIds);
+
         List<SysUserResp> sysUserList = list.stream().map(v -> {
             SysUserResp sysUserResp = new SysUserResp();
             sysUserResp.setId(v.getId());
@@ -128,11 +130,13 @@ public class SysUserController {
             sysUserResp.setEmail(userIdIdentityTypeIdentifierMap.get(v.getId() + "_" + UserOauthEnum.IdentityType.EMAIL));
             sysUserResp.setMobile(userIdIdentityTypeIdentifierMap.get(v.getId() + "_" + UserOauthEnum.IdentityType.MOBILE));
             sysUserResp.setAvatar(v.getAvatar());
+
+            Set<Integer> deptIds = userDeptMap.getOrDefault(sysUserResp.getId(), Collections.emptySet());
+            sysUserResp.setDeptId(deptIds.isEmpty() ? null : deptIds.iterator().next());
+//            sysUserResp.setCreateTime(v.getCreateTime());
+//            sysUserResp.setCreateBy(v.getCreateBy());
             return sysUserResp;
         }).collect(Collectors.toList());
-
-        // 填充用户关联的部门
-        fillDeptToSysUserList(sysUserList);
 
         return PageResp.of(pageResp.getTotal(), sysUserList);
     }
@@ -167,24 +171,6 @@ public class SysUserController {
         }
         resp.setDeptId(deptIds.isEmpty() ? null : deptIds.iterator().next());
         return resp;
-    }
-
-    /**
-     * 填充用户列表的部门信息（deptIds + 兼容字段 deptId）
-     */
-    private void fillDeptToSysUserList(List<SysUserResp> sysUserList) {
-        if (CollectionUtils.isEmpty(sysUserList)) {
-            return;
-        }
-        Set<Integer> userIdList = sysUserList.stream().map(SysUserResp::getId).collect(Collectors.toSet());
-        Map<Integer, Set<Integer>> userDeptMap = sysDeptFeign.mapDeptIdsByUserIds(userIdList);
-        if (userDeptMap == null) {
-            userDeptMap = Collections.emptyMap();
-        }
-        for (SysUserResp sysUserResp : sysUserList) {
-            Set<Integer> deptIds = userDeptMap.getOrDefault(sysUserResp.getId(), Collections.emptySet());
-            sysUserResp.setDeptId(deptIds.isEmpty() ? null : deptIds.iterator().next());
-        }
     }
 
     @OperationLog(title = "用户信息保存", businessType = BusinessType.INSERT)
