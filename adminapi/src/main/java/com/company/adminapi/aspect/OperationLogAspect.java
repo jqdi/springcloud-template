@@ -119,7 +119,8 @@ public class OperationLogAspect {
 			params.setJsonResult(jsonResultStr);
 		}
 		// 设置消耗时间
-		params.setCostTime((int) (System.currentTimeMillis() - TIME_THREADLOCAL.get()));
+		Long startTime = TIME_THREADLOCAL.get();
+		params.setCostTime(startTime == null ? 0 : (int) (System.currentTimeMillis() - startTime));
 		params.setOperTime(LocalDateTime.now());
 
 		try {

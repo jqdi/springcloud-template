@@ -60,11 +60,11 @@ public class SysDeptController {
     @OperationLog(title = "部门删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysDept:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysDeptFeign.remove(idList);
+        return sysDeptFeign.remove(idList);
 	}
 
 	@OperationLog(title = "部门导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)

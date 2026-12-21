@@ -66,11 +66,11 @@ public class SysRoleController {
     @OperationLog(title = "角色信息删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysRole:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysRoleFeign.remove(idList);
+        return sysRoleFeign.remove(idList);
 	}
 
 	@OperationLog(title = "角色信息导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)

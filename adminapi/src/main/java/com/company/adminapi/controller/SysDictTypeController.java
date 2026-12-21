@@ -58,11 +58,11 @@ public class SysDictTypeController {
     @OperationLog(title = "字典类型删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysDictType:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysDictTypeFeign.remove(idList);
+        return sysDictTypeFeign.remove(idList);
 	}
 
 	@OperationLog(title = "字典类型导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)

@@ -12,11 +12,9 @@ import org.springframework.util.CollectionUtils;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 @Service
@@ -54,6 +52,9 @@ public class SysUserDeptService extends ServiceImpl<SysUserDeptMapper, SysUserDe
      */
     @Transactional(rollbackFor = Exception.class)
     public void assignDept(Integer userId, Set<Integer> deptIds) {
+        if (userId == null || deptIds == null) {
+            return;
+        }
         Set<Integer> oldDeptIdSet = this.listDeptIdByUserId(userId);
         Set<Integer> deptIdsToDel = oldDeptIdSet.stream().filter(v -> !deptIds.contains(v)).collect(Collectors.toSet());
         if (!deptIdsToDel.isEmpty()) {

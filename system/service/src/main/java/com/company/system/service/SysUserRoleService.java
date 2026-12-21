@@ -19,6 +19,9 @@ public class SysUserRoleService extends ServiceImpl<SysUserRoleMapper, SysUserRo
 
 	@Transactional(rollbackFor = Exception.class)
 	public void assignRole(Integer userId, Set<Integer> roleIds) {
+		if (userId == null || roleIds == null) {
+			return;
+		}
 		Set<Integer> oldRoleIdSet = this.listRoleIdByUserId(userId);
 		Set<Integer> roleIdsToDel = oldRoleIdSet.stream().filter(v -> !roleIds.contains(v)).collect(Collectors.toSet());
 		if (!roleIdsToDel.isEmpty()) {
