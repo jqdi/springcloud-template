@@ -20,4 +20,6 @@ public class AssignUserReq {
 
 	@NotBlank(message = "密码不能为空")
 	String password;
+
+    Integer deptId;
 }

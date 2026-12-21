@@ -1,10 +1,13 @@
 package com.company.user.service;
 
-import com.company.framework.lock.annotation.Lock;
+import java.util.Collection;
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.company.framework.lock.annotation.Lock;
 import com.company.user.api.enums.UserOauthEnum;
 import com.company.user.entity.UserOauth;
 import com.company.user.mapper.user.UserOauthMapper;
@@ -43,5 +46,9 @@ public class UserOauthService extends ServiceImpl<UserOauthMapper, UserOauth> im
 
     public UserOauth selectByUserIdIdentityType(Integer userId, UserOauthEnum.IdentityType identityType) {
         return baseMapper.selectByUserIdIdentityType(userId, identityType);
+    }
+
+    public List<UserOauth> listByUserIds(Collection<Integer> userIds) {
+        return baseMapper.listByUserIds(userIds);
     }
 }

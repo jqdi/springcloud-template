@@ -1,6 +1,8 @@
 package com.company.user.controller;
 
+import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 import javax.validation.Valid;
@@ -53,5 +55,11 @@ public class UserOauthController implements UserOauthApi {
     public Boolean bindOauth(@RequestBody @Valid UserOauthReq userInfoReq) {
         return userOauthService.bindOauth(userInfoReq.getUserId(), userInfoReq.getIdentityType(), userInfoReq.getIdentifier(),
             userInfoReq.getCertificate());
+    }
+
+    @Override
+    public List<UserOauthResp> listByUserIds(Collection<Integer> userIds) {
+        List<UserOauth> userOauthList = userOauthService.listByUserIds(userIds);
+        return PropertyUtils.copyArrayProperties(userOauthList, UserOauthResp.class);
     }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.company.user.mapper.user.UserOauthMapper">
+    <select id="listByUserIds" resultType="com.company.user.entity.UserOauth">
+        select * from user_oauth
+        where
+        <choose>
+            <when test="userIds != null and userIds.size() > 0">
+                user_id in
+                <foreach collection="userIds" open="(" item="item" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </when>
+            <otherwise>
+                1 != 1
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

@@ -1,5 +1,8 @@
 package com.company.user.mapper.user;
 
+import java.util.Collection;
+import java.util.List;
+
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -26,4 +29,6 @@ public interface UserOauthMapper extends BaseMapper<UserOauth> {
 	@Select("select * from user_oauth where user_id = #{userId} and identity_type = #{identityType.code}")
 	UserOauth selectByUserIdIdentityType(@Param("userId") Integer userId,
 			@Param("identityType") UserOauthEnum.IdentityType identityType);
+
+    List<UserOauth> listByUserIds(@Param("userIds") Collection<Integer> userIds);
 }

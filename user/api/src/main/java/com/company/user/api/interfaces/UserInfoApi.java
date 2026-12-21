@@ -15,10 +15,21 @@ import com.company.user.api.response.UserInfoResp;
 public interface UserInfoApi {
 
     @GetMapping("/page")
-    PageResp<UserInfoResp> page(@RequestParam(value = "current") Long current, @RequestParam(value = "size") Long size, @RequestParam(value = "nickname", required = false) String nickname, @RequestParam(value = "createTimeStart", required = false) String createTimeStart, @RequestParam(value = "createTimeEnd", required = false) String createTimeEnd, @RequestParam(value = "updateTimeStart", required = false) String updateTimeStart, @RequestParam(value = "updateTimeEnd", required = false) String updateTimeEnd);
+    PageResp<UserInfoResp> page(@RequestParam(value = "current") Long current, @RequestParam(value = "size") Long size,
+        @RequestParam(value = "userIds", required = false) Collection<Integer> userIds,
+        @RequestParam(value = "nickname", required = false) String nickname,
+        @RequestParam(value = "createTimeStart", required = false) String createTimeStart,
+        @RequestParam(value = "createTimeEnd", required = false) String createTimeEnd,
+        @RequestParam(value = "updateTimeStart", required = false) String updateTimeStart,
+        @RequestParam(value = "updateTimeEnd", required = false) String updateTimeEnd);
 
     @GetMapping("/list")
-    List<UserInfoResp> list(@RequestParam(value = "nickname", required = false) String nickname, @RequestParam(value = "createTimeStart", required = false) String createTimeStart, @RequestParam(value = "createTimeEnd", required = false) String createTimeEnd, @RequestParam(value = "updateTimeStart", required = false) String updateTimeStart, @RequestParam(value = "updateTimeEnd", required = false) String updateTimeEnd);
+    List<UserInfoResp> list(@RequestParam(value = "userIds", required = false) Collection<Integer> userIds,
+        @RequestParam(value = "nickname", required = false) String nickname,
+        @RequestParam(value = "createTimeStart", required = false) String createTimeStart,
+        @RequestParam(value = "createTimeEnd", required = false) String createTimeEnd,
+        @RequestParam(value = "updateTimeStart", required = false) String updateTimeStart,
+        @RequestParam(value = "updateTimeEnd", required = false) String updateTimeEnd);
 
     @GetMapping("/query")
     UserInfoResp query(@RequestParam("id") Integer id);

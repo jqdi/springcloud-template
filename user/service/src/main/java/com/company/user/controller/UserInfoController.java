@@ -1,6 +1,7 @@
 package com.company.user.controller;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -34,10 +35,17 @@ public class UserInfoController implements UserInfoApi {
     @Autowired
     private UserInfoService userInfoService;
 
-    private QueryWrapper<UserInfo> toQueryWrapper(String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+    private QueryWrapper<UserInfo> toQueryWrapper(Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
         QueryWrapper<UserInfo> queryWrapper = new QueryWrapper<>();
         if (StringUtils.isNotBlank(nickname)) {
             queryWrapper.like("nickname", nickname);
+        }
+        if (userIds != null) {
+            if (userIds.isEmpty()) {
+                queryWrapper.apply("1 = 0");
+            } else {
+                queryWrapper.in("id", userIds);
+            }
         }
         if (StringUtils.isNotBlank(createTimeStart)) {
             queryWrapper.ge("create_time", createTimeStart + " 00:00:00");
@@ -55,8 +63,11 @@ public class UserInfoController implements UserInfoApi {
     }
 
     @Override
-    public PageResp<UserInfoResp> page(Long current, Long size, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
-        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+    public PageResp<UserInfoResp> page(Long current, Long size, Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        if (userIds != null && userIds.isEmpty()) {
+            return PageResp.of(0L, Collections.emptyList());
+        }
+        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(userIds, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
         long count = userInfoService.count(queryWrapper);
 
@@ -68,8 +79,11 @@ public class UserInfoController implements UserInfoApi {
     }
 
     @Override
-    public List<UserInfoResp> list(String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
-        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+    public List<UserInfoResp> list(Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        if (userIds != null && userIds.isEmpty()) {
+            return Collections.emptyList();
+        }
+        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(userIds, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
         queryWrapper.orderByDesc("id");
         List<UserInfo> list = userInfoService.list(queryWrapper);

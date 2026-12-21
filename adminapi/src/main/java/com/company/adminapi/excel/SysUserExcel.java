@@ -44,7 +44,7 @@ public class SysUserExcel {
 	 * 手机号码
 	 */
 	@ExcelProperty(value = "手机号码")
-	private String phonenumber;
+	private String mobile;
 
 	/**
 	 * 用户性别(0男 1女 2未知)
