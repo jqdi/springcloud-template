@@ -5,9 +5,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.company.system.api.request.SysUserAssignRoleReq;
 import com.company.system.constant.Constants;
 import com.company.system.entity.SysMenu;
 import com.company.system.service.SysMenuService;
+import com.company.system.service.SysUserRoleService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
@@ -35,6 +37,8 @@ public class SysRoleController implements SysRoleApi {
 
 	@Autowired
 	private SysRoleService sysRoleService;
+    @Autowired
+    private SysUserRoleService sysUserRoleService;
 	@Autowired
 	private SysRoleMenuService sysRoleMenuService;
 	@Autowired
@@ -158,4 +162,46 @@ public class SysRoleController implements SysRoleApi {
 		return permissions;
 	}
 
+    @Override
+    public Set<Integer> listRoleIdByUserId(Integer userId) {
+        Set<Integer> roleIds = sysUserRoleService.listRoleIdByUserId(userId);
+        return roleIds;
+    }
+
+    @Override
+    public Boolean hasPermission(Integer userId, String permission) {
+        Set<Integer> roleIdSet = sysUserRoleService.listRoleIdByUserId(userId);
+        if (CollectionUtils.isEmpty(roleIdSet)) {
+            return false;
+        }
+
+        List<SysRole> sysRoleList = sysRoleService.listByIds(roleIdSet);
+        if (CollectionUtils.isEmpty(sysRoleList)) {
+            return false;
+        }
+
+        // 有1个角色是超管角色，则返回有权限
+        for (SysRole sysRole : sysRoleList) {
+            if (Constants.SUPER_ROLE.equalsIgnoreCase(sysRole.getRoleKey())) {
+                return true;
+            }
+        }
+
+        Set<Integer> menuIdSet = sysRoleMenuService.listMenuIdByRoleIds(roleIdSet);
+        if (CollectionUtils.isEmpty(menuIdSet)) {
+            return false;
+        }
+
+        Set<String> permsSet = sysMenuService.listPermsByMenuIds(menuIdSet);
+        if (CollectionUtils.isEmpty(permsSet)) {
+            return false;
+        }
+        return permsSet.contains(permission);
+    }
+
+    @Override
+    public Boolean assignRole(@RequestBody SysUserAssignRoleReq req) {
+        sysUserRoleService.assignRole(req.getUserId(), req.getSysRoleIds());
+        return true;
+    }
 }

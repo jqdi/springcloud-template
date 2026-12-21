@@ -1,10 +1,10 @@
 package com.company.adminapi.interceptor;
 
 import com.company.adminapi.annotation.RequirePermissions;
+import com.company.adminapi.feign.client.SysRoleFeign;
 import com.company.framework.constant.CommonConstants.InterceptorOrdered;
 import com.company.framework.constant.HeaderConstants;
 import com.company.framework.globalresponse.ExceptionUtil;
-import com.company.adminapi.feign.client.SysUserRoleFeign;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +29,7 @@ public class PermissionInterceptor implements AsyncHandlerInterceptor {
 
 	@Lazy // 与feign扫描有冲突，构成循环依赖，所以加@Lazy
 	@Autowired
-	private SysUserRoleFeign sysUserRoleFeign;
+	private SysRoleFeign sysRoleFeign;
 
 	@Override
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
@@ -63,11 +63,10 @@ public class PermissionInterceptor implements AsyncHandlerInterceptor {
 		// 判断是否有访问权限？
 		RequirePermissions requirePermissions = method.getAnnotation(RequirePermissions.class);
 
-		Boolean hasPermission = sysUserRoleFeign.hasPermission(Integer.valueOf(userId), requirePermissions.value())
-				;
-		if (hasPermission) {
-			return true;
-		}
+        Boolean hasPermission = sysRoleFeign.hasPermission(Integer.valueOf(userId), requirePermissions.value());
+        if (hasPermission) {
+            return true;
+        }
 
 		log.warn("无访问权限:{}.{}", method.getDeclaringClass().getName(), method.getName());
 		ExceptionUtil.throwException("未授权");
