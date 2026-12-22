@@ -62,7 +62,7 @@ public class SysMenuController {
 		Map<Integer, SysMenuResp> menuMap = sysMenuResps.stream().collect(Collectors.toMap(SysMenuResp::getId, Function.identity()));
 		Set<Integer> childrenId = new HashSet<>();
 		sysMenuResps.forEach(menu -> {
-			if (menu.getParentId() == 0) {
+			if (menu.getParentId() == null || menu.getParentId() == 0) {
 				return;
 			}
 			SysMenuResp parent = menuMap.get(menu.getParentId());
@@ -101,11 +101,11 @@ public class SysMenuController {
 	@OperationLog(title = "菜单权限删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysMenu:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysMenuFeign.remove(idList);
+        return sysMenuFeign.remove(idList);
 	}
 
 	@OperationLog(title = "菜单权限导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)

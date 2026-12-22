@@ -106,6 +106,9 @@ public class SysRoleController implements SysRoleApi {
 	@Override
 	public SysRoleResp query(Integer id) {
 		SysRole sysRole = sysRoleService.getById(id);
+		if (sysRole == null) {
+			return null;
+		}
 		SysRoleResp sysRoleResp = PropertyUtils.copyProperties(sysRole, SysRoleResp.class);
 
 		Set<Integer> menuIds = sysRoleMenuService.listMenuIdByRoleIds(Sets.newHashSet(id));
@@ -181,10 +184,10 @@ public class SysRoleController implements SysRoleApi {
         }
 
         // 有1个角色是超管角色，则返回有权限
-        for (SysRole sysRole : sysRoleList) {
-            if (Constants.SUPER_ROLE.equalsIgnoreCase(sysRole.getRoleKey())) {
-                return true;
-            }
+        boolean isSuperRole = sysRoleList.stream()
+            .anyMatch(sysRole -> Constants.SUPER_ROLE.equalsIgnoreCase(sysRole.getRoleKey()));
+        if (isSuperRole) {
+            return true;
         }
 
         Set<Integer> menuIdSet = sysRoleMenuService.listMenuIdByRoleIds(roleIdSet);
@@ -196,7 +199,19 @@ public class SysRoleController implements SysRoleApi {
         if (CollectionUtils.isEmpty(permsSet)) {
             return false;
         }
-        return permsSet.contains(permission);
+
+        // perms 字段可能是逗号分隔的多个权限，逐个匹配
+        for (String perms : permsSet) {
+            if (StringUtils.isBlank(perms)) {
+                continue;
+            }
+            for (String perm : perms.split(",")) {
+                if (permission.equals(perm.trim())) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Override

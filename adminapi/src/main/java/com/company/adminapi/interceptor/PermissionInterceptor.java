@@ -60,9 +60,8 @@ public class PermissionInterceptor implements AsyncHandlerInterceptor {
 
 		String userId = StringUtils.defaultIfBlank(lastCurrentUserId, "0");
 
-		// 判断是否有访问权限？
-		RequirePermissions requirePermissions = method.getAnnotation(RequirePermissions.class);
-
+        // 判断是否有访问权限？（方法注解优先，其次类注解）
+        RequirePermissions requirePermissions = methodAnnotation != null ? methodAnnotation : classAnnotation;
         Boolean hasPermission = sysRoleFeign.hasPermission(Integer.valueOf(userId), requirePermissions.value());
         if (hasPermission) {
             return true;

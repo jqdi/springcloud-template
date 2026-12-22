@@ -1,5 +1,6 @@
 package com.company.common.response;
 
+import java.util.Collections;
 import java.util.List;
 
 import lombok.Getter;
@@ -15,5 +16,9 @@ public class PageResp<T> {
 
 	public static <T> PageResp<T> of(Long total, List<T> list) {
 		return new PageResp<T>().setTotal(total).setList(list);
+	}
+
+	public static <T> PageResp<T> empty() {
+		return new PageResp<T>().setTotal(0L).setList(Collections.emptyList());
 	}
 }

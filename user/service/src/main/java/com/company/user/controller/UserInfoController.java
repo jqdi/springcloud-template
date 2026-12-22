@@ -65,7 +65,7 @@ public class UserInfoController implements UserInfoApi {
     @Override
     public PageResp<UserInfoResp> page(Long current, Long size, Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
         if (userIds != null && userIds.isEmpty()) {
-            return PageResp.of(0L, Collections.emptyList());
+            return PageResp.empty();
         }
         QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(userIds, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
@@ -144,8 +144,11 @@ public class UserInfoController implements UserInfoApi {
 
     @Override
     public Map<Integer, String> mapNicknameById(@RequestBody Collection<Integer> idList) {
+        if (idList == null || idList.isEmpty()) {
+            return Collections.emptyMap();
+        }
         List<UserInfo> userInfoList = userInfoService.listByIds(idList);
-        Map<Integer, String> idNicknameMap = userInfoList.stream().collect(Collectors.toMap(UserInfo::getId, UserInfo::getNickname));
-        return idNicknameMap;
+        return userInfoList.stream().filter(v -> v.getId() != null && v.getNickname() != null)
+            .collect(Collectors.toMap(UserInfo::getId, UserInfo::getNickname, (a, b) -> b));
     }
 }
