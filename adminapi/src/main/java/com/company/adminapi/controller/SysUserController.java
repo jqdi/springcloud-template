@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.Valid;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 
@@ -65,27 +66,27 @@ public class SysUserController {
         if (StrUtil.isNotBlank(username)) {
             UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.USERNAME, username);
             if (userOauthResp == null) {
-                return PageResp.of(0L, Collections.emptyList());
+                return PageResp.empty();
             }
             userId = userOauthResp.getUserId();
         }
         if (StrUtil.isNotBlank(mobile)) {
             UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, mobile);
             if (userOauthResp == null) {
-                return PageResp.of(0L, Collections.emptyList());
+                return PageResp.empty();
             }
             if (userId != null && !userOauthResp.getUserId().equals(userId)) {
-                return PageResp.of(0L, Collections.emptyList());
+                return PageResp.empty();
             }
             userId = userOauthResp.getUserId();
         }
         if (StrUtil.isNotBlank(email)) {
             UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, email);
             if (userOauthResp == null) {
-                return PageResp.of(0L, Collections.emptyList());
+                return PageResp.empty();
             }
             if (userId != null && !userOauthResp.getUserId().equals(userId)) {
-                return PageResp.of(0L, Collections.emptyList());
+                return PageResp.empty();
             }
             userId = userOauthResp.getUserId();
         }
@@ -99,7 +100,7 @@ public class SysUserController {
         if (deptId != null) {
             Set<Integer> deptUserIdSet = sysDeptFeign.listUserIdByDeptId(deptId);
             if (CollectionUtils.isEmpty(deptUserIdSet)) {
-                return PageResp.of(0L, Collections.emptyList());
+                return PageResp.empty();
             }
             if (userIdSet == null) {
                 userIdSet = deptUserIdSet;
@@ -108,12 +109,15 @@ public class SysUserController {
             }
         }
         if (userIdSet != null && userIdSet.isEmpty()) {
-            return PageResp.of(0L, Collections.emptyList());
+            return PageResp.empty();
         }
 
         PageResp<UserInfoResp> pageResp = userInfoFeign.page(current, size, userIdSet, nickname, createTimeStart, createTimeEnd,
             updateTimeStart, updateTimeEnd);
         List<UserInfoResp> list = pageResp.getList();
+        if (CollectionUtils.isEmpty(list)) {
+            return PageResp.of(pageResp.getTotal(), Collections.emptyList());
+        }
 
         List<Integer> userIds = list.stream().map(UserInfoResp::getId).collect(Collectors.toList());
         List<UserOauthResp> userOauthRespList = userOauthFeign.listByUserIds(userIds);
@@ -176,7 +180,7 @@ public class SysUserController {
     @OperationLog(title = "用户信息保存", businessType = BusinessType.INSERT)
     @RequirePermissions("system:sysUser:save")
     @PostMapping("/save")
-    public Boolean save(@RequestBody AssignUserReq assignUserReq) {
+    public Boolean save(@RequestBody @Valid AssignUserReq assignUserReq) {
         // 按需校验参数
         com.company.user.api.request.AssignUserReq assignUser = new com.company.user.api.request.AssignUserReq();
         assignUser.setClientType(UserClientEnum.ClientType.MANAGE);
@@ -218,8 +222,8 @@ public class SysUserController {
     @OperationLog(title = "用户信息更新", businessType = BusinessType.UPDATE)
     @RequirePermissions("system:sysUser:update")
     @PostMapping("/update")
-    public Boolean update(@RequestBody UserUpdateReq userUpdateReq) {
-        // 用户关联部门全量覆盖（deptIds 为 null 表示不修改部门）
+    public Boolean update(@RequestBody @Valid UserUpdateReq userUpdateReq) {
+        // 用户关联部门全量覆盖（deptId 为 null 表示不修改部门）
         Integer deptId = userUpdateReq.getDeptId();
         if (userUpdateReq.getId() != null && deptId != null) {
             SysUserAssignDeptReq assignDeptReq = new SysUserAssignDeptReq();
@@ -308,6 +312,10 @@ public class SysUserController {
 
         List<UserInfoResp> listResp =
             userInfoFeign.list(userIdSet, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+        if (CollectionUtils.isEmpty(listResp)) {
+            ExcelUtil.write2httpResponse(response, "用户信息", SysUserExcel.class, Collections.emptyList());
+            return;
+        }
 
         List<Integer> userIds = listResp.stream().map(UserInfoResp::getId).collect(Collectors.toList());
         List<UserOauthResp> userOauthRespList = userOauthFeign.listByUserIds(userIds);
@@ -338,6 +346,9 @@ public class SysUserController {
         Integer userId = HeaderContextUtil.currentUserIdInt();
 
         UserInfoResp userInfoResp = userInfoFeign.getById(userId);
+        if (userInfoResp == null) {
+            ExceptionUtil.throwException("用户不存在");
+        }
         SysUserInfoResp.User user = new SysUserInfoResp.User();
         user.setId(userInfoResp.getId());
         // user.setAccount(userInfoResp.getAccount());

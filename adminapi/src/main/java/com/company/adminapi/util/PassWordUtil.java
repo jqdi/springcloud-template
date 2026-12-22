@@ -35,6 +35,9 @@ public class PassWordUtil {
 	 * @return
 	 */
 	public static boolean complexityValidate(String password) {
+        if (password == null) {
+            return false;
+        }
 		Pattern pattern = Pattern.compile(COMPLEXITY_PATTERN);
 		Matcher matcher = pattern.matcher(password);
 		return matcher.matches();
