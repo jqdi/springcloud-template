@@ -1,11 +1,19 @@
-package com.company.system.api.response;
-
-import lombok.Data;
+package com.company.adminapi.resp;
 
 import java.util.List;
 
+import lombok.Data;
+
 @Data
 public class RouterResp {
+    /**
+     * id
+     */
+    private Integer id;
+    /**
+     * 父菜单ID
+     */
+    private Integer parentId;
     /**
      * 路由名字
      */

@@ -1,17 +1,17 @@
 package com.company.adminapi.controller;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 
+import cn.hutool.core.lang.tree.TreeUtil;
+import com.company.adminapi.resp.RouterResp;
+import com.company.system.api.enums.SysMenuEnum;
+import com.company.system.api.response.SysMenuResp;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
@@ -33,8 +33,6 @@ import com.company.framework.util.PropertyUtils;
 import com.company.adminapi.feign.client.SysMenuFeign;
 import com.company.system.api.request.SysMenuReq;
 import com.company.common.response.PageResp;
-import com.company.system.api.response.RouterResp;
-import com.company.system.api.response.SysMenuResp;
 
 @Validated
 @RestController
@@ -59,22 +57,23 @@ public class SysMenuController {
 										  String createTimeStart, String createTimeEnd) {
 		List<SysMenuResp> sysMenuResps = sysMenuFeign.list(parentId, menuName, orderNum, menuType, status, visible, perms,
 				createTimeStart, createTimeEnd);
-		Map<Integer, SysMenuResp> menuMap = sysMenuResps.stream().collect(Collectors.toMap(SysMenuResp::getId, Function.identity()));
-		Set<Integer> childrenId = new HashSet<>();
-		sysMenuResps.forEach(menu -> {
-			if (menu.getParentId() == null || menu.getParentId() == 0) {
-				return;
-			}
-			SysMenuResp parent = menuMap.get(menu.getParentId());
-			if (parent != null) {
-				if (parent.getChildrenList() == null) {
-					parent.setChildrenList(new ArrayList<>());
-				}
-				parent.getChildrenList().add(menu);
-				childrenId.add(menu.getId());
-			}
-		});
-		List<SysMenuResp> rootList = sysMenuResps.stream().filter(m -> !childrenId.contains(m.getId())).collect(Collectors.toList());
+        List<SysMenuResp> rootList = TreeUtil.build(sysMenuResps, 0, SysMenuResp::getId, SysMenuResp::getParentId, SysMenuResp::setChildrenList);
+//		Map<Integer, SysMenuResp> menuMap = sysMenuResps.stream().collect(Collectors.toMap(SysMenuResp::getId, Function.identity()));
+//		Set<Integer> childrenId = new HashSet<>();
+//		sysMenuResps.forEach(menu -> {
+//			if (menu.getParentId() == null || menu.getParentId() == 0) {
+//				return;
+//			}
+//			SysMenuResp parent = menuMap.get(menu.getParentId());
+//			if (parent != null) {
+//				if (parent.getChildrenList() == null) {
+//					parent.setChildrenList(new ArrayList<>());
+//				}
+//				parent.getChildrenList().add(menu);
+//				childrenId.add(menu.getId());
+//			}
+//		});
+//		List<SysMenuResp> rootList = sysMenuResps.stream().filter(m -> !childrenId.contains(m.getId())).collect(Collectors.toList());
 		return rootList;
 	}
 
@@ -123,7 +122,42 @@ public class SysMenuController {
 	@GetMapping(value = "/getRouters")
 	public List<RouterResp> getRouters() {
 		Integer userId = HeaderContextUtil.currentUserIdInt();
-		return sysMenuFeign.getRouters(userId);
+        List<SysMenuResp> sysMenuResps = sysMenuFeign.listByUserId(userId);
+        List<SysMenuResp> rootList = TreeUtil.build(sysMenuResps, 0, SysMenuResp::getId, SysMenuResp::getParentId, SysMenuResp::setChildrenList);
+        return buildRouters(rootList);
 	}
 
+	private List<RouterResp> buildRouters(List<SysMenuResp> nodeList) {
+		List<RouterResp> routers = new ArrayList<>();
+
+		for (SysMenuResp node : nodeList) {
+			RouterResp router = new RouterResp();
+			router.setHidden(SysMenuEnum.Visible.HIDE.getCode().equals(node.getVisible()));
+			router.setName(StringUtils.capitalize(node.getPath()));
+			// 获取路由地址
+			String routerPath = node.getPath();
+			if (node.getParentId() == 0 && SysMenuEnum.Type.DIR.getCode().equals(node.getMenuType())) {
+				routerPath = "/" + routerPath;
+			}
+			router.setPath(routerPath);
+			router.setRedirect(StringUtils.isNotBlank(node.getRedirect()) ? node.getRedirect() : null);
+			// 获取组件信息
+			String component = SysMenuEnum.Component.LAYOUT.getCode();
+			if (StringUtils.isNotBlank(node.getComponent())) {
+				component = node.getComponent();
+			}
+			router.setComponent(component);
+			RouterResp.Meta meta = new RouterResp.Meta();
+			meta.setTitle(node.getMenuName());
+			meta.setIcon(node.getIcon());
+			router.setMeta(meta);
+			List<SysMenuResp> cMenus = node.getChildrenList();
+			if (!CollectionUtils.isEmpty(cMenus) && SysMenuEnum.Type.DIR.getCode().equals(node.getMenuType())) {
+				router.setChildren(buildRouters(cMenus));
+			}
+			routers.add(router);
+		}
+
+		return routers;
+	}
 }

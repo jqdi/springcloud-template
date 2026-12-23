@@ -1,4 +1,4 @@
-package com.company.system.enums;
+package com.company.system.api.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

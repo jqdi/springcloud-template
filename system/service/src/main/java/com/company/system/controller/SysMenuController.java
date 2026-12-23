@@ -1,28 +1,22 @@
 package com.company.system.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
-
+import com.company.common.response.PageResp;
 import com.company.framework.util.PropertyUtils;
-import com.company.system.constant.Constants;
 import com.company.system.api.interfaces.SysMenuApi;
 import com.company.system.api.request.SysMenuReq;
-import com.company.common.response.PageResp;
-import com.company.system.api.response.RouterResp;
 import com.company.system.api.response.SysMenuResp;
-import com.company.system.dto.MenuTreeNode;
+import com.company.system.constant.Constants;
 import com.company.system.entity.SysMenu;
-import com.company.system.enums.SysMenuEnum;
 import com.company.system.service.SysMenuService;
 import com.company.system.service.SysRoleService;
 
@@ -126,43 +120,9 @@ public class SysMenuController implements SysMenuApi {
 	}
 
 	@Override
-	public List<RouterResp> getRouters(Integer userId) {
+	public List<SysMenuResp> listByUserId(Integer userId) {
 		boolean isAdmin = sysRoleService.hasRole(userId, Constants.SUPER_ROLE);
-		List<MenuTreeNode> nodeList = sysMenuService.getTree(userId, isAdmin);
-		return buildRouters(nodeList);
-	}
-
-	private List<RouterResp> buildRouters(List<MenuTreeNode> nodeList) {
-		List<RouterResp> routers = new ArrayList<>();
-
-		for (MenuTreeNode node : nodeList) {
-			RouterResp router = new RouterResp();
-			router.setHidden(SysMenuEnum.Visible.HIDE.getCode().equals(node.getVisible()));
-			router.setName(StringUtils.capitalize(node.getPath()));
-			// 获取路由地址
-			String routerPath = node.getPath();
-			if (node.getParentId() == 0 && SysMenuEnum.Type.DIR.getCode().equals(node.getMenuType())) {
-				routerPath = "/" + routerPath;
-			}
-			router.setPath(routerPath);
-			router.setRedirect(StringUtils.isNotBlank(node.getRedirect()) ? node.getRedirect() : null);
-			// 获取组件信息
-			String component = SysMenuEnum.Component.LAYOUT.getCode();
-			if (StringUtils.isNotBlank(node.getComponent())) {
-				component = node.getComponent();
-			}
-			router.setComponent(component);
-			RouterResp.Meta meta = new RouterResp.Meta();
-			meta.setTitle(node.getMenuName());
-			meta.setIcon(node.getIcon());
-			router.setMeta(meta);
-			List<MenuTreeNode> cMenus = node.getChildren();
-			if (!CollectionUtils.isEmpty(cMenus) && SysMenuEnum.Type.DIR.getCode().equals(node.getMenuType())) {
-				router.setChildren(buildRouters(cMenus));
-			}
-			routers.add(router);
-		}
-
-		return routers;
+        List<SysMenu> sysMenuList = sysMenuService.listByUserId(userId, isAdmin);
+        return PropertyUtils.copyArrayProperties(sysMenuList, SysMenuResp.class);
 	}
 }
