@@ -28,6 +28,11 @@ public class LoginRecord extends AuditableModel<LoginRecord> {
 	 */
 	private Integer userId;
 
+    /**
+     * user_client.client_type
+     */
+    private String clientType;
+
 	/**
 	 * 登录时间
 	 */

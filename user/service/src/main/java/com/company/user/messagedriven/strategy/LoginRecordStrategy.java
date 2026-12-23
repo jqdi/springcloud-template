@@ -32,6 +32,7 @@ public class LoginRecordStrategy implements BaseStrategy<Map<String, Object>> {
 	public void doStrategy(Map<String, Object> params) {
 		String device = MapUtils.getString(params, "device");
 		Integer userId = MapUtils.getInteger(params, "userId");
+        String clientType = MapUtils.getString(params, "clientType");
 		String username = MapUtils.getString(params, "username");
 		String loginTimeStr = MapUtils.getString(params, "loginTime");
 		if (StringUtils.isBlank(loginTimeStr)) {
@@ -62,6 +63,7 @@ public class LoginRecordStrategy implements BaseStrategy<Map<String, Object>> {
 
 		LoginRecord loginRecord = new LoginRecord();
 		loginRecord.setUserId(userId);
+        loginRecord.setClientType(clientType);
 		loginRecord.setLoginTime(loginTime);
 		loginRecord.setUsername(username);
 		loginRecord.setDevice(device);

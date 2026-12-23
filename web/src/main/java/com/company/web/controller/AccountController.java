@@ -1,5 +1,7 @@
 package com.company.web.controller;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.Map;
 
@@ -7,11 +9,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 
-import com.company.framework.context.SpringContextUtil;
-import com.company.user.api.enums.UserClientEnum;
-import com.company.user.api.request.RegisterUserReq;
-import com.company.user.api.request.SaveNewPasswordReq;
-import com.company.user.api.request.UserOauthReq;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -27,13 +24,16 @@ import com.company.framework.util.RegexUtil;
 import com.company.token.TokenParams;
 import com.company.token.TokenService;
 import com.company.token.accesscontrol.annotation.RequireLogin;
-import com.company.web.feign.client.VerifyCodeFeign;
+import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
-import com.company.web.feign.client.UserInfoFeign;
-import com.company.web.feign.client.UserOauthFeign;
+import com.company.user.api.request.RegisterUserReq;
+import com.company.user.api.request.UserOauthReq;
 import com.company.user.api.response.UserInfoResp;
 import com.company.user.api.response.UserOauthResp;
 import com.company.web.constants.Constants;
+import com.company.web.feign.client.UserInfoFeign;
+import com.company.web.feign.client.UserOauthFeign;
+import com.company.web.feign.client.VerifyCodeFeign;
 import com.company.web.req.LoginByEmailReq;
 import com.company.web.req.LoginByMobileReq;
 import com.company.web.req.RegByEmailReq;
@@ -275,7 +275,7 @@ public class AccountController {
 	}
 
 	private String token(String userId) {
-		String device = SpringContextUtil.getProperty("spring.application.name"); // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
+		String device = "WEB"; // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
 		TokenParams tokenParams = new TokenParams(userId, device);
 		String tokenValue = tokenService.generate(tokenParams);
 		if (StringUtils.isNoneBlank(tokenPrefix)) {
@@ -285,9 +285,10 @@ public class AccountController {
 		// 发布登录事件
 		Map<String, Object> params = Maps.newHashMap();
         params.put("clientType", UserClientEnum.ClientType.USER.getCode());
-		params.put("device", device);
-		params.put("userId", userId);
-		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+        params.put("device", device);
+        params.put("userId", userId);
+        params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+        params.put("time", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
 		messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_LOGIN.EXCHANGE);
 
 		return tokenValue;

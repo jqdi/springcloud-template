@@ -1,18 +1,13 @@
 package com.company.adminapi.controller;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 
-import com.company.adminapi.feign.client.UserInfoFeign;
-import com.company.adminapi.feign.client.UserPasswordFeign;
-import com.company.framework.context.SpringContextUtil;
-import com.company.token.TokenParams;
-import com.company.user.api.enums.UserClientEnum;
-import com.company.user.api.response.UserPasswordTipsResp;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -20,19 +15,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import com.company.adminapi.constants.Constants;
+import com.company.adminapi.feign.client.UserInfoFeign;
+import com.company.adminapi.feign.client.UserPasswordFeign;
+import com.company.adminapi.feign.client.VerifyCodeFeign;
 import com.company.adminapi.req.LoginReq;
 import com.company.adminapi.resp.LoginResp;
 import com.company.framework.context.HeaderContextUtil;
 import com.company.framework.globalresponse.ExceptionUtil;
 import com.company.framework.messagedriven.MessageSender;
 import com.company.framework.messagedriven.constants.BroadcastConstants;
+import com.company.token.TokenParams;
 import com.company.token.TokenService;
 import com.company.token.accesscontrol.annotation.RequireLogin;
-import com.company.adminapi.feign.client.VerifyCodeFeign;
 import com.company.tool.api.response.CaptchaResp;
+import com.company.user.api.enums.UserClientEnum;
+import com.company.user.api.response.UserPasswordTipsResp;
 import com.google.common.collect.Maps;
 
-import cn.hutool.core.date.LocalDateTimeUtil;
 import io.github.jqdi.easylogin.core.LoginClient;
 import io.github.jqdi.easylogin.core.LoginParams;
 import io.github.jqdi.easylogin.core.exception.LoginException;
@@ -93,14 +92,14 @@ public class AccountController {
             ExceptionUtil.throwException(userPasswordTipsResp.getPasswordTips());
         }
 
-		String device = SpringContextUtil.getProperty("spring.application.name"); // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
+		String device = "ADMIN"; // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
 		TokenParams tokenParams = new TokenParams(String.valueOf(userId), device);
 		String tokenValue = tokenService.generate(tokenParams);
 		if (StringUtils.isNoneBlank(tokenPrefix)) {
 			tokenValue = tokenPrefix + " " + tokenValue;
 		}
 
-		publishLoginEvent(userId, device, username);
+		publishLoginEvent(userId, device);
 
         LoginResp resp = new LoginResp();
         resp.setToken(tokenValue);
@@ -109,14 +108,13 @@ public class AccountController {
 	}
 
 	// 发布登录事件
-	private void publishLoginEvent(Integer userId, String device, String username) {
+	private void publishLoginEvent(Integer userId, String device) {
 		Map<String, Object> params = Maps.newHashMap();
-		params.put("clientType", UserClientEnum.ClientType.MANAGE.getCode());
-		params.put("device", device);
-		params.put("userId", userId);
-		params.put("username", username);
-		params.put("loginTime", LocalDateTimeUtil.formatNormal(LocalDateTime.now()));
-		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+        params.put("clientType", UserClientEnum.ClientType.MANAGE.getCode());
+        params.put("device", device);
+        params.put("userId", userId);
+        params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+        params.put("time", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
 		messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_LOGIN.EXCHANGE);
 	}
 

@@ -1,17 +1,18 @@
 package com.company.user.messagedriven.strategy;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
-import com.company.user.entity.UserPassword;
-import com.company.user.service.UserPasswordService;
 import org.apache.commons.collections.MapUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.company.framework.messagedriven.BaseStrategy;
+import com.company.user.api.enums.UserClientEnum;
+import com.company.user.entity.UserPassword;
+import com.company.user.service.UserPasswordService;
 
-import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.LocalDateTimeUtil;
 
 /**
@@ -24,8 +25,14 @@ public class IncrExpireLoginTimesStrategy implements BaseStrategy<Map<String, Ob
 	private UserPasswordService userPasswordService;
 
 	@Override
-	public void doStrategy(Map<String, Object> params) {
-		Integer userId = MapUtils.getInteger(params, "userId");
+    public void doStrategy(Map<String, Object> params) {
+        String clientTypeStr = MapUtils.getString(params, "clientType");
+        UserClientEnum.ClientType clientType = UserClientEnum.ClientType.of(clientTypeStr);
+        if (clientType != UserClientEnum.ClientType.MANAGE) {
+            // 只处理密码记录在UserPassword中的情况，目前仅管理端登录会过期
+            return;
+        }
+        Integer userId = MapUtils.getInteger(params, "userId");
 
 		UserPassword userPassword = userPasswordService.getLastByUserId(userId);
 		if (userPassword == null) {
@@ -33,9 +40,10 @@ public class IncrExpireLoginTimesStrategy implements BaseStrategy<Map<String, Ob
 			return;
 		}
 
-		LocalDateTime loginTime = LocalDateTimeUtil.parse(MapUtils.getString(params, "loginTime"),
-				DatePattern.NORM_DATETIME_FORMATTER);
-		if (userPassword.getExpireTime().compareTo(loginTime) > 0) {// 未过期
+        String timeStr = MapUtils.getString(params, "time");
+        LocalDateTime time = LocalDateTimeUtil.parse(timeStr, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+		if (userPassword.getExpireTime().isAfter(time)) {
+            // 未过期
 			return;
 		}
 
