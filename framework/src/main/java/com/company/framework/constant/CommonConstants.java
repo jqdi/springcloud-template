@@ -11,6 +11,7 @@ public interface CommonConstants {
 		int TRACE = -10;
 		int SUMMARY_API = -5;
 		int HTTP_CONTEXT = 5;
+		int APP_CODE = 55;
 		int DEVICE = 60;
 		int SOURCE = 70;
 		int REQUEST = 80;

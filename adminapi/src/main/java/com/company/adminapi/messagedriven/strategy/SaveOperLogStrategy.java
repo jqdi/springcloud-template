@@ -17,7 +17,7 @@ public class SaveOperLogStrategy implements BaseStrategy<SysOperLogDto> {
 	@Override
 	public void doStrategy(SysOperLogDto params) {
 		SysOperLogReq sysOperLogReq = new SysOperLogReq();
-		sysOperLogReq.setSysUserId(params.getSysUserId());
+		sysOperLogReq.setUserId(params.getUserId());
 		sysOperLogReq.setTitle(params.getTitle());
 		sysOperLogReq.setBusinessType(params.getBusinessType());
 		sysOperLogReq.setMethod(params.getMethod());

@@ -58,6 +58,11 @@ public class HttpContextUtil {
 		return lastHead(HeaderConstants.HEADER_CURRENT_USER_ID);
 	}
 
+
+    public static String appCode() {
+        return head(HeaderConstants.HEADER_APPCODE);
+    }
+
 	public static String platform() {
 		return head(HeaderConstants.HEADER_PLATFORM);
 	}
@@ -72,10 +77,6 @@ public class HttpContextUtil {
 
 	public static String deviceid() {
 		return head(HeaderConstants.HEADER_DEVICEID);
-	}
-
-	public static String appCode() {
-		return head(HeaderConstants.HEADER_APPCODE);
 	}
 
 	public static String channel() {
@@ -102,11 +103,11 @@ public class HttpContextUtil {
 	public static Map<String, String> httpContextHeaderThisRequest(HttpServletRequest request) {
 		Map<String, String> headers = Maps.newHashMap();
 
+        headers.put(HeaderConstants.HEADER_APPCODE, request.getHeader(HeaderConstants.HEADER_APPCODE));
 		headers.put(HeaderConstants.HEADER_PLATFORM, request.getHeader(HeaderConstants.HEADER_PLATFORM));
 		headers.put(HeaderConstants.HEADER_OPERATOR, request.getHeader(HeaderConstants.HEADER_OPERATOR));
 		headers.put(HeaderConstants.HEADER_VERSION, request.getHeader(HeaderConstants.HEADER_VERSION));
 		headers.put(HeaderConstants.HEADER_DEVICEID, request.getHeader(HeaderConstants.HEADER_DEVICEID));
-		headers.put(HeaderConstants.HEADER_APPCODE, request.getHeader(HeaderConstants.HEADER_APPCODE));
 		headers.put(HeaderConstants.HEADER_CHANNEL, request.getHeader(HeaderConstants.HEADER_CHANNEL));
 		headers.put(HeaderConstants.HEADER_REQUESTIP, request.getHeader(HeaderConstants.HEADER_REQUESTIP));
 		headers.put(HeaderConstants.HEADER_SOURCE, request.getHeader(HeaderConstants.HEADER_SOURCE));

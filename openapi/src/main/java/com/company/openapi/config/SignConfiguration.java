@@ -20,14 +20,14 @@ public class SignConfiguration {
 		this.properties = properties;
 	}
 
-	public String getAppsecret(String appid) {
+	public String getAppsecret(String appcode) {
 		List<SignAccountProperties.Account> accountList = properties.getAccounts();
 		for (SignAccountProperties.Account account : accountList) {
-			if (account.getAppid().equals(appid)) {
+			if (account.getAppcode().equals(appcode)) {
 				return account.getAppsecret();
 			}
 		}
-		throw new IllegalArgumentException(String.format("未找到对应appid=[%s]的配置，请核实！", appid));
+		throw new IllegalArgumentException(String.format("未找到对应appcode=[%s]的配置，请核实！", appcode));
 	}
 
 	public Integer getReqValidSeconds() {

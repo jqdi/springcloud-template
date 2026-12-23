@@ -58,11 +58,11 @@ public class SysConfigController {
     @OperationLog(title = "参数配置删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysConfig:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysConfigFeign.remove(idList);
+        return sysConfigFeign.remove(idList);
 	}
 
 	@OperationLog(title = "参数配置导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)

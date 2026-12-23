@@ -4,6 +4,7 @@ package com.company.system.api.interfaces;
 import com.company.system.api.request.SysRoleGrantMenuReq;
 import com.company.system.api.request.SysRoleReq;
 import com.company.common.response.PageResp;
+import com.company.system.api.request.SysUserAssignRoleReq;
 import com.company.system.api.response.SysRoleResp;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Set;
 
 public interface SysRoleApi {
 
@@ -35,4 +37,15 @@ public interface SysRoleApi {
 	@PostMapping("/grantMenu")
 	Boolean grantMenu(@RequestBody SysRoleGrantMenuReq req);
 
+    @GetMapping("/permissionsByUserId")
+    Set<String> permissionsByUserId(@RequestParam("userId") Integer userId);
+
+    @GetMapping("/listRoleIdByUserId")
+    Set<Integer> listRoleIdByUserId(@RequestParam("userId") Integer userId);
+
+    @GetMapping("/hasPermission")
+    Boolean hasPermission(@RequestParam("userId") Integer userId, @RequestParam("permission") String permission);
+
+    @PostMapping("/assignRole")
+    Boolean assignRole(@RequestBody SysUserAssignRoleReq req);
 }

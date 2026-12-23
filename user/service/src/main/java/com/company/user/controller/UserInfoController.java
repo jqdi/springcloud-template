@@ -1,36 +1,32 @@
 package com.company.user.controller;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
 
-import com.company.user.service.UserInfoService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
-import com.company.framework.context.HeaderContextUtil;
-import com.company.framework.lock.LockClient;
-import com.company.framework.messagedriven.MessageSender;
-import com.company.framework.messagedriven.constants.BroadcastConstants;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import com.company.common.response.PageResp;
 import com.company.framework.util.PropertyUtils;
+import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
 import com.company.user.api.interfaces.UserInfoApi;
-import com.company.user.api.request.UserInfoReq;
+import com.company.user.api.request.AssignUserReq;
+import com.company.user.api.request.RegisterUserReq;
 import com.company.user.api.response.UserInfoResp;
 import com.company.user.entity.UserInfo;
-import com.company.user.entity.UserOauth;
-import com.company.user.mapper.user.UserInfoMapper;
-import com.company.user.mapper.user.UserOauthMapper;
-import com.google.common.collect.Maps;
+import com.company.user.service.UserInfoService;
 
 @RestController
 @RequestMapping("/userinfo")
@@ -38,75 +34,105 @@ public class UserInfoController implements UserInfoApi {
 
     @Autowired
     private UserInfoService userInfoService;
-    @Autowired
-    private UserOauthMapper userOauthMapper;
-    @Autowired
-    private MessageSender messageSender;
-    @Autowired
-    private LockClient lockClient;
 
-    @Value("${newuser.default.nickname:}")
-    private String defaultNickname;
-    @Value("${newuser.default.avatar:}")
-    private String defaultAvatar;
+    private QueryWrapper<UserInfo> toQueryWrapper(Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        QueryWrapper<UserInfo> queryWrapper = new QueryWrapper<>();
+        if (StringUtils.isNotBlank(nickname)) {
+            queryWrapper.like("nickname", nickname);
+        }
+        if (userIds != null) {
+            if (userIds.isEmpty()) {
+                queryWrapper.apply("1 = 0");
+            } else {
+                queryWrapper.in("id", userIds);
+            }
+        }
+        if (StringUtils.isNotBlank(createTimeStart)) {
+            queryWrapper.ge("create_time", createTimeStart + " 00:00:00");
+        }
+        if (StringUtils.isNotBlank(createTimeEnd)) {
+            queryWrapper.le("create_time", createTimeEnd + " 23:59:59");
+        }
+        if (StringUtils.isNotBlank(updateTimeStart)) {
+            queryWrapper.ge("update_time", updateTimeStart + " 00:00:00");
+        }
+        if (StringUtils.isNotBlank(updateTimeEnd)) {
+            queryWrapper.le("update_time", updateTimeEnd + " 23:59:59");
+        }
+        return queryWrapper;
+    }
 
+    @Override
+    public PageResp<UserInfoResp> page(Long current, Long size, Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        if (userIds != null && userIds.isEmpty()) {
+            return PageResp.empty();
+        }
+        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(userIds, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+
+        long count = userInfoService.count(queryWrapper);
+
+        queryWrapper.orderByDesc("id");
+        List<UserInfo> list = userInfoService.list(PageDTO.of(current, size), queryWrapper);
+
+        List<UserInfoResp> respList = PropertyUtils.copyArrayProperties(list, UserInfoResp.class);
+        return PageResp.of(count, respList);
+    }
+
+    @Override
+    public List<UserInfoResp> list(Collection<Integer> userIds, String nickname, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+        if (userIds != null && userIds.isEmpty()) {
+            return Collections.emptyList();
+        }
+        QueryWrapper<UserInfo> queryWrapper = toQueryWrapper(userIds, nickname, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
+
+        queryWrapper.orderByDesc("id");
+        List<UserInfo> list = userInfoService.list(queryWrapper);
+
+        List<UserInfoResp> respList = PropertyUtils.copyArrayProperties(list, UserInfoResp.class);
+        return respList;
+    }
+
+    @Override
+    public UserInfoResp query(Integer id) {
+        UserInfo userInfo = userInfoService.getById(id);
+        return PropertyUtils.copyProperties(userInfo, UserInfoResp.class);
+    }
+    
     /**
-     * <pre>
-     * 1.如果账号存在，直接返回已绑定的用户ID
-     * 2.如果账号不存在，新增用户并绑定账号，返回新增用户ID
-     * </pre>
+     * 注册用户（一般用于C端用户注册）
      */
     @Override
-    public UserInfoResp findOrCreateUser(@RequestBody @Valid UserInfoReq userInfoReq) {
-        UserOauthEnum.IdentityType identityType = userInfoReq.getIdentityType();
-        String identifier = userInfoReq.getIdentifier();
+    public UserInfoResp registerUser(@RequestBody @Valid RegisterUserReq registerUserReq) {
+        UserClientEnum.ClientType clientType = registerUserReq.getClientType();
+        UserOauthEnum.IdentityType identityType = registerUserReq.getIdentityType();
+        String identifier = registerUserReq.getIdentifier();
+        String nickname = registerUserReq.getNickname();
+        String avatar = registerUserReq.getAvatar();
 
-        UserOauth userOauthDB = userOauthMapper.selectByIdentityTypeIdentifier(identityType, identifier);
-        if (userOauthDB != null) {
-            UserInfoResp userInfoResp = new UserInfoResp().setId(userOauthDB.getUserId());
-            return userInfoResp;
-        }
+        Integer userId = userInfoService.registerUser(clientType, identityType, identifier, nickname, avatar);
+        UserInfo userInfo = userInfoService.getById(userId);
+        return new UserInfoResp().setId(userId).setNickname(userInfo.getNickname());
+    }
 
-        String key = String.format("lock:register:%s", identifier);
-        Integer userId0 = lockClient.doInLock(key, () -> {
-            UserOauth userOauth = userOauthMapper.selectByIdentityTypeIdentifier(identityType, identifier);
-            if (userOauth != null) {
-                return userOauth.getUserId();
-            }
+    /**
+     * 分配用户（一般用于运营后台）
+     */
+    @Override
+    public Integer assignUser(@RequestBody @Valid AssignUserReq assignUserReq) {
+        UserClientEnum.ClientType clientType = assignUserReq.getClientType();
+        String mobile = assignUserReq.getMobile();
+        String email = assignUserReq.getEmail();
+        String username = assignUserReq.getUsername();
 
-            String nickname = Optional.ofNullable(userInfoReq.getNickname()).orElse(defaultNickname);
-            String avatar = Optional.ofNullable(userInfoReq.getNickname()).orElse(defaultAvatar);
+        return userInfoService.assignUser(clientType, mobile, email, username);
+    }
 
-            UserInfo userInfo = new UserInfo().setNickname(nickname).setAvatar(avatar);
-            userInfoService.save(userInfo);
-
-            // userOauthMapper.bindOauth(userInfo.getId(), identityType, identifier, userInfoReq.getCertificate());
-            userOauth = new UserOauth().setUserId(userInfo.getId()).setIdentityType(identityType.getCode())
-                .setIdentifier(identifier).setCertificate(userInfoReq.getCertificate());
-            userOauthMapper.insert(userOauth);
-            if (StringUtils.isNotBlank(userInfoReq.getPassword())) {
-                UserOauth userOauthPassword =
-                    new UserOauth().setUserId(userInfo.getId()).setIdentityType(UserOauthEnum.IdentityType.PASSWORD.getCode())
-                        .setIdentifier(userInfo.getId().toString()).setCertificate(userInfoReq.getPassword());
-                userOauthMapper.insert(userOauthPassword);
-            }
-
-            // 发布注册事件
-            Map<String, Object> params = Maps.newHashMap();
-            params.put("userId", userInfo.getId());
-            params.put("identityType", identityType.getCode());
-            params.put("identifier", identifier);
-            params.put("nickname", userInfo.getNickname());
-            params.put("avatar", userInfo.getAvatar());
-            params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
-            messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_REGISTER.EXCHANGE);
-
-            return userInfo.getId();
-        });
-
-        UserInfoResp userInfoResp = new UserInfoResp().setId(userId0);
-
-        return userInfoResp;
+    /**
+     * 判断用户是否存在指定客户端类型
+     */
+    @Override
+    public Boolean clientTypeExistByUser(@NotNull Integer userId, @NotNull UserClientEnum.ClientType clientType) {
+        return userInfoService.clientTypeExistByUser(userId, clientType);
     }
 
     @Override
@@ -118,8 +144,11 @@ public class UserInfoController implements UserInfoApi {
 
     @Override
     public Map<Integer, String> mapNicknameById(@RequestBody Collection<Integer> idList) {
+        if (idList == null || idList.isEmpty()) {
+            return Collections.emptyMap();
+        }
         List<UserInfo> userInfoList = userInfoService.listByIds(idList);
-        Map<Integer, String> idNicknameMap = userInfoList.stream().collect(Collectors.toMap(UserInfo::getId, UserInfo::getNickname));
-        return idNicknameMap;
+        return userInfoList.stream().filter(v -> v.getId() != null && v.getNickname() != null)
+            .collect(Collectors.toMap(UserInfo::getId, UserInfo::getNickname, (a, b) -> b));
     }
 }

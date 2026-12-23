@@ -1,10 +1,11 @@
 package com.company.adminapi.excel;
 
-import com.alibaba.excel.annotation.ExcelProperty;
-import com.company.adminapi.easyexcel.converter.SysUserConverter;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.company.adminapi.easyexcel.converter.UserInfoConverter;
+
+import lombok.Data;
 
 /**
  * 字典类型
@@ -60,7 +61,7 @@ public class SysDictTypeExcel {
 	/**
 	 * 创建人
 	 */
-	@ExcelProperty(value = "创建人", converter = SysUserConverter.class)
+	@ExcelProperty(value = "创建人", converter = UserInfoConverter.class)
 	private Integer createBy;
 
 	/**
@@ -72,7 +73,7 @@ public class SysDictTypeExcel {
 	/**
 	 * 更新人
 	 */
-	@ExcelProperty(value = "更新人", converter = SysUserConverter.class)
+	@ExcelProperty(value = "更新人", converter = UserInfoConverter.class)
 	private Integer updateBy;
 
 }

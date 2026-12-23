@@ -1,5 +1,7 @@
 package com.company.web.controller;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.Map;
 
@@ -7,7 +9,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 
-import com.company.framework.context.SpringContextUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -23,14 +24,16 @@ import com.company.framework.util.RegexUtil;
 import com.company.token.TokenParams;
 import com.company.token.TokenService;
 import com.company.token.accesscontrol.annotation.RequireLogin;
-import com.company.web.feign.client.VerifyCodeFeign;
+import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
-import com.company.web.feign.client.UserInfoFeign;
-import com.company.web.feign.client.UserOauthFeign;
-import com.company.user.api.request.UserInfoReq;
+import com.company.user.api.request.RegisterUserReq;
+import com.company.user.api.request.UserOauthReq;
 import com.company.user.api.response.UserInfoResp;
 import com.company.user.api.response.UserOauthResp;
 import com.company.web.constants.Constants;
+import com.company.web.feign.client.UserInfoFeign;
+import com.company.web.feign.client.UserOauthFeign;
+import com.company.web.feign.client.VerifyCodeFeign;
 import com.company.web.req.LoginByEmailReq;
 import com.company.web.req.LoginByMobileReq;
 import com.company.web.req.RegByEmailReq;
@@ -82,8 +85,7 @@ public class AccountController {
             ExceptionUtil.throwException("邮箱格式错误");
 		}
 
-		String identifier = email;
-		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, identifier);
+		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, email);
 		if (userOauthResp != null && userOauthResp.getUserId() != null) {
 			ExceptionUtil.throwException("邮箱已注册，可以直接登录！");
 		}
@@ -98,8 +100,7 @@ public class AccountController {
 			ExceptionUtil.throwException("邮箱格式错误");
 		}
 
-		String identifier = email;
-		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, identifier);
+		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, email);
 		if (userOauthResp != null && userOauthResp.getUserId() != null) {
 			ExceptionUtil.throwException("邮箱已注册，可以直接登录！");
 		}
@@ -109,17 +110,34 @@ public class AccountController {
 			ExceptionUtil.throwException("验证码错误");
 		}
 
-		// TODO 密码复杂度校验
+        // TODO 密码复杂度校验
 
-		UserInfoReq userInfoReq = new UserInfoReq();
-		userInfoReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
-		userInfoReq.setIdentifier(email);
-		userInfoReq.setCertificate(regByEmailReq.getCode());
-		userInfoReq.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
-//		userInfoReq.setAvatar(null);
-//		userInfoReq.setNickname(null);
-		UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
-		log.info("userId:{}", userInfoResp.getId());
+        RegisterUserReq registerUserReq = new RegisterUserReq();
+        registerUserReq.setClientType(UserClientEnum.ClientType.USER);
+        registerUserReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
+        registerUserReq.setIdentifier(email);
+        UserInfoResp userInfoResp = userInfoFeign.registerUser(registerUserReq);
+		log.info("userInfoResp:{}", userInfoResp);
+        Integer userId = userInfoResp.getId();
+
+        // 账号与密码解耦，单独处理
+        // tips: 防密码泄漏，可以随机生成一个高复杂度的密码，通过短信、邮件方式触达用户
+
+        // 密码永久的，可以记录到userOauth（二选一）
+        UserOauthReq userOauthReq = new UserOauthReq();
+        userOauthReq.setUserId(userId);
+        userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+        userOauthReq.setIdentifier(String.valueOf(userId));
+        userOauthReq.setCertificate(PassWordUtil.md5(regByEmailReq.getPassword()));
+        userOauthFeign.bindOauth(userOauthReq);
+
+        /*
+        // 密码会过期或者需要记录用户历史密码，单独设计表存储（二选一）
+        SaveNewPasswordReq req = new SaveNewPasswordReq();
+        req.setUserId(userId);
+        req.setPassword(PassWordUtil.md5(regByEmailReq.getPassword()));
+        userPasswordFeign.saveNewPassword(req);
+        */
 
 		return Collections.singletonMap("value", "注册成功");
 	}
@@ -130,8 +148,7 @@ public class AccountController {
 			ExceptionUtil.throwException("手机号格式错误");
 		}
 
-		String identifier = mobile;
-        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, identifier);
+        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, mobile);
 		if (userOauthResp != null && userOauthResp.getUserId() != null) {
 			ExceptionUtil.throwException("手机号已注册，可以直接登录！");
 		}
@@ -146,9 +163,7 @@ public class AccountController {
 			ExceptionUtil.throwException("手机号格式错误");
 		}
 
-		String identifier = mobile;
-		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, identifier)
-				;
+        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, mobile);
 		if (userOauthResp != null && userOauthResp.getUserId() != null) {
 			ExceptionUtil.throwException("手机号已注册，可以直接登录！");
 		}
@@ -160,17 +175,34 @@ public class AccountController {
 
 		// TODO 密码复杂度校验
 
-		UserInfoReq userInfoReq = new UserInfoReq();
-		userInfoReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
-		userInfoReq.setIdentifier(identifier);
-		userInfoReq.setCertificate(regByMobileReq.getCode());
-		userInfoReq.setPassword(PassWordUtil.md5(regByMobileReq.getPassword()));
-//		userInfoReq.setAvatar(null);
-//		userInfoReq.setNickname(null);
-		UserInfoResp userInfoResp = userInfoFeign.findOrCreateUser(userInfoReq);
-		log.info("userId:{}", userInfoResp.getId());
+        RegisterUserReq registerUserReq = new RegisterUserReq();
+        registerUserReq.setClientType(UserClientEnum.ClientType.USER);
+        registerUserReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
+        registerUserReq.setIdentifier(mobile);
+        UserInfoResp userInfoResp = userInfoFeign.registerUser(registerUserReq);
+        log.info("userInfoResp:{}", userInfoResp);
+        Integer userId = userInfoResp.getId();
 
-		return Collections.singletonMap("value", "注册成功");
+        // 账号与密码解耦，单独处理
+        // tips: 防密码泄漏，可以随机生成一个高复杂度的密码，通过短信、邮件方式触达用户
+
+        // 密码永久的，可以记录到userOauth（二选一）
+        UserOauthReq userOauthReq = new UserOauthReq();
+        userOauthReq.setUserId(userId);
+        userOauthReq.setIdentityType(UserOauthEnum.IdentityType.PASSWORD);
+        userOauthReq.setIdentifier(String.valueOf(userId));
+        userOauthReq.setCertificate(PassWordUtil.md5(regByMobileReq.getPassword()));
+        userOauthFeign.bindOauth(userOauthReq);
+
+        /*
+        // 密码会过期或者需要记录用户历史密码，单独设计表存储（二选一）
+        SaveNewPasswordReq req = new SaveNewPasswordReq();
+        req.setUserId(userId);
+        req.setPassword(PassWordUtil.md5(regByMobileReq.getPassword()));
+        userPasswordFeign.saveNewPassword(req);
+        */
+
+        return Collections.singletonMap("value", "注册成功");
 	}
 
 	@GetMapping(value = "/login/verify/email")
@@ -179,8 +211,7 @@ public class AccountController {
 			ExceptionUtil.throwException("邮箱格式错误");
 		}
 
-		String identifier = email;
-		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, identifier);
+		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.EMAIL, email);
 		if (userOauthResp == null) {
 			ExceptionUtil.throwException("邮箱未注册，请前往注册！");
 		}
@@ -192,19 +223,18 @@ public class AccountController {
 	public LoginResp loginByEmail(@Valid @RequestBody LoginByEmailReq loginByEmailReq) {
 		String email = loginByEmailReq.getEmail();
 		String password = loginByEmailReq.getPassword();
-		String code = loginByEmailReq.getCode();
+        String code = loginByEmailReq.getCode();
 
-		String identifier = email;
-		String userId = null;
-		try {
-			userId = emailPasswordCodeLoginClient.login(LoginParams.builder().emailPasswordCode(identifier, password, code).build());
-		} catch (LoginException e) {
-			ExceptionUtil.throwException(e.getMessage());
-		}
+        String userIdStr = null;
+        try {
+            userIdStr = emailPasswordCodeLoginClient.login(LoginParams.builder().emailPasswordCode(email, password, code).build());
+        } catch (LoginException e) {
+            ExceptionUtil.throwException(e.getMessage());
+        }
 
 		LoginResp loginResp = new LoginResp();
 		loginResp.setNeedBind(false);
-		loginResp.setToken(token(userId));
+		loginResp.setToken(token(userIdStr));
 
 		return loginResp;
 	}
@@ -215,10 +245,8 @@ public class AccountController {
 			ExceptionUtil.throwException("手机号格式错误");
 		}
 
-		String identifier = mobile;
-		UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, identifier)
-				;
-		if (userOauthResp == null) {
+        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.MOBILE, mobile);
+        if (userOauthResp == null) {
 			ExceptionUtil.throwException("手机号未注册，请前往注册！");
 		}
 
@@ -231,23 +259,23 @@ public class AccountController {
 		String password = loginByMobileReq.getPassword();
 		String code = loginByMobileReq.getCode();
 
-		String identifier = mobile;
-		String userId = null;
-		try {
-			userId = mobilePasswordCodeLoginClient.login(LoginParams.builder().mobilePasswordCode(identifier, password, code).build());
-		} catch (LoginException e) {
-			ExceptionUtil.throwException(e.getMessage());
-		}
+        String userIdStr = null;
+        try {
+            userIdStr =
+                mobilePasswordCodeLoginClient.login(LoginParams.builder().mobilePasswordCode(mobile, password, code).build());
+        } catch (LoginException e) {
+            ExceptionUtil.throwException(e.getMessage());
+        }
 
 		LoginResp loginResp = new LoginResp();
 		loginResp.setNeedBind(false);
-		loginResp.setToken(token(userId));
+		loginResp.setToken(token(userIdStr));
 
 		return loginResp;
 	}
 
 	private String token(String userId) {
-		String device = SpringContextUtil.getProperty("spring.application.name"); // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
+		String device = "WEB"; // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
 		TokenParams tokenParams = new TokenParams(userId, device);
 		String tokenValue = tokenService.generate(tokenParams);
 		if (StringUtils.isNoneBlank(tokenPrefix)) {
@@ -256,9 +284,11 @@ public class AccountController {
 
 		// 发布登录事件
 		Map<String, Object> params = Maps.newHashMap();
-		params.put("device", device);
-		params.put("userId", userId);
-		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+        params.put("clientType", UserClientEnum.ClientType.USER.getCode());
+        params.put("device", device);
+        params.put("userId", userId);
+        params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());
+        params.put("time", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
 		messageSender.sendBroadcastMessage(params, BroadcastConstants.USER_LOGIN.EXCHANGE);
 
 		return tokenValue;

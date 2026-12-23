@@ -23,7 +23,7 @@ public class SysUserInfoResp {
         /**
          * 账号
          */
-        private String account;
+        private String username;
 
         /**
          * 昵称

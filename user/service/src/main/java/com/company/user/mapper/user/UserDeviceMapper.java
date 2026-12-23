@@ -23,6 +23,16 @@ public interface UserDeviceMapper extends BaseMapper<UserDevice> {
                      @Param("lastLogoutTime") LocalDateTime lastLogoutTime);
 
     /**
+     * 根据用户ID、设备ID查询用户设备信息
+     *
+     * @param userId
+     * @param deviceid
+     * @return
+     */
+    @Select("select * from user_device where user_id = #{userId} and deviceid = #{deviceid} limit 1")
+    UserDevice getByUserIdDeviceid(@Param("userId") Integer userId, @Param("deviceid") String deviceid);
+
+    /**
      * 根据设备ID查询用户ID
      *
      * @param deviceid

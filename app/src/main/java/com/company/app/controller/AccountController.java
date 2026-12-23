@@ -11,6 +11,7 @@ import javax.validation.constraints.NotBlank;
 
 import com.company.framework.context.SpringContextUtil;
 import com.company.token.TokenParams;
+import com.company.user.api.enums.UserClientEnum;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -131,7 +132,7 @@ public class AccountController {
 	}
 
 	private String token(String userId) {
-		String device = SpringContextUtil.getProperty("spring.application.name"); // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
+		String device = "APP"; // 此次登录的客户端设备类型, 用于[同端互斥登录]时指定此次登录的设备类型
 		TokenParams tokenParams = new TokenParams(userId, device);
 		String tokenValue = tokenService.generate(tokenParams);
 		if (StringUtils.isNoneBlank(tokenPrefix)) {
@@ -140,6 +141,7 @@ public class AccountController {
 
 		// 发布登录事件
 		Map<String, Object> params = Maps.newHashMap();
+        params.put("clientType", UserClientEnum.ClientType.USER.getCode());
 		params.put("device", device);
 		params.put("userId", userId);
 		params.put("httpContextHeader", HeaderContextUtil.httpContextHeader());

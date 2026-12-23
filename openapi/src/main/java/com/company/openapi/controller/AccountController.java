@@ -19,19 +19,19 @@ public class AccountController {
 
 	@GetMapping(value = "/appsecret")
 	public Map<String, String> appsecret() {
-		String appid = RandomUtil.randomNumbers(8);
+		String appcode = RandomUtil.randomNumbers(8);
 		String appsecret = IdUtil.fastSimpleUUID();
 
 		Map<String, String> result = Maps.newHashMap();
-		result.put("appid", appid);
+		result.put("appcode", appcode);
 		result.put("appsecret", appsecret);
 		return result;
 	}
 
 	public static void main(String[] args) {
-		String appid = RandomUtil.randomNumbers(8);
+		String appcode = RandomUtil.randomNumbers(8);
 		String appsecret = IdUtil.fastSimpleUUID();
-		System.out.println(appid);
+		System.out.println(appcode);
 		System.out.println(appsecret);
 	}
 }

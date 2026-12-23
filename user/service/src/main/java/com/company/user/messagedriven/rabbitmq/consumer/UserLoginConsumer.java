@@ -33,4 +33,11 @@ public class UserLoginConsumer {
 				StrategyConstants.USERDEVICE_LOGIN_STRATEGY);
 		ConsumerUtils.handleByStrategy(jsonStrMsg, channel, message);
 	}
+
+    @RabbitListener(bindings = @QueueBinding(value = @Queue(value = BroadcastConstants.USER_LOGIN.INCR_EXPIRELOGINTIMES_QUEUE, durable = "false", autoDelete = "true"), exchange = @Exchange(value = BroadcastConstants.USER_LOGIN.EXCHANGE, type = ExchangeTypes.FANOUT, durable = "false", autoDelete = "true")))
+    public void incrExpireLoginTimes(String jsonStrMsg, Channel channel, Message message) {
+        message.getMessageProperties().setHeader(HeaderConstants.HEADER_STRATEGY_NAME,
+                StrategyConstants.INCR_EXPIRELOGINTIMES_STRATEGY);
+        ConsumerUtils.handleByStrategy(jsonStrMsg, channel, message);
+    }
 }

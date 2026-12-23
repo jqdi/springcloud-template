@@ -27,13 +27,7 @@ public class BindMobileStrategy implements BaseStrategy<Map<String, Object>> {
 			return;
 		}
 
-		Integer userId = MapUtils.getInteger(params, "userId");
-
-		String identifier = MapUtils.getString(params, "identifier");
-//		String[] arr = MccUtil.split(identifier);
-//		String mcc = arr[0];
-//		String mobile = arr[1];
-
-//		userInfoMapper.updateMobileById(userId, mcc, mobile);
+        Integer userId = MapUtils.getInteger(params, "userId");
+        String mobile = MapUtils.getString(params, "identifier");
 	}
 }

@@ -20,7 +20,7 @@ import com.company.framework.filter.request.HeaderMapRequestWrapper;
  * 如果请求头中没有appCode，则填充默认值
  */
 @Component
-@Order(CommonConstants.FilterOrdered.HTTP_CONTEXT + 1)
+@Order(CommonConstants.FilterOrdered.APP_CODE)
 public class AppCodeFilter extends OncePerRequestFilter {
 
     @Override

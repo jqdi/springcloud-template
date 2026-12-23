@@ -23,8 +23,7 @@
 		join sys_role_menu as rm on rm.menu_id = m.id
 		join sys_user_role as ur on ur.role_id = rm.role_id
 		join sys_role as r on r.id = ur.role_id
-		join sys_user as u on u.id = ur.user_id
-		where m.status = 'ON' and r.status = 'ON' and u.status = 'ON' and u.id = #{userId}
+		where m.status = 'ON' and r.status = 'ON' and ur.user_id = #{userId}
 		order by m.parent_id, m.order_num
 	</select>
 </mapper>

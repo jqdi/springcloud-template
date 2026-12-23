@@ -14,11 +14,11 @@ sign:
   reqValidSeconds: 60 # 请求有效秒数
   nonceValid: true # 校验nonce随机数，打开后重放请求不通过
   accounts:
-    - appid: 13532515
+    - appcode: 13532515
       appsecret: b5d89c15161240d5ac17e846ab146721
-    - appid: 33804682
+    - appcode: 33804682
       appsecret: 036bf98406d94349a3fb321ae72dbd12
-    - appid: 56006206
+    - appcode: 56006206
       appsecret: 9cb7f98c222e4cf5aee85b63b254c1d9
 
 # knife4j文档，访问地址：http://localhost:xxxx/doc.html

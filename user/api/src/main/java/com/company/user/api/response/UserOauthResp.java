@@ -7,5 +7,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class UserOauthResp {
 	private Integer userId;
+    private String identityType;
+	private String identifier;
 	private String certificate;
 }

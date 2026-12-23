@@ -69,4 +69,28 @@ public class UserLoginConsumer {
         container.addMessageListener(userDeviceMessageListener, new ChannelTopic(channel));
         return new Object();
     }
+
+    @Bean
+    public MessageListener incrExpireLoginTimesMessageListener() {
+        return new MessageListener() {
+            @Override
+            public void onMessage(Message message, byte[] pattern) {
+                String messageBody = new String(message.getBody(), StandardCharsets.UTF_8);
+                @SuppressWarnings("unchecked")
+                Map<String, Object> messageMap = JsonUtil.toEntity(messageBody, Map.class);
+
+                String body = MapUtils.getString(messageMap, "body");
+                String strategyName = StrategyConstants.INCR_EXPIRELOGINTIMES_STRATEGY;
+                String paramsClass = MapUtils.getString(messageMap, HeaderConstants.HEADER_PARAMS_CLASS);
+                ConsumerUtils.handleByStrategy(body, strategyName, paramsClass);
+            }
+        };
+    }
+
+    @Bean
+    public Object registerIncrExpireLoginTimesConsumer(RedisMessageListenerContainer container, MessageListener incrExpireLoginTimesMessageListener) {
+        String channel = BroadcastConstants.USER_LOGIN.EXCHANGE;
+        container.addMessageListener(incrExpireLoginTimesMessageListener, new ChannelTopic(channel));
+        return new Object();
+    }
 }

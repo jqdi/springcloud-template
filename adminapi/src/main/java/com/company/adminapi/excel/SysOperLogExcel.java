@@ -1,10 +1,11 @@
 package com.company.adminapi.excel;
 
-import com.alibaba.excel.annotation.ExcelProperty;
-import com.company.adminapi.easyexcel.converter.SysUserConverter;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.company.adminapi.easyexcel.converter.UserInfoConverter;
+
+import lombok.Data;
 
 /**
  * 操作日志记录
@@ -22,10 +23,10 @@ public class SysOperLogExcel {
 	private Integer id;
 
 	/**
-	 * sys_user.id
+	 * user_info.id
 	 */
-	@ExcelProperty(value = "操作人", converter = SysUserConverter.class)
-	private Integer sysUserId;
+	@ExcelProperty(value = "操作人", converter = UserInfoConverter.class)
+	private Integer userId;
 	
 	/**
 	 * 模块标题
@@ -132,7 +133,7 @@ public class SysOperLogExcel {
 	/**
 	 * 创建人
 	 */
-	@ExcelProperty(value = "创建人", converter = SysUserConverter.class)
+	@ExcelProperty(value = "创建人", converter = UserInfoConverter.class)
 	private Integer createBy;
 
 	/**
@@ -144,7 +145,7 @@ public class SysOperLogExcel {
 	/**
 	 * 更新人
 	 */
-	@ExcelProperty(value = "更新人", converter = SysUserConverter.class)
+	@ExcelProperty(value = "更新人", converter = UserInfoConverter.class)
 	private Integer updateBy;
 
 }

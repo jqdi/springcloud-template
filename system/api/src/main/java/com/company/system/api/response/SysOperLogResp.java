@@ -19,9 +19,9 @@ public class SysOperLogResp {
 	private Integer id;
 
 	/**
-	 * sys_user.id
+	 * user_info.id
 	 */
-	private Integer sysUserId;
+	private Integer userId;
 
 	/**
 	 * 模块标题

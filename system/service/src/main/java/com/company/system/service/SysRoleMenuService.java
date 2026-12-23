@@ -8,9 +8,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.google.common.collect.Sets;
 import com.company.system.entity.SysRoleMenu;
 import com.company.system.mapper.SysRoleMenuMapper;
+import com.google.common.collect.Sets;
+
+import cn.hutool.core.collection.CollUtil;
 
 @Service
 public class SysRoleMenuService extends ServiceImpl<SysRoleMenuMapper, SysRoleMenu>
@@ -22,6 +24,9 @@ public class SysRoleMenuService extends ServiceImpl<SysRoleMenuMapper, SysRoleMe
 
 	@Transactional(rollbackFor = Exception.class)
 	public void grantMenu(Integer roleId, Set<Integer> menuIds) {
+		if (roleId == null || menuIds == null) {
+			return;
+		}
 		Set<Integer> oldMenuIds = this.listMenuIdByRoleIds(Sets.newHashSet(roleId));
 		Set<Integer> menuIdsToDel = oldMenuIds.stream().filter(v -> !menuIds.contains(v)).collect(Collectors.toSet());
 		this.revoke(roleId, menuIdsToDel);
@@ -29,14 +34,17 @@ public class SysRoleMenuService extends ServiceImpl<SysRoleMenuMapper, SysRoleMe
 		this.grant(roleId, menuIdsToAdd);
 	}
 
-	public void grant(Integer roleId, Set<Integer> menuIds) {
-		if (menuIds == null || menuIds.isEmpty()) {
+	private void grant(Integer roleId, Set<Integer> menuIds) {
+		if (roleId == null || CollUtil.isEmpty(menuIds)) {
 			return;
 		}
 		baseMapper.grant(roleId, menuIds);
 	}
 
-	public void revoke(Integer roleId, Set<Integer> menuIds) {
+    private void revoke(Integer roleId, Set<Integer> menuIds) {
+        if (roleId == null || CollUtil.isEmpty(menuIds)) {
+            return;
+        }
 		baseMapper.revoke(roleId, menuIds);
 	}
 

@@ -12,11 +12,11 @@ CREATE TABLE `retry_task` (
 
   `trace_id` varchar(32) DEFAULT NULL COMMENT '追踪ID',
 
-  `remark` varchar(255) DEFAULT NULL COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   KEY `idx_status_ndt` (`status`,`next_dispose_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='重试任务';

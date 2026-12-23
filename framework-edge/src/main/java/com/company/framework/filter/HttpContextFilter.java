@@ -39,6 +39,14 @@ public class HttpContextFilter extends OncePerRequestFilter {
 		UserAgentContext userAgentContext = UserAgentUtil.parse(userAgentString);
 
 		// 有些请求的公共信息没有放在header，而是跟在url后面
+        String appCode = request.getHeader(HeaderConstants.HEADER_APPCODE);
+        if (StringUtils.isBlank(appCode)) {
+            appCode = request.getParameter(HeaderConstants.HEADER_APPCODE);
+            if (StringUtils.isNotBlank(appCode)) {
+                headerRequest.addHeader(HeaderConstants.HEADER_APPCODE, appCode);
+            }
+        }
+
 		String platform = request.getHeader(HeaderConstants.HEADER_PLATFORM);
 		if (StringUtils.isBlank(platform)) {
 			platform = request.getParameter(HeaderConstants.HEADER_PLATFORM);
@@ -74,14 +82,6 @@ public class HttpContextFilter extends OncePerRequestFilter {
 			deviceid = request.getParameter(HeaderConstants.HEADER_DEVICEID);
 			if (StringUtils.isNotBlank(deviceid)) {
 				headerRequest.addHeader(HeaderConstants.HEADER_DEVICEID, deviceid);
-			}
-		}
-
-		String appCode = request.getHeader(HeaderConstants.HEADER_APPCODE);
-		if (StringUtils.isBlank(appCode)) {
-			appCode = request.getParameter(HeaderConstants.HEADER_APPCODE);
-			if (StringUtils.isNotBlank(appCode)) {
-				headerRequest.addHeader(HeaderConstants.HEADER_APPCODE, appCode);
 			}
 		}
 

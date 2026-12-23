@@ -3,29 +3,35 @@ package com.company.adminapi.easylogin.repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import com.company.adminapi.feign.client.UserInfoFeign;
+import com.company.adminapi.feign.client.UserOauthFeign;
 import com.company.framework.globalresponse.ExceptionUtil;
-import com.company.adminapi.feign.client.SysUserFeign;
-import com.company.system.api.response.SysUserResp;
+import com.company.user.api.enums.UserClientEnum;
+import com.company.user.api.enums.UserOauthEnum;
+import com.company.user.api.response.UserOauthResp;
+
 import io.github.jqdi.easylogin.core.repository.OauthRepository;
 
 @Component
 public class MysqlOauthRepository implements OauthRepository {
 
 	@Autowired
-	private SysUserFeign sysUserFeign;
+	private UserInfoFeign userInfoFeign;
+	@Autowired
+	private UserOauthFeign userOauthFeign;
 
 	@Override
 	public String getUserId(String identityType, String identifier) {
-		SysUserResp sysUserResp = sysUserFeign.getByAccount(identifier);
-		if (sysUserResp == null || sysUserResp.getId() == null) {
+        UserOauthResp userOauthResp = userOauthFeign.selectOauth(UserOauthEnum.IdentityType.of(identityType), identifier);
+		if (userOauthResp == null) {
 			ExceptionUtil.throwException("账号不存在");
 		}
-
-		if (!"ON".equalsIgnoreCase(sysUserResp.getStatus())) {
-			ExceptionUtil.throwException("账号已停用");
-		}
-
-		return String.valueOf(sysUserResp.getId());
+        Integer userId = userOauthResp.getUserId();
+        Boolean exists = userInfoFeign.clientTypeExistByUser(userId, UserClientEnum.ClientType.MANAGE);
+        if (!exists) {
+            ExceptionUtil.throwException("账号不存在");
+        }
+		return String.valueOf(userId);
 	}
 
 	@Override

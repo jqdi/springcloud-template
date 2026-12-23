@@ -5,11 +5,11 @@ CREATE TABLE `common_i18n` (
   `business_type` varchar(32) NOT NULL COMMENT '业务类型(建议填写[表.字段]，如banner.title)',
   `locale` varchar(8) NOT NULL DEFAULT '' COMMENT '地区编码',
   `i18n_text` text COMMENT '国际化文案',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_businessid_businesstype_locale` (`business_id`,`business_type`,`locale`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='通用国际化';
@@ -24,11 +24,11 @@ CREATE TABLE `banner_i18n` (
   `banner_id` int(11) NOT NULL COMMENT 'mk_banner.id',
   `locale` varchar(8) NOT NULL DEFAULT '' COMMENT '地区编码',
   `title` varchar(32) NOT NULL DEFAULT '' COMMENT '标题',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_bannerid_locale` (`banner_id`,`locale`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='轮播图-国际化';
@@ -43,11 +43,11 @@ CREATE TABLE `app_version_i18n` (
   `app_version_id` int(11) NOT NULL COMMENT 'app_version.id',
   `locale` varchar(8) NOT NULL DEFAULT '' COMMENT '地区编码',
   `release_notes` text COMMENT '发布说明',
-  `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(255) NULL COMMENT '备注',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` varchar(32) NOT NULL DEFAULT '' COMMENT '创建人',
+  `create_by` int(11) NOT NULL DEFAULT '0' COMMENT '创建人',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `update_by` varchar(32) NOT NULL DEFAULT '' COMMENT '更新人',
+  `update_by` int(11) NOT NULL DEFAULT '0' COMMENT '更新人',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_appversionid_locale` (`app_version_id`,`locale`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='APP版本-国际化';

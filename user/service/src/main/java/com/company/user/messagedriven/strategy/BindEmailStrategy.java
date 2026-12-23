@@ -29,7 +29,5 @@ public class BindEmailStrategy implements BaseStrategy<Map<String, Object>> {
 
 		Integer userId = MapUtils.getInteger(params, "userId");
 		String email = MapUtils.getString(params, "identifier");
-
-//		userInfoMapper.updateEmailById(userId, email);
 	}
 }
