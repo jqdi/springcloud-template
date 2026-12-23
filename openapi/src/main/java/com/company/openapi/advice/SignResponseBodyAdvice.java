@@ -19,9 +19,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 import com.company.framework.constant.CommonConstants;
-import com.company.framework.constant.HeaderConstants;
 import com.company.openapi.annotation.NoSign;
 import com.company.openapi.config.SignConfiguration;
+import com.company.openapi.constant.OpenapiConstants;
 import com.company.openapi.util.SignUtil;
 
 import cn.hutool.core.bean.BeanUtil;
@@ -58,7 +58,7 @@ public class SignResponseBodyAdvice implements ResponseBodyAdvice<Object> {
 		}
 
 		HttpHeaders headers = request.getHeaders();
-		String appcode = headers.getFirst(HeaderConstants.HEADER_APPCODE);
+		String appcode = headers.getFirst(OpenapiConstants.HEADER_APPCODE);
 		if (StringUtils.isBlank(appcode)) {
 			return data;
 		}
@@ -66,12 +66,12 @@ public class SignResponseBodyAdvice implements ResponseBodyAdvice<Object> {
 		if (StringUtils.isBlank(appsecret)) {
 			return data;
 		}
-		String timestamp = headers.getFirst("timestamp");
+		String timestamp = headers.getFirst(OpenapiConstants.HEADER_TIMESTAMP);
 		if (StringUtils.isBlank(timestamp)) {
 			return data;
 		}
 		long timestampLong = Long.parseLong(timestamp);
-		String noncestr = headers.getFirst("noncestr");
+		String noncestr = headers.getFirst(OpenapiConstants.HEADER_NONCESTR);
 		if (StringUtils.isBlank(noncestr)) {
 			return data;
 		}
@@ -83,7 +83,7 @@ public class SignResponseBodyAdvice implements ResponseBodyAdvice<Object> {
         // 对象类型
         Map<String, Object> data2Map = BeanUtil.beanToMap(data);
         String sign4md5 = SignUtil.generate(appcode, timestampLong, noncestr, data2Map, "", appsecret);
-        data2Map.put("sign", sign4md5);
+        data2Map.put(OpenapiConstants.HEADER_NONCESTR, sign4md5);
         return data2Map;
 	}
 

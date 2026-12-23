@@ -3,6 +3,7 @@ package com.company.openapi;
 import java.util.Map;
 
 import com.company.framework.util.JsonUtil;
+import com.company.openapi.constant.OpenapiConstants;
 import com.company.openapi.req.CreateOrderReq;
 import com.company.openapi.util.SignUtil;
 import com.google.common.collect.Maps;
@@ -28,11 +29,11 @@ public class ReqTest {
 		String noncestr = RandomUtil.randomString(10);
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appcode", appcode);
-		headers.put("noncestr", noncestr);
-		headers.put("timestamp", "" + timestamp);
+		headers.put(OpenapiConstants.HEADER_APPCODE, appcode);
+		headers.put(OpenapiConstants.HEADER_NONCESTR, noncestr);
+		headers.put(OpenapiConstants.HEADER_TIMESTAMP, "" + timestamp);
 		String sign = SignUtil.generate(appcode, timestamp, noncestr, appsecret);
-		headers.put("sign", sign);
+		headers.put(OpenapiConstants.HEADER_SIGN, sign);
 
 		String result = HttpRequest.get(urlString).addHeaders(headers).execute().body();
 		System.out.println(result);
@@ -50,11 +51,11 @@ public class ReqTest {
 		paramMap.put("orderCode", orderCode);
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appcode", appcode);
-		headers.put("noncestr", noncestr);
-		headers.put("timestamp", "" + timestamp);
+		headers.put(OpenapiConstants.HEADER_APPCODE, appcode);
+		headers.put(OpenapiConstants.HEADER_NONCESTR, noncestr);
+		headers.put(OpenapiConstants.HEADER_TIMESTAMP, "" + timestamp);
 		String sign = SignUtil.generate(appcode, timestamp, noncestr, paramMap, appsecret);
-		headers.put("sign", sign);
+		headers.put(OpenapiConstants.HEADER_SIGN, sign);
 
 		String result = HttpRequest.get(urlString).addHeaders(headers).execute().body();
 		System.out.println(result);
@@ -71,11 +72,11 @@ public class ReqTest {
 		String bodyStr = JsonUtil.toJsonString(req);
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appcode", appcode);
-		headers.put("noncestr", noncestr);
-		headers.put("timestamp", "" + timestamp);
+		headers.put(OpenapiConstants.HEADER_APPCODE, appcode);
+		headers.put(OpenapiConstants.HEADER_NONCESTR, noncestr);
+		headers.put(OpenapiConstants.HEADER_TIMESTAMP, "" + timestamp);
 		String sign = SignUtil.generate(appcode, timestamp, noncestr, bodyStr, appsecret);
-		headers.put("sign", sign);
+		headers.put(OpenapiConstants.HEADER_SIGN, sign);
 
 		String result = HttpRequest.post(urlString).body(bodyStr).addHeaders(headers).execute().body();
 		System.out.println(result);
@@ -91,11 +92,11 @@ public class ReqTest {
 		paramMap.put("productCode", "A333");
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appcode", appcode);
-		headers.put("noncestr", noncestr);
-		headers.put("timestamp", "" + timestamp);
+		headers.put(OpenapiConstants.HEADER_APPCODE, appcode);
+		headers.put(OpenapiConstants.HEADER_NONCESTR, noncestr);
+		headers.put(OpenapiConstants.HEADER_TIMESTAMP, "" + timestamp);
 		String sign = SignUtil.generate(appcode, timestamp, noncestr, paramMap, appsecret);
-		headers.put("sign", sign);
+		headers.put(OpenapiConstants.HEADER_SIGN, sign);
 
 		String result = HttpRequest.post(urlString).form(paramMap).addHeaders(headers).execute().body();
 		System.out.println(result);
