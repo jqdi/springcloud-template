@@ -10,7 +10,7 @@ import lombok.Data;
 public class SysUserAssignRoleReq {
 
     @NotNull(message = "用户id不能为空")
-    private Integer sysUserId;
+    private Integer userId;
 
     @NotNull(message = "角色列表不能为null")
     private Set<Integer> sysRoleIds;

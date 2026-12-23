@@ -9,16 +9,16 @@ import com.google.common.collect.Maps;
 public class SignTest {
 
 	public static void main(String[] args) {
-		String appid = "13532515";
+		String appcode = "13532515";
 		String appsecret = "b5d89c15161240d5ac17e846ab146721";
 
 		// long timestamp = System.currentTimeMillis();
 		long timestamp = 1690617367581L;
 		System.out.println(timestamp);
 
-		// String noncestr = RandomUtil.randomString(10);
-		String noncestr = "5dx7lq57jn";
-		System.out.println(noncestr);
+		// String nonce = RandomUtil.randomString(10);
+		String nonce = "5dx7lq57jn";
+		System.out.println(nonce);
 
 		Map<String, Object> paramMap = Maps.newHashMap();
 		paramMap.put("orderCode", "222222222222222");
@@ -28,7 +28,7 @@ public class SignTest {
 		String bodyStr = JsonUtil.toJsonString(bodyMap);
 		// String bodyStr = "";
 
-		String sign = SignUtil.generate(appid, timestamp, noncestr, paramMap, bodyStr, appsecret);
+		String sign = SignUtil.generate(appcode, timestamp, nonce, paramMap, bodyStr, appsecret);
 		System.out.println(sign);
 	}
 }

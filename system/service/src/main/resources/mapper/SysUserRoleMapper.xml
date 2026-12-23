@@ -6,13 +6,13 @@
 		insert into sys_user_role(user_id, role_id)
 		values
 		<foreach collection="roleIds" item="roleId" separator=",">
-			(#{sysUserId}, #{roleId})
+			(#{userId}, #{roleId})
 		</foreach>
 	</insert>
 
 	<delete id="revoke">
 		delete from sys_user_role
-		where user_id = #{sysUserId}
+		where user_id = #{userId}
 		<choose>
 			<when test="roleIds != null and roleIds.size() > 0">
 				and role_id in

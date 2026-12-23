@@ -21,6 +21,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 import java.util.List;
+import java.util.Set;
 
 @Validated
 @RestController
@@ -65,11 +66,11 @@ public class SysRoleController {
     @OperationLog(title = "角色信息删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysRole:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysRoleFeign.remove(idList);
+        return sysRoleFeign.remove(idList);
 	}
 
 	@OperationLog(title = "角色信息导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
@@ -88,4 +89,9 @@ public class SysRoleController {
 		return sysRoleFeign.grantMenu(req);
 	}
 
+    @RequirePermissions("system:sysRole:query")
+    @GetMapping("/listRoleIdByUserId")
+    public Set<Integer> listRoleIdByUserId(Integer userId) {
+        return sysRoleFeign.listRoleIdByUserId(userId);
+    }
 }

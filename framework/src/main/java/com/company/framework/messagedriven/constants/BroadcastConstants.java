@@ -15,17 +15,6 @@ public interface BroadcastConstants {
 		String EXCHANGE = BroadcastConstants.PREFIX + "-deploy";
 	}
 
-	// 订单创建事件
-	interface ORDER_CREATE {
-		// 交换机
-		String EXCHANGE = BroadcastConstants.PREFIX + "-order_create";
-
-		String PREFIX = BroadcastConstants.PREFIX + "-order_create";
-		// 队列
-		String SMS_QUEUE = PREFIX + "-sms";
-		String COUNTMONEY_QUEUE = PREFIX + "-countmoney";
-	}
-
 	// 设备信息事件
 	interface DEVICE_INFO {
 		// 交换机
@@ -46,6 +35,50 @@ public interface BroadcastConstants {
 		String SOURCE_RECORD_QUEUE = PREFIX + "-source_record";
 	}
 
+    // 用户创建事件（user_info新增1条数据）
+    // 如果是按用户维度定义注册事件，可监听该事件
+    interface USER_CREATE {
+        // 交换机
+        String EXCHANGE = BroadcastConstants.PREFIX + "-user_create";
+
+        String PREFIX = BroadcastConstants.PREFIX + "-user_create";
+        // 队列
+        String TEST_QUEUE = PREFIX + "-test";
+    }
+
+    // 用户绑定客户端事件（user_client新增1条数据）
+    // 如果是按客户端维度定义注册事件，可监听该事件
+    interface USER_BIND_CLIENT {
+        // 交换机
+        String EXCHANGE = BroadcastConstants.PREFIX + "-user_bind_client";
+
+        String PREFIX = BroadcastConstants.PREFIX + "-user_bind_client";
+        // 队列
+        String TEST_QUEUE = PREFIX + "-test";
+    }
+
+    // 用户绑定认证信息事件（user_client删除1条数据）
+    interface BIND_OAUTH {
+        // 交换机
+        String EXCHANGE = BroadcastConstants.PREFIX + "-bind_oauth";
+
+        String PREFIX = BroadcastConstants.PREFIX + "-bind_oauth";
+        // 队列
+        String BIND_EMAIL_QUEUE = PREFIX + "-bind_email";
+        String BIND_MOBILE_QUEUE = PREFIX + "-bind_mobile";
+    }
+
+    // 用户解绑认证信息事件
+    interface UNBIND_OAUTH {
+        // 交换机
+        String EXCHANGE = BroadcastConstants.PREFIX + "-unbind_oauth";
+
+        String PREFIX = BroadcastConstants.PREFIX + "-unbind_oauth";
+        // 队列
+        String UNBIND_EMAIL_QUEUE = PREFIX + "-unbind_email";
+        String UNBIND_MOBILE_QUEUE = PREFIX + "-unbind_mobile";
+    }
+
 	// 用户登录事件
 	interface USER_LOGIN {
 		// 交换机
@@ -55,17 +88,7 @@ public interface BroadcastConstants {
 		// 队列
 		String LOGIN_RECORD_QUEUE = PREFIX + "-login_record";
 		String USER_DEVICE_QUEUE = PREFIX + "-user_device";
-	}
-
-	// 用户注册事件
-	interface USER_REGISTER {
-		// 交换机
-		String EXCHANGE = BroadcastConstants.PREFIX + "-user_register";
-
-		String PREFIX = BroadcastConstants.PREFIX + "-user_register";
-		// 队列
-		String BIND_EMAIL_QUEUE = PREFIX + "-bind_email";
-		String BIND_MOBILE_QUEUE = PREFIX + "-bind_mobile";
+		String INCR_EXPIRELOGINTIMES_QUEUE = PREFIX + "-incr_expirelogintimes";
 	}
 
 	// 用户登出事件
@@ -75,7 +98,6 @@ public interface BroadcastConstants {
 
 		String PREFIX = BroadcastConstants.PREFIX + "-user_logout";
 		// 队列
-		String LOGOUT_RECORD_QUEUE = PREFIX + "-logout_record";
 		String USER_DEVICE_QUEUE = PREFIX + "-user_device";
 	}
 
@@ -90,6 +112,17 @@ public interface BroadcastConstants {
 		String SUBSCRIBE_TOUSE_QUEUE = PREFIX + "-subscribe_touse";
 		String SUBSCRIBE_EXPIRE_QUEUE = PREFIX + "-subscribe_expire";
 	}
+
+    // 订单创建事件
+    interface ORDER_CREATE {
+        // 交换机
+        String EXCHANGE = BroadcastConstants.PREFIX + "-order_create";
+
+        String PREFIX = BroadcastConstants.PREFIX + "-order_create";
+        // 队列
+        String SMS_QUEUE = PREFIX + "-sms";
+        String COUNTMONEY_QUEUE = PREFIX + "-countmoney";
+    }
 
 	// 退款申请结果事件
 	interface REFUND_APPLY_RESULT {
@@ -141,17 +174,6 @@ public interface BroadcastConstants {
 		String PREFIX = BroadcastConstants.PREFIX + "-recharge_pay_success";
 		// 队列
 //		String GOODS_REFUND_QUEUE = PREFIX + "-goods_refund";
-	}
-
-	// admin用户登录事件
-	interface SYS_USER_LOGIN {
-		// 交换机
-		String EXCHANGE = BroadcastConstants.PREFIX + "-sys_user_login";
-
-		String PREFIX = BroadcastConstants.PREFIX + "-sys_user_login";
-		// 队列
-		String SYS_LOGIN_RECORD_QUEUE = PREFIX + "-sys_login_record";
-		String INCR_EXPIRELOGINTIMES_QUEUE = PREFIX + "-incr_expirelogintimes";
 	}
 
 }

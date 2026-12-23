@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import com.company.framework.constant.HeaderConstants;
 import com.company.framework.messagedriven.BaseStrategy;
+import com.company.user.entity.UserDevice;
 import com.company.user.mapper.user.UserDeviceMapper;
 
 import cn.hutool.core.date.LocalDateTimeUtil;
@@ -44,6 +45,12 @@ public class UserDeviceLoginStrategy implements BaseStrategy<Map<String, Object>
 			// 没有deviceid，不处理
 			return;
 		}
+
+        UserDevice userDevice = userDeviceMapper.getByUserIdDeviceid(userId, deviceid);
+        if (userDevice != null && userDevice.getLastLoginTime().isAfter(time)) {
+            // 登录时间比数据库中的还早，不处理
+            return;
+        }
 
 		userDeviceMapper.saveOrUpdateLogin(userId, deviceid, time);
 	}

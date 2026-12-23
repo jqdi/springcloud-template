@@ -49,5 +49,5 @@ public interface SysMenuApi {
 	Boolean remove(@RequestBody List<Integer> idList);
 
 	@GetMapping("/getRouters")
-	List<RouterResp> getRouters(@RequestParam("UserId") Integer userId);
+	List<RouterResp> getRouters(@RequestParam("userId") Integer userId);
 }

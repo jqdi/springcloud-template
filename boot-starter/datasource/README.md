@@ -144,10 +144,11 @@ public class UserAuditableModelProvider implements AuditableModelProvider {
     @Override
     public AuditableModel<?> getAuditableModel() {
         AuditableModel<Model<?>> model = new AuditableModel<>();
-        // 从当前登录用户获取信息
-        model.setCreateBy(getCurrentUserId());
+        // 从当前登录用户获取信息，createBy/updateBy 存储用户ID
+        Integer auditBy = getCurrentUserId();
+        model.setCreateBy(auditBy);
         model.setCreateTime(LocalDateTime.now());
-        model.setUpdateBy(getCurrentUserId());
+        model.setUpdateBy(auditBy);
         model.setUpdateTime(LocalDateTime.now());
         return model;
     }

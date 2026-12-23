@@ -60,11 +60,11 @@ public class SysDictDataController {
     @OperationLog(title = "字典数据删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("system:sysDictData:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
-		return sysDictDataFeign.remove(idList);
+        return sysDictDataFeign.remove(idList);
 	}
 
 	@OperationLog(title = "字典数据导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)

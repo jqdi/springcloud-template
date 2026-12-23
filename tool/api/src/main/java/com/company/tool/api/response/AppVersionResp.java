@@ -67,6 +67,6 @@ public class AppVersionResp {
 
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
-    private String createBy;
-    private String updateBy;
+    private Integer createBy;
+    private Integer updateBy;
 }

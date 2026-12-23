@@ -2,36 +2,29 @@ package com.company.system.datasource;
 
 import java.time.LocalDateTime;
 
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
 import com.company.datasource.AuditableModelProvider;
 import com.company.datasource.mybatisplus.activerecord.AuditableModel;
 import com.company.framework.context.HeaderContextUtil;
-import com.company.framework.context.SpringContextUtil;
 
 @Component
 public class CustomAuditableModelProvider implements AuditableModelProvider {
+    private static final int DEFAULT_CURRENT_USER_ID = 0;
 
     @Override
     public AuditableModel<?> getAuditableModel() {
-        String userId = HeaderContextUtil.currentUserId();
-        if (StringUtils.isBlank(userId)) {
-            userId = SpringContextUtil.getProperty("spring.application.name");
+        Integer userId = HeaderContextUtil.currentUserIdInt();
+        if (userId == null) {
+            userId = DEFAULT_CURRENT_USER_ID;
         }
-        String device = HeaderContextUtil.currentDevice();
-        if (StringUtils.isBlank(device)) {
-            device = "none";
-        }
-
-        String auditBy = device + ":" + userId;
         LocalDateTime now = LocalDateTime.now();
 
         AuditableModel<?> auditableModel = new AuditableModel<>();
         auditableModel.setCreateTime(now);
-        auditableModel.setCreateBy(auditBy);
+        auditableModel.setCreateBy(userId);
         auditableModel.setUpdateTime(now);
-        auditableModel.setUpdateBy(auditBy);
+        auditableModel.setUpdateBy(userId);
         return auditableModel;
     }
 }
