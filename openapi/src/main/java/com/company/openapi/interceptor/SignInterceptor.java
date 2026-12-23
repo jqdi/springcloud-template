@@ -18,6 +18,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.AsyncHandlerInterceptor;
 
+import com.company.framework.constant.HeaderConstants;
 import com.company.framework.filter.request.BodyReaderHttpServletRequestWrapper;
 import com.company.framework.globalresponse.ExceptionUtil;
 import com.company.framework.util.JsonUtil;
@@ -65,16 +66,17 @@ public class SignInterceptor implements AsyncHandlerInterceptor {
             ExceptionUtil.throwException("请求已过期");
         }
 
-		// 检查appid是否正确
-		String appid = request.getHeader("appid");// 线下分配appid和appsecret，针对不同的调用方分配不同的appid和appsecret
-		if (StringUtils.isBlank(appid)) {
-			ExceptionUtil.throwException("appid错误");
+		// 检查appcode是否正确
+        // 线下分配appcode和appsecret，针对不同的调用方分配不同的appcode和appsecret
+		String appcode = request.getHeader(HeaderConstants.HEADER_APPCODE);
+		if (StringUtils.isBlank(appcode)) {
+			ExceptionUtil.throwException("appcode错误");
 		}
 
-		String appsecret = signConfiguration.getAppsecret(appid);
-//		String appsecret = openAccessAccountFeign.getAppKeyByAppid(appid);// appsecret也可以保存到数据库
+		String appsecret = signConfiguration.getAppsecret(appcode);
+//		String appsecret = openAccessAccountFeign.getAppKeyByAppcode(appcode);// appsecret也可以保存到数据库
 		if (StringUtils.isBlank(appsecret)) {
-			ExceptionUtil.throwException("appid错误");
+			ExceptionUtil.throwException("appcode错误");
 		}
 
 		String noncestr = request.getHeader("noncestr");// 加入流水号noncestr（防止重复提交），至少为10位。针对查询接口，流水号只用于日志落地，便于后期日志核查。针对办理类接口需校验流水号在有效期内的唯一性，以避免重复请求。
@@ -98,13 +100,13 @@ public class SignInterceptor implements AsyncHandlerInterceptor {
 		Map<String, Object> reqParamObject = reqParam.entrySet().stream()
 				.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
-		String sign4md5 = SignUtil.generate(appid, timestampLong, noncestr, reqParamObject , bodyStr, appsecret);
+		String sign4md5 = SignUtil.generate(appcode, timestampLong, noncestr, reqParamObject , bodyStr, appsecret);
 		if (!sign4md5.equals(sign)) {
 			ExceptionUtil.throwException("签名错误");
 		}
 
 		if (signConfiguration.nonceValid()) {
-			String key = String.format("nonce:%s:%s", appid, noncestr);
+			String key = String.format("nonce:%s:%s", appcode, noncestr);
             ValueOperations<String, String> opsForValue = stringRedisTemplate.opsForValue();
 			String value = opsForValue.get(key);
 			if (StringUtils.isNotBlank(value)) {

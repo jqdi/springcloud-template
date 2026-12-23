@@ -9,7 +9,7 @@ import com.google.common.collect.Maps;
 public class SignTest {
 
 	public static void main(String[] args) {
-		String appid = "13532515";
+		String appcode = "13532515";
 		String appsecret = "b5d89c15161240d5ac17e846ab146721";
 
 		// long timestamp = System.currentTimeMillis();
@@ -28,7 +28,7 @@ public class SignTest {
 		String bodyStr = JsonUtil.toJsonString(bodyMap);
 		// String bodyStr = "";
 
-		String sign = SignUtil.generate(appid, timestamp, noncestr, paramMap, bodyStr, appsecret);
+		String sign = SignUtil.generate(appcode, timestamp, noncestr, paramMap, bodyStr, appsecret);
 		System.out.println(sign);
 	}
 }

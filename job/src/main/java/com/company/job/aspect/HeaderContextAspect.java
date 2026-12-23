@@ -5,18 +5,14 @@ import cn.hutool.system.SystemUtil;
 import com.alibaba.fastjson.JSON;
 import com.company.framework.constant.HeaderConstants;
 import com.company.framework.context.HeaderContextUtil;
-import com.company.framework.context.HttpContextUtil;
 import com.company.framework.util.HostUtil;
 import com.google.common.collect.Maps;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-import com.company.framework.trace.TraceManager;
 
 import lombok.extern.slf4j.Slf4j;
 

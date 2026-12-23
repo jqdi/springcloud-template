@@ -11,7 +11,7 @@ import cn.hutool.core.util.RandomUtil;
 import cn.hutool.http.HttpRequest;
 
 public class ReqTest {
-	static String appid = "13532515";
+	static String appcode = "13532515";
 	static String appsecret = "b5d89c15161240d5ac17e846ab146721";
 
 	public static void main(String[] args) {
@@ -28,10 +28,10 @@ public class ReqTest {
 		String noncestr = RandomUtil.randomString(10);
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appid", appid);
+		headers.put("appcode", appcode);
 		headers.put("noncestr", noncestr);
 		headers.put("timestamp", "" + timestamp);
-		String sign = SignUtil.generate(appid, timestamp, noncestr, appsecret);
+		String sign = SignUtil.generate(appcode, timestamp, noncestr, appsecret);
 		headers.put("sign", sign);
 
 		String result = HttpRequest.get(urlString).addHeaders(headers).execute().body();
@@ -50,10 +50,10 @@ public class ReqTest {
 		paramMap.put("orderCode", orderCode);
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appid", appid);
+		headers.put("appcode", appcode);
 		headers.put("noncestr", noncestr);
 		headers.put("timestamp", "" + timestamp);
-		String sign = SignUtil.generate(appid, timestamp, noncestr, paramMap, appsecret);
+		String sign = SignUtil.generate(appcode, timestamp, noncestr, paramMap, appsecret);
 		headers.put("sign", sign);
 
 		String result = HttpRequest.get(urlString).addHeaders(headers).execute().body();
@@ -71,10 +71,10 @@ public class ReqTest {
 		String bodyStr = JsonUtil.toJsonString(req);
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appid", appid);
+		headers.put("appcode", appcode);
 		headers.put("noncestr", noncestr);
 		headers.put("timestamp", "" + timestamp);
-		String sign = SignUtil.generate(appid, timestamp, noncestr, bodyStr, appsecret);
+		String sign = SignUtil.generate(appcode, timestamp, noncestr, bodyStr, appsecret);
 		headers.put("sign", sign);
 
 		String result = HttpRequest.post(urlString).body(bodyStr).addHeaders(headers).execute().body();
@@ -91,10 +91,10 @@ public class ReqTest {
 		paramMap.put("productCode", "A333");
 
 		Map<String, String> headers = Maps.newHashMap();
-		headers.put("appid", appid);
+		headers.put("appcode", appcode);
 		headers.put("noncestr", noncestr);
 		headers.put("timestamp", "" + timestamp);
-		String sign = SignUtil.generate(appid, timestamp, noncestr, paramMap, appsecret);
+		String sign = SignUtil.generate(appcode, timestamp, noncestr, paramMap, appsecret);
 		headers.put("sign", sign);
 
 		String result = HttpRequest.post(urlString).form(paramMap).addHeaders(headers).execute().body();

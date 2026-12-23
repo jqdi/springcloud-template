@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 import com.company.framework.constant.CommonConstants;
+import com.company.framework.constant.HeaderConstants;
 import com.company.openapi.annotation.NoSign;
 import com.company.openapi.config.SignConfiguration;
 import com.company.openapi.util.SignUtil;
@@ -57,11 +58,11 @@ public class SignResponseBodyAdvice implements ResponseBodyAdvice<Object> {
 		}
 
 		HttpHeaders headers = request.getHeaders();
-		String appid = headers.getFirst("appid");
-		if (StringUtils.isBlank(appid)) {
+		String appcode = headers.getFirst(HeaderConstants.HEADER_APPCODE);
+		if (StringUtils.isBlank(appcode)) {
 			return data;
 		}
-		String appsecret = signConfiguration.getAppsecret(appid);
+		String appsecret = signConfiguration.getAppsecret(appcode);
 		if (StringUtils.isBlank(appsecret)) {
 			return data;
 		}
@@ -81,7 +82,7 @@ public class SignResponseBodyAdvice implements ResponseBodyAdvice<Object> {
         }
         // 对象类型
         Map<String, Object> data2Map = BeanUtil.beanToMap(data);
-        String sign4md5 = SignUtil.generate(appid, timestampLong, noncestr, data2Map, "", appsecret);
+        String sign4md5 = SignUtil.generate(appcode, timestampLong, noncestr, data2Map, "", appsecret);
         data2Map.put("sign", sign4md5);
         return data2Map;
 	}

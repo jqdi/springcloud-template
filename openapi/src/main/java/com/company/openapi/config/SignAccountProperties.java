@@ -16,9 +16,9 @@ public class SignAccountProperties {
 	@Data
 	public static class Account {
 		/**
-		 * appid
+		 * appcode
 		 */
-		private String appid;
+		private String appcode;
 		/**
 		 * 密钥
 		 */
