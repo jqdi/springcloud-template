@@ -10,8 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.BindException;
@@ -46,7 +45,7 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     @Autowired
-    private MessageSource messageSource;
+    private MessageSourceAccessor messageSource;
 
     /**
      * 参数业务异常
@@ -60,7 +59,7 @@ public class GlobalExceptionHandler {
         }
         log.warn("业务异常:{}", message);
         sendErrorIfPage(request, response, handler);
-        return Result.fail(e.getCode(), messageSource.getMessage(message, e.getArgs(), message, LocaleContextHolder.getLocale()));
+        return Result.fail(e.getCode(), messageSource.getMessage(message, e.getArgs(), message));
     }
 
     /**
@@ -75,7 +74,7 @@ public class GlobalExceptionHandler {
         }
         log.warn("业务异常:{}", message);
         sendErrorIfPage(request, response, handler);
-        return Result.fail(e.getCode(), messageSource.getMessage(message, null, message, LocaleContextHolder.getLocale()));
+        return Result.fail(e.getCode(), messageSource.getMessage(message, message));
     }
 
     /**
@@ -90,7 +89,7 @@ public class GlobalExceptionHandler {
         }
         log.warn("业务异常:{}", message);
         sendErrorIfPage(request, response, handler);
-        return Result.fail(e.getCode(), messageSource.getMessage(message, null, message, LocaleContextHolder.getLocale()));
+        return Result.fail(e.getCode(), messageSource.getMessage(message, message));
     }
 
     /**
@@ -103,7 +102,7 @@ public class GlobalExceptionHandler {
         sendErrorIfPage(request, response, handler);
         ResultCode resultCode = ResultCode.SYSTEM_ERROR;
         String message = resultCode.getMessage();
-        return Result.fail(resultCode.getCode(), messageSource.getMessage(message, null, message, LocaleContextHolder.getLocale()));
+        return Result.fail(resultCode.getCode(), messageSource.getMessage(message, message));
     }
 
     /**
@@ -113,7 +112,7 @@ public class GlobalExceptionHandler {
     public Result<?> handleHttpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException e,
                                                                   HttpServletRequest request, HttpServletResponse response) {
         String code = "不支持{0}请求";
-        String message = messageSource.getMessage(code, new Object[]{e.getMethod()}, code, LocaleContextHolder.getLocale());
+        String message = messageSource.getMessage(code, new Object[]{e.getMethod()}, code);
 //		log.warn(message, e);
         return Result.fail(message);
     }
@@ -125,7 +124,7 @@ public class GlobalExceptionHandler {
     public Result<?> httpMediaTypeNotSupportedException(HttpMediaTypeNotSupportedException e,
                                                         HttpServletRequest request, HttpServletResponse response) {
         String code = "仅支持{0}媒体类型";
-        String message = messageSource.getMessage(code, new Object[]{JsonUtil.toJsonString(e.getSupportedMediaTypes())}, code, LocaleContextHolder.getLocale());
+        String message = messageSource.getMessage(code, new Object[]{JsonUtil.toJsonString(e.getSupportedMediaTypes())}, code);
         log.warn(message, e);
         return Result.fail(message);
     }
@@ -137,7 +136,7 @@ public class GlobalExceptionHandler {
     public Result<?> missingServletRequestParameter(MissingServletRequestParameterException e,
                                                     HttpServletRequest request, HttpServletResponse response) {
         String code = "参数{0}({1})缺失";
-        String message = messageSource.getMessage(code, new Object[]{e.getParameterName(), e.getParameterType()}, code, LocaleContextHolder.getLocale());
+        String message = messageSource.getMessage(code, new Object[]{e.getParameterName(), e.getParameterType()}, code);
 //		log.warn(message, e);
         return Result.fail(message);
     }
@@ -150,7 +149,7 @@ public class GlobalExceptionHandler {
                                                 HttpServletResponse response) {
         String code = "参数{0}({1})不匹配{2}类型";
         String message = messageSource.getMessage(code, new Object[]{e.getName(), e.getValue(),
-                Optional.ofNullable(e.getRequiredType()).map(Class::getName).orElse(null)}, code, LocaleContextHolder.getLocale());
+                Optional.ofNullable(e.getRequiredType()).map(Class::getName).orElse(null)}, code);
 //		log.warn(message, e);
         return Result.fail(message);
     }
@@ -163,7 +162,7 @@ public class GlobalExceptionHandler {
                                                     HttpServletRequest request, HttpServletResponse response) {
         String maxFileSize = SpringContextUtil.getProperty("spring.servlet.multipart.max-file-size", "1M");
         String code = "文件大小需小于{0}";
-        String message = messageSource.getMessage(code, new Object[]{maxFileSize}, code, LocaleContextHolder.getLocale());
+        String message = messageSource.getMessage(code, new Object[]{maxFileSize}, code);
         log.warn(message, e);
         return Result.fail(message);
     }
@@ -178,7 +177,7 @@ public class GlobalExceptionHandler {
         sendErrorIfPage(request, response, handler);
         ResultCode resultCode = ResultCode.SYSTEM_ERROR;
         String message = resultCode.getMessage();
-        return Result.fail(resultCode.getCode(), messageSource.getMessage(message, null, message, LocaleContextHolder.getLocale()));
+        return Result.fail(resultCode.getCode(), messageSource.getMessage(message, message));
     }
 
     // 各种运行时异常单独处理可以在这里添加,例如
@@ -239,7 +238,7 @@ public class GlobalExceptionHandler {
         log.error("数据重复异常", e);
         sendErrorIfPage(request, response, handler);
         String message = "数据重复";
-        return Result.fail(messageSource.getMessage(message, null, message, LocaleContextHolder.getLocale()));
+        return Result.fail(messageSource.getMessage(message, message));
     }
 
     private boolean isReturnJson(HandlerMethod handler) {

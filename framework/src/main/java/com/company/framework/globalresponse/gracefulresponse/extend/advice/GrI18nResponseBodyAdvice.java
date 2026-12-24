@@ -1,13 +1,11 @@
 package com.company.framework.globalresponse.gracefulresponse.extend.advice;
 
-import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javax.annotation.PostConstruct;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.MediaType;
@@ -43,20 +41,19 @@ public class GrI18nResponseBodyAdvice extends AbstractResponseBodyAdvice impleme
 //    @Resource
 //    private MessageSource grMessageSource;
     @Autowired
-    private MessageSource messageSource;
+    private MessageSourceAccessor messageSource;
 
     @Override
     public Object process(Object body, MethodParameter returnType, MediaType selectedContentType, Class<? extends HttpMessageConverter<?>> selectedConverterType, ServerHttpRequest request, ServerHttpResponse response) {
         if (body instanceof Response) {
             Response res = (Response) body;
-            Locale locale = LocaleContextHolder.getLocale();
             ResponseStatus bodyStatus = res.getStatus();
 //            String code = bodyStatus.getCode();
             String msg = bodyStatus.getMsg();
             // 这里处理ArgsExceptionAdvice.fromGracefulResponseExceptionInstance记录的args，需要处理好参数替换，再响应给前端
             Object[] args = GracefulResponseExceptionArgsContext.getAndRemoveArgs();
 
-            String renderMsg = messageSource.getMessage(msg, args, msg, locale);
+            String renderMsg = messageSource.getMessage(msg, args, msg);
             //有国际化配置的才会替换，否则使用默认配置的
             if (StringUtils.hasText(renderMsg)) {
                 bodyStatus.setMsg(renderMsg);

@@ -149,20 +149,19 @@ VALUES (0, 'test.hello.name', 'en-US', 'Hello {0}');
 
 ### 1. 手动获取译文
 
-业务代码中直接注入 Spring `MessageSource` 即可（实际注入的是 `@Primary` 的 `MysqlMessageSource`）：
+业务代码中直接注入 Spring `MessageSourceAccessor` 即可（实际注入的是 `@Primary` 的 `MysqlMessageSource`）：
 
 ```java
 @RestController
 public class I18nController {
 
     @Autowired
-    private MessageSource messageSource;
+    private MessageSourceAccessor messageSource;
 
     @GetMapping("/accept-language")
     public Map<String, String> acceptLanguage() {
-        String hello1 = messageSource.getMessage("test.hello", null, "Default message", LocaleContextHolder.getLocale());
-        String hello2 = messageSource.getMessage("test.hello.name", new Object[]{"zhangsan"}, "Default message",
-            LocaleContextHolder.getLocale());
+        String hello1 = messageSource.getMessage("test.hello", "Default message");
+        String hello2 = messageSource.getMessage("test.hello.name", new Object[]{"zhangsan"}, "Default message");
         // ...
     }
 }
