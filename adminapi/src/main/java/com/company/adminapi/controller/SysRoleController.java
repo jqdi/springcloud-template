@@ -94,4 +94,5 @@ public class SysRoleController {
     public Set<Integer> listRoleIdByUserId(Integer userId) {
         return sysRoleFeign.listRoleIdByUserId(userId);
     }
+
 }

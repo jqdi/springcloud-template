@@ -28,6 +28,7 @@ import com.company.common.response.PageResp;
 import com.company.framework.context.HeaderContextUtil;
 import com.company.framework.globalresponse.ExceptionUtil;
 import com.company.system.api.request.SysUserAssignDeptReq;
+import com.company.system.api.request.SysUserAssignRoleReq;
 import com.company.system.api.response.SysUserInfoResp;
 import com.company.token.accesscontrol.annotation.RequireLogin;
 import com.company.user.api.enums.UserClientEnum;
@@ -454,5 +455,11 @@ public class SysUserController {
         // Integer userId = HeaderContextUtil.currentUserIdInt();
         // return sysUserFeign.getInfo(userId);
         return null;
+    }
+
+    @RequirePermissions("system:sysUser:assignRole")
+    @PostMapping("/assignRole")
+    Boolean assignRole(@RequestBody SysUserAssignRoleReq req){
+        return sysRoleFeign.assignRole(req);
     }
 }
