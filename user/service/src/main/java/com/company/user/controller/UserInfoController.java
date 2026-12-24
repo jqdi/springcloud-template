@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
+import com.company.user.api.request.UpdateNicknameAvatarReq;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -125,6 +126,15 @@ public class UserInfoController implements UserInfoApi {
         String username = assignUserReq.getUsername();
 
         return userInfoService.assignUser(clientType, mobile, email, username);
+    }
+
+    @Override
+    public Boolean updateNicknameAvatar(@RequestBody @Valid UpdateNicknameAvatarReq updateNicknameAvatarReq) {
+        UserInfo userInfo = new UserInfo();
+        userInfo.setId(updateNicknameAvatarReq.getUserId());
+        userInfo.setNickname(updateNicknameAvatarReq.getNickname());
+        userInfo.setAvatar(updateNicknameAvatarReq.getAvatar());
+        return userInfoService.updateById(userInfo);
     }
 
     /**

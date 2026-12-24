@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.company.common.response.PageResp;
+import com.company.user.api.request.UpdateNicknameAvatarReq;
 import org.springframework.web.bind.annotation.*;
 
 import com.company.user.api.enums.UserClientEnum;
@@ -39,6 +40,9 @@ public interface UserInfoApi {
 
     @RequestMapping("/assignUser")
     Integer assignUser(@RequestBody AssignUserReq assignUserReq);
+
+    @RequestMapping("/updateNicknameAvatar")
+    Boolean updateNicknameAvatar(@RequestBody UpdateNicknameAvatarReq updateNicknameAvatarReq);
 
     @RequestMapping("/clientTypeExistByUser")
     Boolean clientTypeExistByUser(@RequestParam("userId") Integer userId,

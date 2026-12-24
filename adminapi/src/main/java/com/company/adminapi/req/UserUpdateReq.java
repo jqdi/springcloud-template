@@ -20,7 +20,7 @@ public class UserUpdateReq {
     /**
      * 账号
      */
-//    private String account; // 账号不可修改
+//    private String username; // 账号不可修改
 
     /**
      * 昵称
@@ -35,7 +35,7 @@ public class UserUpdateReq {
     /**
      * 手机号码
      */
-    private String phonenumber;
+    private String mobile;
 
     /**
      * 用户性别(0:男,1:女,2:未知)
@@ -61,9 +61,4 @@ public class UserUpdateReq {
      * 用户备注
      */
     private String userRemark;
-
-    /**
-     * 备注
-     */
-    private String remark;
 }

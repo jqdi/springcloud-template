@@ -33,6 +33,9 @@ import com.company.token.accesscontrol.annotation.RequireLogin;
 import com.company.user.api.enums.UserClientEnum;
 import com.company.user.api.enums.UserOauthEnum;
 import com.company.user.api.request.SaveNewPasswordReq;
+import com.company.user.api.request.UnBindOauthReq;
+import com.company.user.api.request.UpdateNicknameAvatarReq;
+import com.company.user.api.request.UserOauthReq;
 import com.company.user.api.response.UserInfoResp;
 import com.company.user.api.response.UserOauthResp;
 
@@ -223,6 +226,66 @@ public class SysUserController {
     @RequirePermissions("system:sysUser:update")
     @PostMapping("/update")
     public Boolean update(@RequestBody @Valid UserUpdateReq userUpdateReq) {
+        Integer userId = userUpdateReq.getId();
+
+        List<UserOauthResp> userOauthRespList = userOauthFeign.listByUserIds(Collections.singletonList(userId));
+        Map<UserOauthEnum.IdentityType, String> identityTypeIdentifierMap = userOauthRespList.stream()
+            .collect(Collectors.toMap(v -> UserOauthEnum.IdentityType.of(v.getIdentityType()), UserOauthResp::getIdentifier));
+        String mobileDB = identityTypeIdentifierMap.get(UserOauthEnum.IdentityType.MOBILE);
+        String mobile = userUpdateReq.getMobile();
+        if (!StrUtil.equals(mobileDB, mobile)) {
+            // 手机号不同才需要修改
+            if (mobileDB != null) {
+                // 解绑手机号
+                UnBindOauthReq unBindOauthReq = new UnBindOauthReq();
+                unBindOauthReq.setUserId(userId);
+                unBindOauthReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
+                userOauthFeign.unBindOauth(unBindOauthReq);
+            }
+            // 绑定手机号
+            UserOauthReq userOauthReq = new UserOauthReq();
+            userOauthReq.setUserId(userId);
+            userOauthReq.setIdentityType(UserOauthEnum.IdentityType.MOBILE);
+            userOauthReq.setIdentifier(mobile);
+            Boolean success = userOauthFeign.bindOauth(userOauthReq);
+            if (!success) {
+                ExceptionUtil.throwException("手机号绑定失败");
+            }
+        }
+
+        String emailDB = identityTypeIdentifierMap.get(UserOauthEnum.IdentityType.EMAIL);
+        String email = userUpdateReq.getEmail();
+        if (!StrUtil.equals(emailDB, email)) {
+            // 邮箱不同才需要修改
+            if (emailDB != null) {
+                // 解绑邮箱
+                UnBindOauthReq unBindOauthReq = new UnBindOauthReq();
+                unBindOauthReq.setUserId(userId);
+                unBindOauthReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
+                userOauthFeign.unBindOauth(unBindOauthReq);
+            }
+            // 绑定邮箱
+            UserOauthReq userOauthReq = new UserOauthReq();
+            userOauthReq.setUserId(userId);
+            userOauthReq.setIdentityType(UserOauthEnum.IdentityType.EMAIL);
+            userOauthReq.setIdentifier(email);
+            Boolean success = userOauthFeign.bindOauth(userOauthReq);
+            if (!success) {
+                ExceptionUtil.throwException("邮箱绑定失败");
+            }
+        }
+
+        UserInfoResp userInfoResp = userInfoFeign.getById(userId);
+        if (!(StrUtil.equals(userInfoResp.getNickname(), userUpdateReq.getNickname())
+            && StrUtil.equals(userInfoResp.getAvatar(), userUpdateReq.getAvatar()))) {
+            // 昵称或头像不同才需要修改
+            UpdateNicknameAvatarReq updateNicknameAvatarReq = new UpdateNicknameAvatarReq();
+            updateNicknameAvatarReq.setUserId(userId);
+            updateNicknameAvatarReq.setNickname(userUpdateReq.getNickname());
+            updateNicknameAvatarReq.setAvatar(userUpdateReq.getAvatar());
+            userInfoFeign.updateNicknameAvatar(updateNicknameAvatarReq);
+        }
+
         // 用户关联部门全量覆盖（deptId 为 null 表示不修改部门）
         Integer deptId = userUpdateReq.getDeptId();
         if (userUpdateReq.getId() != null && deptId != null) {
@@ -230,21 +293,9 @@ public class SysUserController {
             assignDeptReq.setUserId(userUpdateReq.getId());
             assignDeptReq.setDeptIds(Collections.singleton(deptId));
             sysDeptFeign.assignDept(assignDeptReq);
-            return true;
         }
-        // return userInfoFeign.update(userUpdateReq);
-        return false;
+        return true;
     }
-
-    // @OperationLog(title = "用户信息删除", businessType = BusinessType.DELETE)
-    // @RequirePermissions("system:sysUser:remove")
-    // @PostMapping("/remove")
-    // public Boolean remove(List<Integer> idList) {
-    // if (CollectionUtils.isEmpty(idList)) {
-    // return true;
-    // }
-    // return userInfoFeign.remove(idList);
-    // }
 
     @OperationLog(title = "用户信息导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
     @RequirePermissions("system:sysUser:export")
