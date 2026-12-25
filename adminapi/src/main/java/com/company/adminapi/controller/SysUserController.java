@@ -59,7 +59,6 @@ public class SysUserController {
     private SysDeptFeign sysDeptFeign;
 
     @RespConverter(field = "createBy", newField = "createByNickname", dataSource = UserIdNicknameConverter.class)
-    @RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = UserIdNicknameConverter.class)
     @RequirePermissions("system:sysUser:query")
     @GetMapping("/page")
     public PageResp<SysUserResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String username, String nickname,
@@ -141,8 +140,8 @@ public class SysUserController {
 
             Set<Integer> deptIds = userDeptMap.getOrDefault(sysUserResp.getId(), Collections.emptySet());
             sysUserResp.setDeptId(deptIds.isEmpty() ? null : deptIds.iterator().next());
-//            sysUserResp.setCreateTime(v.getCreateTime());
-//            sysUserResp.setCreateBy(v.getCreateBy());
+            sysUserResp.setCreateTime(v.getCreateTime());
+            sysUserResp.setCreateBy(v.getCreateBy());
             return sysUserResp;
         }).collect(Collectors.toList());
 
@@ -150,7 +149,6 @@ public class SysUserController {
     }
 
     @RespConverter(field = "createBy", newField = "createByNickname", dataSource = UserIdNicknameConverter.class)
-    @RespConverter(field = "updateBy", newField = "updateByNickname", dataSource = UserIdNicknameConverter.class)
     @RequirePermissions("system:sysUser:query")
     @GetMapping("/query")
     public SysUserResp query(@NotNull Integer id) {
@@ -178,6 +176,8 @@ public class SysUserController {
             deptIds = Collections.emptySet();
         }
         resp.setDeptId(deptIds.isEmpty() ? null : deptIds.iterator().next());
+        resp.setCreateTime(userInfoResp.getCreateTime());
+//        resp.setCreateBy(userInfoResp.getCreateBy());
         return resp;
     }
 

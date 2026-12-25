@@ -5,6 +5,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -115,7 +116,10 @@ public class RespConverterAdvice implements ResponseBodyAdvice<Object> {
 			field.setAccessible(true);
 			Field finalField = field;
 			Set<Object> valueSet = list.stream().map(v -> ReflectionUtils.getField(finalField, v))
-					.collect(Collectors.toSet());
+                    .filter(Objects::nonNull).collect(Collectors.toSet());
+            if(valueSet.isEmpty()){
+                continue;
+            }
 			field.setAccessible(false);
 			ConverterDataSource converterDataSource = null;
 			try {

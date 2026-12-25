@@ -47,17 +47,6 @@ public class SysMenuController {
 	}
 
 	@RequirePermissions("system:sysMenu:query")
-	@GetMapping("/tree")
-	public List<SysMenuResp> tree(Integer parentId, String menuName, Integer orderNum, String menuType,
-										  Integer status, Integer visible, String perms,
-										  String createTimeStart, String createTimeEnd) {
-		List<SysMenuResp> sysMenuResps = sysMenuFeign.list(parentId, menuName, orderNum, menuType, status, visible, perms,
-				createTimeStart, createTimeEnd);
-        List<SysMenuResp> rootList = TreeUtil.build(sysMenuResps, 0, SysMenuResp::getId, SysMenuResp::getParentId, SysMenuResp::setChildrenList);
-		return rootList;
-	}
-
-	@RequirePermissions("system:sysMenu:query")
 	@GetMapping("/query")
 	public SysMenuResp query(@NotNull Integer id) {
 		return sysMenuFeign.query(id);
@@ -98,12 +87,23 @@ public class SysMenuController {
 		ExcelUtil.write2httpResponse(response, "菜单权限", SysMenuExcel.class, excelList);
 	}
 
+    @RequirePermissions("system:sysMenu:query")
+    @GetMapping("/tree")
+    public List<SysMenuResp> tree(Integer parentId, String menuName, Integer orderNum, String menuType,
+                                  Integer status, Integer visible, String perms,
+                                  String createTimeStart, String createTimeEnd) {
+        List<SysMenuResp> sysMenuResps = sysMenuFeign.list(parentId, menuName, orderNum, menuType, status, visible, perms,
+                createTimeStart, createTimeEnd);
+        List<SysMenuResp> rootList = TreeUtil.build(sysMenuResps, 0, SysMenuResp::getId, SysMenuResp::getParentId, SysMenuResp::setChildren);
+        return rootList;
+    }
+
 	@RequireLogin
 	@GetMapping(value = "/getRouters")
 	public List<RouterResp> getRouters() {
 		Integer userId = HeaderContextUtil.currentUserIdInt();
         List<SysMenuResp> sysMenuResps = sysMenuFeign.listByUserId(userId);
-        List<SysMenuResp> rootList = TreeUtil.build(sysMenuResps, 0, SysMenuResp::getId, SysMenuResp::getParentId, SysMenuResp::setChildrenList);
+        List<SysMenuResp> rootList = TreeUtil.build(sysMenuResps, 0, SysMenuResp::getId, SysMenuResp::getParentId, SysMenuResp::setChildren);
         return buildRouters(rootList);
 	}
 
@@ -129,7 +129,7 @@ public class SysMenuController {
             meta.setTitle(node.getMenuName());
             meta.setIcon(node.getIcon());
             router.setMeta(meta);
-            List<SysMenuResp> cMenus = node.getChildrenList();
+            List<SysMenuResp> cMenus = node.getChildren();
             if (!CollectionUtils.isEmpty(cMenus) && SysMenuEnum.Type.DIR.getCode().equals(node.getMenuType())) {
                 router.setChildren(buildRouters(cMenus));
             }

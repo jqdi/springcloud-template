@@ -1,27 +1,30 @@
 package com.company.adminapi.controller;
 
-import com.company.adminapi.annotation.OperationLog;
-import com.company.adminapi.annotation.RequirePermissions;
-import com.company.adminapi.easyexcel.ExcelUtil;
-import com.company.adminapi.enums.OperationLogEnum.BusinessType;
-import com.company.adminapi.excel.SysDeptExcel;
+import java.util.List;
+import java.util.Set;
 
-import com.company.common.response.PageResp;
-import com.company.framework.util.PropertyUtils;
-import com.company.adminapi.feign.client.SysDeptFeign;
-import com.company.system.api.request.SysDeptReq;
-import com.company.system.api.request.SysUserAssignDeptReq;
-import com.company.system.api.response.SysDeptResp;
+import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotNull;
-import java.util.List;
-import java.util.Set;
+import com.company.adminapi.annotation.OperationLog;
+import com.company.adminapi.annotation.RequirePermissions;
+import com.company.adminapi.easyexcel.ExcelUtil;
+import com.company.adminapi.enums.OperationLogEnum.BusinessType;
+import com.company.adminapi.excel.SysDeptExcel;
+import com.company.adminapi.feign.client.SysDeptFeign;
+import com.company.common.response.PageResp;
+import com.company.framework.util.PropertyUtils;
+import com.company.system.api.request.SysDeptReq;
+import com.company.system.api.request.SysUserAssignDeptReq;
+import com.company.system.api.response.SysDeptResp;
+
+import cn.hutool.core.lang.tree.TreeUtil;
 
 @Validated
 @RestController
@@ -75,6 +78,13 @@ public class SysDeptController {
 		List<SysDeptExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysDeptExcel.class);
 		ExcelUtil.write2httpResponse(response, "部门", SysDeptExcel.class, excelList);
 	}
+
+    @RequirePermissions("system:sysMenu:query")
+    @GetMapping("/tree")
+    public List<SysDeptResp> tree(Integer parentId, String parentIds, String name, Integer orderNum, Integer status) {
+        List<SysDeptResp> listResp = sysDeptFeign.list(parentId, parentIds, name, orderNum, status);
+        return TreeUtil.build(listResp, 0, SysDeptResp::getId, SysDeptResp::getParentId, SysDeptResp::setChildren);
+    }
 
 	@RequirePermissions("system:sysDept:query")
 	@GetMapping("/listDeptIdByUserId")

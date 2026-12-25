@@ -1,6 +1,7 @@
 package com.company.system.api.response;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import lombok.Data;
 
@@ -68,4 +69,5 @@ public class SysDeptResp {
 	 */
 	private Integer updateBy;
 
+    private List<SysDeptResp> children;
 }

@@ -54,7 +54,7 @@ public class AppVersionController {
 	@OperationLog(title = "APP版本删除", businessType = BusinessType.DELETE)
 	@RequirePermissions("tool:appVersion:remove")
 	@PostMapping("/remove")
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }

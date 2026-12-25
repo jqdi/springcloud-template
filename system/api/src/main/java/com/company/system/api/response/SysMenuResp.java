@@ -99,6 +99,6 @@ public class SysMenuResp {
 	 */
 	private Integer updateBy;
 
-	private List<SysMenuResp> childrenList;
+	private List<SysMenuResp> children;
 
 }
