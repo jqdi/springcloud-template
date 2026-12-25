@@ -1,11 +1,10 @@
 package com.company.system.controller;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import com.company.system.api.request.SysUserAssignDeptReq;
+import com.company.system.entity.SysUserDept;
 import com.company.system.service.SysUserDeptService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -125,7 +124,17 @@ public class SysDeptController implements SysDeptApi {
     }
 
     @Override
-    public Map<Integer, Set<Integer>> mapDeptIdsByUserIds(Collection<Integer> userIds) {
+    public Map<Integer, Set<Integer>> mapDeptIdsByUserIds(@RequestBody Collection<Integer> userIds) {
         return sysUserDeptService.mapDeptIdsByUserIds(userIds);
+    }
+
+    @Override
+    public Map<Integer, String> mapNameById(@RequestBody Collection<Integer> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        List<SysDept> sysDeptList = sysDeptService.listByIds(ids);
+        return sysDeptList.stream().filter(v -> v.getId() != null && v.getName() != null)
+            .collect(Collectors.toMap(SysDept::getId, SysDept::getName, (a, b) -> b));
     }
 }

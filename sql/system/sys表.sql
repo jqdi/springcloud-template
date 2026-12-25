@@ -87,6 +87,8 @@ CREATE TABLE `sys_user_dept`  (
   UNIQUE KEY `uniq_userid_deptid` (`user_id`,`dept_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户和部门关联表';
 
+INSERT INTO `sys_user_dept` (`id`, `user_id`, `dept_id`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 100, NULL, now(), 0, now(), 0);
+
 -- ----------------------------
 -- Table structure for sys_dict_type
 -- ----------------------------

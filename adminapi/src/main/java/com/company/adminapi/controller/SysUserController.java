@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.company.adminapi.annotation.OperationLog;
 import com.company.adminapi.annotation.RequirePermissions;
+import com.company.adminapi.controller.converter.DeptIdNameConverter;
 import com.company.adminapi.controller.converter.UserIdNicknameConverter;
 import com.company.adminapi.converter.annotation.RespConverter;
 import com.company.adminapi.easyexcel.ExcelUtil;
@@ -149,6 +150,7 @@ public class SysUserController {
     }
 
     @RespConverter(field = "createBy", newField = "createByNickname", dataSource = UserIdNicknameConverter.class)
+    @RespConverter(field = "deptId", newField = "deptName", dataSource = DeptIdNameConverter.class)
     @RequirePermissions("system:sysUser:query")
     @GetMapping("/query")
     public SysUserResp query(@NotNull Integer id) {
@@ -177,7 +179,7 @@ public class SysUserController {
         }
         resp.setDeptId(deptIds.isEmpty() ? null : deptIds.iterator().next());
         resp.setCreateTime(userInfoResp.getCreateTime());
-//        resp.setCreateBy(userInfoResp.getCreateBy());
+        resp.setCreateBy(userInfoResp.getCreateBy());
         return resp;
     }
 

@@ -17,7 +17,7 @@ public class UserIdNicknameConverter implements ConverterDataSource {
         Set<Integer> userIdSet = fieldValueSet.stream().map(v -> (Integer)v).collect(Collectors.toSet());
         Map<Integer, String> idNicknameMap = userInfoFeign.mapNicknameById(userIdSet);
 
-        return idNicknameMap.entrySet().stream().collect(Collectors.toMap(k -> k.getKey(), Map.Entry::getValue));
+        return idNicknameMap.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
 }

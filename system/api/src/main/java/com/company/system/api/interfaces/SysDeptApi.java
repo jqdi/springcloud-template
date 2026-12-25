@@ -46,4 +46,7 @@ public interface SysDeptApi {
 
     @PostMapping("/mapDeptIdsByUserIds")
     Map<Integer, Set<Integer>> mapDeptIdsByUserIds(@RequestBody Collection<Integer> userIds);
+
+    @PostMapping("/mapNameById")
+    Map<Integer, String> mapNameById(@RequestBody Collection<Integer> ids);
 }
