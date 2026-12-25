@@ -50,4 +50,7 @@ public interface SysMenuApi {
 
 	@GetMapping("/listByUserId")
 	List<SysMenuResp> listByUserId(@RequestParam("userId") Integer userId);
+
+    @GetMapping("/listMenuByRoleId")
+    List<SysMenuResp> listByRoleId(@RequestParam("roleId") Integer roleId);
 }

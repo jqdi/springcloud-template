@@ -3,12 +3,14 @@ package com.company.system.service;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.company.system.entity.SysRoleMenu;
+import com.company.system.mapper.SysMenuMapper;
 import com.company.system.mapper.SysRoleMenuMapper;
 import com.google.common.collect.Sets;
 
@@ -18,9 +20,15 @@ import cn.hutool.core.collection.CollUtil;
 public class SysRoleMenuService extends ServiceImpl<SysRoleMenuMapper, SysRoleMenu>
 		implements IService<SysRoleMenu> {
 
-	public Set<Integer> listMenuIdByRoleIds(Set<Integer> roleIds) {
-		return baseMapper.listMenuIdByRoleIds(roleIds);
-	}
+    @Autowired
+    private SysMenuMapper sysMenuMapper;
+
+    public Set<Integer> listMenuIdByRoleIds(Set<Integer> roleIds) {
+        if (CollUtil.isEmpty(roleIds)) {
+            return Sets.newHashSet();
+        }
+        return baseMapper.listMenuIdByRoleIds(roleIds);
+    }
 
 	@Transactional(rollbackFor = Exception.class)
 	public void grantMenu(Integer roleId, Set<Integer> menuIds) {

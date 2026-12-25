@@ -13,6 +13,6 @@ public class SysUserAssignRoleReq {
     private Integer userId;
 
     @NotNull(message = "角色列表不能为null")
-    private Set<Integer> sysRoleIds;
+    private Set<Integer> roleIds;
 
 }

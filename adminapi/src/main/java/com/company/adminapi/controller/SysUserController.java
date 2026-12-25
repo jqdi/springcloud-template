@@ -8,6 +8,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotNull;
 
+import com.company.system.api.response.SysRoleResp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
@@ -390,6 +391,18 @@ public class SysUserController {
         ExcelUtil.write2httpResponse(response, "用户信息", SysUserExcel.class, excelList);
     }
 
+    @RequirePermissions("system:sysUser:query")
+    @GetMapping("/listRoleByUserId")
+    public List<SysRoleResp> listRoleByUserId(@NotNull Integer userId) {
+        return sysRoleFeign.listByUserId(userId);
+    }
+
+    @RequirePermissions("system:sysUser:assignRole")
+    @PostMapping("/assignRole")
+    Boolean assignRole(@RequestBody SysUserAssignRoleReq req){
+        return sysRoleFeign.assignRole(req);
+    }
+
     /**
      * 获取用户信息
      *
@@ -459,9 +472,4 @@ public class SysUserController {
         return null;
     }
 
-    @RequirePermissions("system:sysUser:assignRole")
-    @PostMapping("/assignRole")
-    Boolean assignRole(@RequestBody SysUserAssignRoleReq req){
-        return sysRoleFeign.assignRole(req);
-    }
 }

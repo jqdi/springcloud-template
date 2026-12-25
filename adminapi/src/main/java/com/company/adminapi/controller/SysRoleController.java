@@ -1,27 +1,29 @@
 package com.company.adminapi.controller;
 
-import com.company.adminapi.annotation.OperationLog;
-import com.company.adminapi.annotation.RequirePermissions;
-import com.company.adminapi.easyexcel.ExcelUtil;
-import com.company.adminapi.enums.OperationLogEnum.BusinessType;
-import com.company.adminapi.excel.SysRoleExcel;
+import java.util.List;
 
-import com.company.common.response.PageResp;
-import com.company.framework.util.PropertyUtils;
-import com.company.adminapi.feign.client.SysRoleFeign;
-import com.company.system.api.request.SysRoleGrantMenuReq;
-import com.company.system.api.request.SysRoleReq;
-import com.company.system.api.response.SysRoleResp;
+import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotNull;
-import java.util.List;
-import java.util.Set;
+import com.company.adminapi.annotation.OperationLog;
+import com.company.adminapi.annotation.RequirePermissions;
+import com.company.adminapi.easyexcel.ExcelUtil;
+import com.company.adminapi.enums.OperationLogEnum.BusinessType;
+import com.company.adminapi.excel.SysRoleExcel;
+import com.company.adminapi.feign.client.SysMenuFeign;
+import com.company.adminapi.feign.client.SysRoleFeign;
+import com.company.common.response.PageResp;
+import com.company.framework.util.PropertyUtils;
+import com.company.system.api.request.SysRoleGrantMenuReq;
+import com.company.system.api.request.SysRoleReq;
+import com.company.system.api.response.SysMenuResp;
+import com.company.system.api.response.SysRoleResp;
 
 @Validated
 @RestController
@@ -30,6 +32,8 @@ public class SysRoleController {
 
 	@Autowired
 	private SysRoleFeign sysRoleFeign;
+    @Autowired
+    private SysMenuFeign sysMenuFeign;
 
 	@RequirePermissions("system:sysRole:query")
 	@GetMapping("/page")
@@ -82,17 +86,17 @@ public class SysRoleController {
 		ExcelUtil.write2httpResponse(response, "角色信息", SysRoleExcel.class, excelList);
 	}
 
+    @RequirePermissions("system:sysRole:query")
+    @GetMapping("/listMenuByRoleId")
+    public List<SysMenuResp> listMenuByRoleId(@NotNull Integer roleId) {
+        return sysMenuFeign.listByRoleId(roleId);
+    }
+
 	@OperationLog(title = "角色授权菜单", businessType = BusinessType.GRANT)
 	@RequirePermissions("system:sysRole:grantMenu")
 	@PostMapping("/grantMenu")
 	public Boolean grantMenu(@RequestBody SysRoleGrantMenuReq req) {
 		return sysRoleFeign.grantMenu(req);
 	}
-
-    @RequirePermissions("system:sysRole:query")
-    @GetMapping("/listRoleIdByUserId")
-    public Set<Integer> listRoleIdByUserId(Integer userId) {
-        return sysRoleFeign.listRoleIdByUserId(userId);
-    }
 
 }

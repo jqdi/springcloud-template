@@ -1,10 +1,16 @@
 package com.company.system.controller;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
+import javax.validation.constraints.NotNull;
+
+import cn.hutool.core.collection.CollUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,10 +21,9 @@ import com.company.framework.util.PropertyUtils;
 import com.company.system.api.interfaces.SysMenuApi;
 import com.company.system.api.request.SysMenuReq;
 import com.company.system.api.response.SysMenuResp;
-import com.company.system.constant.Constants;
 import com.company.system.entity.SysMenu;
 import com.company.system.service.SysMenuService;
-import com.company.system.service.SysRoleService;
+import com.company.system.service.SysUserRoleService;
 
 @RestController
 @RequestMapping("/sysMenu")
@@ -27,7 +32,7 @@ public class SysMenuController implements SysMenuApi {
 	@Autowired
 	private SysMenuService sysMenuService;
 	@Autowired
-	private SysRoleService sysRoleService;
+	private SysUserRoleService sysUserRoleService;
 
 	private QueryWrapper<SysMenu> toQueryWrapper(Integer parentId, String menuName, String menuType, Integer status,
 												 Integer visible, String perms, String createTimeStart, String createTimeEnd) {
@@ -90,28 +95,28 @@ public class SysMenuController implements SysMenuApi {
 	}
 
 	@Override
-	public SysMenuResp query(Integer id) {
+	public SysMenuResp query(@NotNull Integer id) {
 		SysMenu sysMenu = sysMenuService.getById(id);
 		SysMenuResp sysMenuResp = PropertyUtils.copyProperties(sysMenu, SysMenuResp.class);
 		return sysMenuResp;
 	}
 
 	@Override
-	public Boolean save(SysMenuReq sysMenuReq) {
+	public Boolean save(@RequestBody SysMenuReq sysMenuReq) {
 		SysMenu sysMenu = PropertyUtils.copyProperties(sysMenuReq, SysMenu.class);
 		boolean success = sysMenuService.save(sysMenu);
 		return success;
 	}
 
 	@Override
-	public Boolean update(SysMenuReq sysMenuReq) {
+	public Boolean update(@RequestBody SysMenuReq sysMenuReq) {
 		SysMenu sysMenu = PropertyUtils.copyProperties(sysMenuReq, SysMenu.class);
 		boolean success = sysMenuService.updateById(sysMenu);
 		return success;
 	}
 
 	@Override
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
@@ -119,10 +124,19 @@ public class SysMenuController implements SysMenuApi {
 		return success;
 	}
 
-	@Override
-	public List<SysMenuResp> listByUserId(Integer userId) {
-		boolean isAdmin = sysRoleService.hasRole(userId, Constants.SUPER_ROLE);
-        List<SysMenu> sysMenuList = sysMenuService.listByUserId(userId, isAdmin);
-        return PropertyUtils.copyArrayProperties(sysMenuList, SysMenuResp.class);
-	}
+    @Override
+    public List<SysMenuResp> listByUserId(@NotNull Integer userId) {
+        Set<Integer> roleIds = sysUserRoleService.listRoleIdByUserId(userId);
+        if (CollUtil.isEmpty(roleIds)) {
+            return Collections.emptyList();
+        }
+        List<SysMenu> sysMenus = sysMenuService.listByRoleIds(roleIds);
+        return PropertyUtils.copyArrayProperties(sysMenus, SysMenuResp.class);
+    }
+
+    @Override
+    public List<SysMenuResp> listByRoleId(@NotNull Integer roleId) {
+        List<SysMenu> sysMenus = sysMenuService.listByRoleIds(Collections.singleton(roleId));
+        return PropertyUtils.copyArrayProperties(sysMenus, SysMenuResp.class);
+    }
 }

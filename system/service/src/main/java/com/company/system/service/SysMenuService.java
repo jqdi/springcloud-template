@@ -1,38 +1,43 @@
 package com.company.system.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.company.framework.util.PropertyUtils;
-import com.company.system.dto.MenuTreeNode;
-import com.company.system.entity.SysMenu;
-import com.company.system.mapper.SysMenuMapper;
-import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.company.system.constant.Constants;
+import com.company.system.entity.SysMenu;
+import com.company.system.entity.SysRole;
+import com.company.system.mapper.SysMenuMapper;
+
+import cn.hutool.core.collection.CollUtil;
 
 @Service
-public class SysMenuService extends ServiceImpl<SysMenuMapper, SysMenu>
-		implements IService<SysMenu> {
+public class SysMenuService extends ServiceImpl<SysMenuMapper, SysMenu> implements IService<SysMenu> {
 
-	public Set<String> listPermsByMenuIds(Set<Integer> menuIds) {
-		return baseMapper.listPermsByMenuIds(menuIds);
-	}
+    @Autowired
+    private SysRoleMenuService sysRoleMenuService;
+    @Autowired
+    private SysRoleService sysRoleService;
 
-    public List<SysMenu> getByUserId(Integer userId) {
-        return baseMapper.selectByUserId(userId);
-    }
-
-    public List<SysMenu> listByUserId(Integer userId, boolean isAdmin) {
-        List<SysMenu> menuList;
-        if (isAdmin) {
-            menuList = baseMapper.selectAllOn();
-        } else {
-            menuList = baseMapper.selectByUserId(userId);
+    public List<SysMenu> listByRoleIds(Set<Integer> roleIds) {
+        if (CollUtil.isEmpty(roleIds)) {
+            return Collections.emptyList();
         }
-        return menuList;
+        List<SysRole> sysRoles = sysRoleService.listByIds(roleIds);
+        boolean isAdmin = sysRoles.stream().anyMatch(sysRole -> sysRole.getRoleKey().equals(Constants.SUPER_ROLE));
+        if (isAdmin) {
+            return baseMapper.selectAllOn();
+        }
+        Set<Integer> menuIds = sysRoleMenuService.listMenuIdByRoleIds(roleIds);
+        if (CollUtil.isEmpty(menuIds)) {
+            return Collections.emptyList();
+        }
+        return listByIds(menuIds);
     }
 
 }

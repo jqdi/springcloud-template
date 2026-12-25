@@ -1,11 +1,11 @@
 package com.company.system.controller;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
+import cn.hutool.core.collection.CollUtil;
 import com.company.system.api.request.SysUserAssignRoleReq;
+import com.company.system.api.response.SysMenuResp;
 import com.company.system.constant.Constants;
 import com.company.system.entity.SysMenu;
 import com.company.system.service.SysMenuService;
@@ -30,6 +30,8 @@ import com.company.system.api.response.SysRoleResp;
 import com.company.system.entity.SysRole;
 import com.company.system.service.SysRoleMenuService;
 import com.company.system.service.SysRoleService;
+
+import javax.validation.constraints.NotNull;
 
 @RestController
 @RequestMapping("/sysRole")
@@ -104,7 +106,7 @@ public class SysRoleController implements SysRoleApi {
 	}
 
 	@Override
-	public SysRoleResp query(Integer id) {
+	public SysRoleResp query(@NotNull Integer id) {
 		SysRole sysRole = sysRoleService.getById(id);
 		if (sysRole == null) {
 			return null;
@@ -118,7 +120,7 @@ public class SysRoleController implements SysRoleApi {
 	}
 
 	@Override
-	public Boolean save(SysRoleReq sysRoleReq) {
+	public Boolean save(@RequestBody SysRoleReq sysRoleReq) {
 		SysRole sysRole = PropertyUtils.copyProperties(sysRoleReq, SysRole.class);
 		boolean success = sysRoleService.save(sysRole);
 
@@ -126,7 +128,7 @@ public class SysRoleController implements SysRoleApi {
 	}
 
 	@Override
-	public Boolean update(SysRoleReq sysRoleReq) {
+	public Boolean update(@RequestBody SysRoleReq sysRoleReq) {
 		SysRole sysRole = PropertyUtils.copyProperties(sysRoleReq, SysRole.class);
 		boolean success = sysRoleService.updateById(sysRole);
 
@@ -134,7 +136,7 @@ public class SysRoleController implements SysRoleApi {
 	}
 
 	@Override
-	public Boolean remove(List<Integer> idList) {
+	public Boolean remove(@RequestBody List<Integer> idList) {
         if (CollectionUtils.isEmpty(idList)) {
             return true;
         }
@@ -142,64 +144,47 @@ public class SysRoleController implements SysRoleApi {
 		return success;
 	}
 
-	@Override
+    @Override
 	public Boolean grantMenu(@RequestBody SysRoleGrantMenuReq req) {
 		sysRoleMenuService.grantMenu(req.getRoleId(), req.getMenuIds());
 		return true;
 	}
 
 	@Override
-    public Set<String> permissionsByUserId(Integer userId) {
+    public Set<String> permissionsByUserId(@NotNull Integer userId) {
+        Set<Integer> roleIds = sysUserRoleService.listRoleIdByUserId(userId);
+        if (CollUtil.isEmpty(roleIds)) {
+            return Collections.emptySet();
+        }
+
         Set<String> permissions = new HashSet<>();
-        boolean isAdmin = sysRoleService.hasRole(userId, Constants.SUPER_ROLE);
+        List<SysRole> sysRoles = sysRoleService.listByIds(roleIds);
+        boolean isAdmin = sysRoles.stream().anyMatch(sysRole -> sysRole.getRoleKey().equals(Constants.SUPER_ROLE));
         if (isAdmin) {
             permissions.add("*:*:*");
-        } else {
-            List<SysMenu> menuList = sysMenuService.getByUserId(userId);
-            menuList.forEach(v -> {
-                if (StringUtils.isNotBlank(v.getPerms())) {
-                    permissions.addAll(Arrays.asList(v.getPerms().trim().split(",")));
-                }
-            });
+            return permissions;
         }
-		return permissions;
+
+        List<SysMenu> menuList = sysMenuService.listByRoleIds(roleIds);
+        menuList.forEach(v -> {
+            if (StringUtils.isNotBlank(v.getPerms())) {
+                permissions.addAll(Arrays.asList(v.getPerms().trim().split(",")));
+            }
+        });
+        return permissions;
 	}
 
     @Override
-    public Set<Integer> listRoleIdByUserId(Integer userId) {
+    public Boolean hasPermission(@NotNull Integer userId, @NotNull String permission) {
         Set<Integer> roleIds = sysUserRoleService.listRoleIdByUserId(userId);
-        return roleIds;
-    }
-
-    @Override
-    public Boolean hasPermission(Integer userId, String permission) {
-        Set<Integer> roleIdSet = sysUserRoleService.listRoleIdByUserId(userId);
-        if (CollectionUtils.isEmpty(roleIdSet)) {
+        if (CollUtil.isEmpty(roleIds)) {
             return false;
         }
-
-        List<SysRole> sysRoleList = sysRoleService.listByIds(roleIdSet);
-        if (CollectionUtils.isEmpty(sysRoleList)) {
+        List<SysMenu> sysMenus = sysMenuService.listByRoleIds(roleIds);
+        if (CollectionUtils.isEmpty(sysMenus)) {
             return false;
         }
-
-        // 有1个角色是超管角色，则返回有权限
-        boolean isSuperRole = sysRoleList.stream()
-            .anyMatch(sysRole -> Constants.SUPER_ROLE.equalsIgnoreCase(sysRole.getRoleKey()));
-        if (isSuperRole) {
-            return true;
-        }
-
-        Set<Integer> menuIdSet = sysRoleMenuService.listMenuIdByRoleIds(roleIdSet);
-        if (CollectionUtils.isEmpty(menuIdSet)) {
-            return false;
-        }
-
-        Set<String> permsSet = sysMenuService.listPermsByMenuIds(menuIdSet);
-        if (CollectionUtils.isEmpty(permsSet)) {
-            return false;
-        }
-
+        Set<String> permsSet = sysMenus.stream().map(SysMenu::getPerms).collect(Collectors.toSet());
         // perms 字段可能是逗号分隔的多个权限，逐个匹配
         for (String perms : permsSet) {
             if (StringUtils.isBlank(perms)) {
@@ -215,8 +200,18 @@ public class SysRoleController implements SysRoleApi {
     }
 
     @Override
+    public List<SysRoleResp> listByUserId(@NotNull Integer userId) {
+        Set<Integer> roleIds = sysUserRoleService.listRoleIdByUserId(userId);
+        if (CollectionUtils.isEmpty(roleIds)) {
+            return Collections.emptyList();
+        }
+        List<SysRole> sysRoles = sysRoleService.listByIds(roleIds);
+        return PropertyUtils.copyArrayProperties(sysRoles, SysRoleResp.class);
+    }
+
+    @Override
     public Boolean assignRole(@RequestBody SysUserAssignRoleReq req) {
-        sysUserRoleService.assignRole(req.getUserId(), req.getSysRoleIds());
+        sysUserRoleService.assignRole(req.getUserId(), req.getRoleIds());
         return true;
     }
 }
