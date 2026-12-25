@@ -34,7 +34,7 @@ public class SysDeptController implements SysDeptApi {
     @Autowired
     private SysUserDeptService sysUserDeptService;
 
-	private QueryWrapper<SysDept> toQueryWrapper(Integer parentId, String parentIds, String name, Integer orderNum, String status) {
+	private QueryWrapper<SysDept> toQueryWrapper(Integer parentId, String parentIds, String name, Integer orderNum, Integer status) {
 		QueryWrapper<SysDept> queryWrapper = new QueryWrapper<>();
 		if (parentId != null) {
 			queryWrapper.eq("parent_id", parentId);
@@ -55,7 +55,7 @@ public class SysDeptController implements SysDeptApi {
 	}
 
 	@Override
-	public PageResp<SysDeptResp> page(Long current, Long size, Integer parentId, String parentIds, String name, Integer orderNum, String status) {
+	public PageResp<SysDeptResp> page(Long current, Long size, Integer parentId, String parentIds, String name, Integer orderNum, Integer status) {
 		QueryWrapper<SysDept> queryWrapper = toQueryWrapper(parentId, parentIds, name, orderNum, status);
 
 		long count = sysDeptService.count(queryWrapper);
@@ -68,7 +68,7 @@ public class SysDeptController implements SysDeptApi {
 	}
 
 	@Override
-	public List<SysDeptResp> list(Integer parentId, String parentIds, String name, Integer orderNum, String status) {
+	public List<SysDeptResp> list(Integer parentId, String parentIds, String name, Integer orderNum, Integer status) {
 		QueryWrapper<SysDept> queryWrapper = toQueryWrapper(parentId, parentIds, name, orderNum, status);
 
 		queryWrapper.orderByDesc("id");

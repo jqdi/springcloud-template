@@ -29,7 +29,7 @@ public class SysMenuController implements SysMenuApi {
 	@Autowired
 	private SysRoleService sysRoleService;
 
-	private QueryWrapper<SysMenu> toQueryWrapper(Integer parentId, String menuName, String menuType, String status,
+	private QueryWrapper<SysMenu> toQueryWrapper(Integer parentId, String menuName, String menuType, Integer status,
 												 Integer visible, String perms, String createTimeStart, String createTimeEnd) {
 		QueryWrapper<SysMenu> queryWrapper = new QueryWrapper<>();
 		if (parentId != null) {
@@ -41,7 +41,7 @@ public class SysMenuController implements SysMenuApi {
         if (StringUtils.isNotBlank(menuType)) {
             queryWrapper.eq("menu_type", menuType);
         }
-        if (StringUtils.isNotBlank(status)) {
+        if (status != null) {
             queryWrapper.eq("status", status);
         }
 		if (visible != null) {
@@ -61,7 +61,7 @@ public class SysMenuController implements SysMenuApi {
 
 	@Override
 	public PageResp<SysMenuResp> page(Long current, Long size, Integer parentId, String menuName,
-											  String menuType, String status, Integer visible, String perms,
+											  String menuType, Integer status, Integer visible, String perms,
 											  String createTimeStart, String createTimeEnd) {
 		QueryWrapper<SysMenu> queryWrapper = toQueryWrapper(parentId, menuName, menuType, status, visible, perms,
 				createTimeStart, createTimeEnd);
@@ -77,7 +77,7 @@ public class SysMenuController implements SysMenuApi {
 
 	@Override
 	public List<SysMenuResp> list(Integer parentId, String menuName, Integer orderNum, String menuType,
-										  String status, Integer visible, String perms,
+										  Integer status, Integer visible, String perms,
 										  String createTimeStart, String createTimeEnd) {
 		QueryWrapper<SysMenu> queryWrapper = toQueryWrapper(parentId, menuName, menuType, status, visible, perms,
 				createTimeStart, createTimeEnd);

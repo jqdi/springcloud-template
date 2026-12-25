@@ -44,7 +44,7 @@ public class SysRoleController implements SysRoleApi {
 	@Autowired
 	private SysMenuService sysMenuService;
 
-	private QueryWrapper<SysRole> toQueryWrapper(String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	private QueryWrapper<SysRole> toQueryWrapper(String roleName, String roleKey, Integer roleSort, String dataScope, Integer status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		QueryWrapper<SysRole> queryWrapper = new QueryWrapper<>();
 		if (StringUtils.isNotBlank(roleName)) {
 			queryWrapper.like("role_name", roleName);
@@ -58,7 +58,7 @@ public class SysRoleController implements SysRoleApi {
         if (StringUtils.isNotBlank(dataScope)) {
             queryWrapper.eq("data_scope", dataScope);
         }
-        if (StringUtils.isNotBlank(status)) {
+        if (status != null) {
             queryWrapper.eq("status", status);
         }
 		if (StringUtils.isNotBlank(roleRemark)) {
@@ -80,7 +80,7 @@ public class SysRoleController implements SysRoleApi {
 	}
 
 	@Override
-	public PageResp<SysRoleResp> page(Long current, Long size, String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public PageResp<SysRoleResp> page(Long current, Long size, String roleName, String roleKey, Integer roleSort, String dataScope, Integer status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		QueryWrapper<SysRole> queryWrapper = toQueryWrapper(roleName, roleKey, roleSort, dataScope, status, roleRemark, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
 		long count = sysRoleService.count(queryWrapper);
@@ -93,7 +93,7 @@ public class SysRoleController implements SysRoleApi {
 	}
 
 	@Override
-	public List<SysRoleResp> list(String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public List<SysRoleResp> list(String roleName, String roleKey, Integer roleSort, String dataScope, Integer status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		QueryWrapper<SysRole> queryWrapper = toQueryWrapper(roleName, roleKey, roleSort, dataScope, status, roleRemark, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 
 		queryWrapper.orderByDesc("id");

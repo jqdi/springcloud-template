@@ -26,7 +26,7 @@ public class SysDictTypeController implements SysDictTypeApi {
 	@Autowired
 	private SysDictTypeService sysDictTypeService;
 
-	private QueryWrapper<SysDictType> toQueryWrapper(String dictName, String dictType, String status, String dictRemark) {
+	private QueryWrapper<SysDictType> toQueryWrapper(String dictName, String dictType, Integer status, String dictRemark) {
 		QueryWrapper<SysDictType> queryWrapper = new QueryWrapper<>();
 		if (StringUtils.isNotBlank(dictName)) {
 			queryWrapper.like("dict_name", dictName);
@@ -44,7 +44,7 @@ public class SysDictTypeController implements SysDictTypeApi {
 	}
 
 	@Override
-	public PageResp<SysDictTypeResp> page(Long current, Long size, String dictName, String dictType, String status, String dictRemark) {
+	public PageResp<SysDictTypeResp> page(Long current, Long size, String dictName, String dictType, Integer status, String dictRemark) {
 		QueryWrapper<SysDictType> queryWrapper = toQueryWrapper(dictName, dictType, status, dictRemark);
 
 		long count = sysDictTypeService.count(queryWrapper);
@@ -57,7 +57,7 @@ public class SysDictTypeController implements SysDictTypeApi {
 	}
 
 	@Override
-	public List<SysDictTypeResp> list(String dictName, String dictType, String status, String dictRemark) {
+	public List<SysDictTypeResp> list(String dictName, String dictType, Integer status, String dictRemark) {
 		QueryWrapper<SysDictType> queryWrapper = toQueryWrapper(dictName, dictType, status, dictRemark);
 
 		queryWrapper.orderByDesc("id");

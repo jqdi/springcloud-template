@@ -48,9 +48,9 @@ public class MenuTreeNode {
     private String menuType;
 
     /**
-     * 菜单状态(ON:正常,OFF:停用)
+     * 菜单状态(0:停用,1:启用)
      */
-    private String status;
+    private Integer status;
 
     /**
      * 菜单状态(1:显示,0:隐藏)

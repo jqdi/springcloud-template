@@ -14,6 +14,6 @@ public interface SysMenuMapper extends BaseMapper<SysMenu> {
 
     List<SysMenu> selectByUserId(@Param("userId") Integer userId);
 
-    @Select("select * from sys_menu where status = 'ON' order by parent_id, order_num")
+    @Select("select * from sys_menu where status = 1 order by parent_id, order_num")
     List<SysMenu> selectAllOn();
 }

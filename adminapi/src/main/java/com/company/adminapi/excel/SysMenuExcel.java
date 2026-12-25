@@ -71,10 +71,10 @@ public class SysMenuExcel {
 	private String menuType;
 
 	/**
-	 * 菜单状态(ON:正常,OFF:停用)
+	 * 菜单状态(0:停用,1:启用)
 	 */
-	@ExcelProperty(value = "菜单状态(ON:正常,OFF:停用)")
-	private String status;
+	@ExcelProperty(value = "菜单状态(0:停用,1:启用)")
+	private Integer status;
 
 	/**
 	 * 权限标识

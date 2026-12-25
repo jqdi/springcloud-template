@@ -33,7 +33,7 @@ public class SysDeptController {
 
 	@RequirePermissions("system:sysDept:query")
 	@GetMapping("/page")
-	public PageResp<SysDeptResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, Integer parentId, String parentIds, String name, Integer orderNum, String status) {
+	public PageResp<SysDeptResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, Integer parentId, String parentIds, String name, Integer orderNum, Integer status) {
 		return sysDeptFeign.page(current, size, parentId, parentIds, name, orderNum, status);
 	}
 
@@ -70,7 +70,7 @@ public class SysDeptController {
 	@OperationLog(title = "部门导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
 	@RequirePermissions("system:sysDept:export")
 	@GetMapping("/export")
-	public void export(HttpServletResponse response, Integer parentId, String parentIds, String name, Integer orderNum, String status) {
+	public void export(HttpServletResponse response, Integer parentId, String parentIds, String name, Integer orderNum, Integer status) {
 		List<SysDeptResp> listResp = sysDeptFeign.list(parentId, parentIds, name, orderNum, status);
 		List<SysDeptExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysDeptExcel.class);
 		ExcelUtil.write2httpResponse(response, "部门", SysDeptExcel.class, excelList);

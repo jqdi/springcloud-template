@@ -33,13 +33,13 @@ public class SysRoleController {
 
 	@RequirePermissions("system:sysRole:query")
 	@GetMapping("/page")
-	public PageResp<SysRoleResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public PageResp<SysRoleResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String roleName, String roleKey, Integer roleSort, String dataScope, Integer status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		return sysRoleFeign.page(current, size, roleName, roleKey, roleSort, dataScope, status, roleRemark, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 	}
 
 	@RequirePermissions("system:sysRole:query")
 	@GetMapping("/list")
-	public List<SysRoleResp> list(String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public List<SysRoleResp> list(String roleName, String roleKey, Integer roleSort, String dataScope, Integer status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		return sysRoleFeign.list(roleName, roleKey, roleSort, dataScope, status, roleRemark, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 	}
 
@@ -76,7 +76,7 @@ public class SysRoleController {
 	@OperationLog(title = "角色信息导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
 	@RequirePermissions("system:sysRole:export")
 	@GetMapping("/export")
-	public void export(HttpServletResponse response, String roleName, String roleKey, Integer roleSort, String dataScope, String status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
+	public void export(HttpServletResponse response, String roleName, String roleKey, Integer roleSort, String dataScope, Integer status, String roleRemark, String createTimeStart, String createTimeEnd, String updateTimeStart, String updateTimeEnd) {
 		List<SysRoleResp> listResp = sysRoleFeign.list(roleName, roleKey, roleSort, dataScope, status, roleRemark, createTimeStart, createTimeEnd, updateTimeStart, updateTimeEnd);
 		List<SysRoleExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysRoleExcel.class);
 		ExcelUtil.write2httpResponse(response, "角色信息", SysRoleExcel.class, excelList);

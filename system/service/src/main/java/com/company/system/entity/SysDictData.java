@@ -48,9 +48,9 @@ public class SysDictData extends AuditableModel<SysDictData> {
 	private String isDefault;
 
 	/**
-	 * 状态(ON:正常,OFF:停用)
+	 * 状态(0:停用,1:启用)
 	 */
-	private String status;
+	private Integer status;
 
 	/**
 	 * 字典备注

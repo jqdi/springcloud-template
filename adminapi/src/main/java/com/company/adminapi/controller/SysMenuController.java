@@ -41,7 +41,7 @@ public class SysMenuController {
 	@RequirePermissions("system:sysMenu:query")
 	@GetMapping("/page")
 	public PageResp<SysMenuResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, Integer parentId,
-											  String menuName, String menuType, String status, Integer visible, String perms,
+											  String menuName, String menuType, Integer status, Integer visible, String perms,
 											  String createTimeStart, String createTimeEnd) {
 		return sysMenuFeign.page(current, size, parentId, menuName, menuType, status, visible, perms, createTimeStart, createTimeEnd);
 	}
@@ -49,7 +49,7 @@ public class SysMenuController {
 	@RequirePermissions("system:sysMenu:query")
 	@GetMapping("/tree")
 	public List<SysMenuResp> tree(Integer parentId, String menuName, Integer orderNum, String menuType,
-										  String status, Integer visible, String perms,
+										  Integer status, Integer visible, String perms,
 										  String createTimeStart, String createTimeEnd) {
 		List<SysMenuResp> sysMenuResps = sysMenuFeign.list(parentId, menuName, orderNum, menuType, status, visible, perms,
 				createTimeStart, createTimeEnd);
@@ -91,7 +91,7 @@ public class SysMenuController {
 	@RequirePermissions("system:sysMenu:export")
 	@GetMapping("/export")
 	public void export(HttpServletResponse response, Integer parentId, String menuName, Integer orderNum, String menuType,
-					   String status, Integer visible, String perms, String createTimeStart, String createTimeEnd) {
+					   Integer status, Integer visible, String perms, String createTimeStart, String createTimeEnd) {
 		List<SysMenuResp> listResp = sysMenuFeign.list(parentId, menuName, orderNum, menuType, status, visible, perms,
 				createTimeStart, createTimeEnd);
 		List<SysMenuExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysMenuExcel.class);

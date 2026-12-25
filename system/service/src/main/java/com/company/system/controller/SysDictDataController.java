@@ -30,7 +30,7 @@ public class SysDictDataController implements SysDictDataApi {
 	@Autowired
 	private SysDictDataService sysDictDataService;
 
-	private QueryWrapper<SysDictData> toQueryWrapper(String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, String status, String dictRemark) {
+	private QueryWrapper<SysDictData> toQueryWrapper(String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, Integer status, String dictRemark) {
 		QueryWrapper<SysDictData> queryWrapper = new QueryWrapper<>();
 		if (StringUtils.isNotBlank(dictType)) {
 			queryWrapper.like("dict_type", dictType);
@@ -57,7 +57,7 @@ public class SysDictDataController implements SysDictDataApi {
 	}
 
 	@Override
-	public PageResp<SysDictDataResp> page(Long current, Long size, String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, String status, String dictRemark) {
+	public PageResp<SysDictDataResp> page(Long current, Long size, String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, Integer status, String dictRemark) {
 		QueryWrapper<SysDictData> queryWrapper = toQueryWrapper(dictType, dictCode, dictValue, dictSort, isDefault, status, dictRemark);
 
 		long count = sysDictDataService.count(queryWrapper);
@@ -70,7 +70,7 @@ public class SysDictDataController implements SysDictDataApi {
 	}
 
 	@Override
-	public List<SysDictDataResp> list(String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, String status, String dictRemark) {
+	public List<SysDictDataResp> list(String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, Integer status, String dictRemark) {
 		QueryWrapper<SysDictData> queryWrapper = toQueryWrapper(dictType, dictCode, dictValue, dictSort, isDefault, status, dictRemark);
 
 		queryWrapper.orderByDesc("id");

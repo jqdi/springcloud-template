@@ -14,10 +14,10 @@ import java.util.List;
 public interface SysDictTypeApi {
 
 	@GetMapping("/page")
-	PageResp<SysDictTypeResp> page(@RequestParam(value = "current") Long current, @RequestParam(value = "size") Long size, @RequestParam(value = "dictName", required = false) String dictName, @RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "status", required = false) String status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
+	PageResp<SysDictTypeResp> page(@RequestParam(value = "current") Long current, @RequestParam(value = "size") Long size, @RequestParam(value = "dictName", required = false) String dictName, @RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "status", required = false) Integer status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
 
 	@GetMapping("/list")
-	List<SysDictTypeResp> list(@RequestParam(value = "dictName", required = false) String dictName, @RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "status", required = false) String status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
+	List<SysDictTypeResp> list(@RequestParam(value = "dictName", required = false) String dictName, @RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "status", required = false) Integer status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
 
 	@GetMapping("/query")
 	SysDictTypeResp query(@RequestParam("id") Integer id);

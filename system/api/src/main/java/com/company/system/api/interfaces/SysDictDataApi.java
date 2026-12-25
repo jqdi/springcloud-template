@@ -15,10 +15,10 @@ import java.util.Map;
 public interface SysDictDataApi {
 
 	@GetMapping("/page")
-	PageResp<SysDictDataResp> page(@RequestParam(value = "current") Long current, @RequestParam(value = "size") Long size, @RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "dictCode", required = false) String dictCode, @RequestParam(value = "dictValue", required = false) String dictValue, @RequestParam(value = "dictSort", required = false) Integer dictSort, @RequestParam(value = "isDefault", required = false) String isDefault, @RequestParam(value = "status", required = false) String status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
+	PageResp<SysDictDataResp> page(@RequestParam(value = "current") Long current, @RequestParam(value = "size") Long size, @RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "dictCode", required = false) String dictCode, @RequestParam(value = "dictValue", required = false) String dictValue, @RequestParam(value = "dictSort", required = false) Integer dictSort, @RequestParam(value = "isDefault", required = false) String isDefault, @RequestParam(value = "status", required = false) Integer status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
 
 	@GetMapping("/list")
-	List<SysDictDataResp> list(@RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "dictCode", required = false) String dictCode, @RequestParam(value = "dictValue", required = false) String dictValue, @RequestParam(value = "dictSort", required = false) Integer dictSort, @RequestParam(value = "isDefault", required = false) String isDefault, @RequestParam(value = "status", required = false) String status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
+	List<SysDictDataResp> list(@RequestParam(value = "dictType", required = false) String dictType, @RequestParam(value = "dictCode", required = false) String dictCode, @RequestParam(value = "dictValue", required = false) String dictValue, @RequestParam(value = "dictSort", required = false) Integer dictSort, @RequestParam(value = "isDefault", required = false) String isDefault, @RequestParam(value = "status", required = false) Integer status, @RequestParam(value = "dictRemark", required = false) String dictRemark);
 
 	@GetMapping("/query")
 	SysDictDataResp query(@RequestParam("id") Integer id);

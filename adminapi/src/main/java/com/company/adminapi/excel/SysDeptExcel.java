@@ -47,10 +47,10 @@ public class SysDeptExcel {
 	private Integer orderNum;
 
 	/**
-	 * 部门状态(ON:正常,OFF:停用)
+	 * 部门状态(0:停用,1:启用)
 	 */
-	@ExcelProperty(value = "部门状态(ON:正常,OFF:停用)")
-	private String status;
+	@ExcelProperty(value = "部门状态(0:停用,1:启用)")
+	private Integer status;
 
 	/**
 	 * 备注

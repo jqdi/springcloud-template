@@ -43,9 +43,9 @@ public class SysRole extends AuditableModel<SysRole> {
 	private String dataScope;
 
 	/**
-	 * 角色状态(ON:正常,OFF:停用)
+	 * 角色状态(0:停用,1:启用)
 	 */
-	private String status;
+	private Integer status;
 
 	/**
 	 * 角色备注

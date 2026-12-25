@@ -31,7 +31,7 @@ public class SysDictTypeController {
 
 	@RequirePermissions("system:sysDictType:query")
 	@GetMapping("/page")
-	public PageResp<SysDictTypeResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String dictName, String dictType, String status, String dictRemark) {
+	public PageResp<SysDictTypeResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String dictName, String dictType, Integer status, String dictRemark) {
 		return sysDictTypeFeign.page(current, size, dictName, dictType, status, dictRemark);
 	}
 
@@ -68,7 +68,7 @@ public class SysDictTypeController {
 	@OperationLog(title = "字典类型导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
 	@RequirePermissions("system:sysDictType:export")
 	@GetMapping("/export")
-	public void export(HttpServletResponse response, String dictName, String dictType, String status, String dictRemark) {
+	public void export(HttpServletResponse response, String dictName, String dictType, Integer status, String dictRemark) {
 		List<SysDictTypeResp> listResp = sysDictTypeFeign.list(dictName, dictType, status, dictRemark);
 		List<SysDictTypeExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysDictTypeExcel.class);
 		ExcelUtil.write2httpResponse(response, "字典类型", SysDictTypeExcel.class, excelList);

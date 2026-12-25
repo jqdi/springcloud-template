@@ -53,10 +53,10 @@ public class SysDictDataExcel {
 	private String isDefault;
 
 	/**
-	 * 状态(ON:正常,OFF:停用)
+	 * 状态(0:停用,1:启用)
 	 */
-	@ExcelProperty(value = "状态(ON:正常,OFF:停用)")
-	private String status;
+	@ExcelProperty(value = "状态(0:停用,1:启用)")
+	private Integer status;
 
 	/**
 	 * 字典备注

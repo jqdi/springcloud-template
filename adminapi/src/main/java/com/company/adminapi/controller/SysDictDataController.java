@@ -33,7 +33,7 @@ public class SysDictDataController {
 
 	@RequirePermissions("system:sysDictData:query")
 	@GetMapping("/page")
-	public PageResp<SysDictDataResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, String status, String dictRemark) {
+	public PageResp<SysDictDataResp> page(@NotNull @Min(value = 1) Long current, @NotNull Long size, String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, Integer status, String dictRemark) {
 		return sysDictDataFeign.page(current, size, dictType, dictCode, dictValue, dictSort, isDefault, status, dictRemark);
 	}
 
@@ -70,7 +70,7 @@ public class SysDictDataController {
 	@OperationLog(title = "字典数据导出", businessType = BusinessType.EXPORT, isSaveResponseData = false)
 	@RequirePermissions("system:sysDictData:export")
 	@GetMapping("/export")
-	public void export(HttpServletResponse response, String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, String status, String dictRemark) {
+	public void export(HttpServletResponse response, String dictType, String dictCode, String dictValue, Integer dictSort, String isDefault, Integer status, String dictRemark) {
 		List<SysDictDataResp> listResp = sysDictDataFeign.list(dictType, dictCode, dictValue, dictSort, isDefault, status, dictRemark);
 		List<SysDictDataExcel> excelList = PropertyUtils.copyArrayProperties(listResp, SysDictDataExcel.class);
 		ExcelUtil.write2httpResponse(response, "字典数据", SysDictDataExcel.class, excelList);
