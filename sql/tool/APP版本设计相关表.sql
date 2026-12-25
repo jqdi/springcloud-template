@@ -14,10 +14,10 @@ CREATE TABLE `app_info` (
   UNIQUE KEY `uniq_appcode` (`app_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='APP信息';
 
-INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 'jd_android', '京东', 'Android', 'http://image.aa.com/jd_logo.jpg', '', '2025-06-11 20:57:04', 0, '2025-06-11 21:02:29', 0);
-INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 'jd_ios', '京东', 'iOS', 'http://image.aa.com/jd_logo.jpg', '', '2025-06-11 20:58:17', 0, '2025-06-11 21:02:29', 0);
-INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'taobao_android', '淘宝', 'Android', 'http://image.aa.com/taobao_logo.jpg', '', '2025-06-11 20:58:17', 0, '2025-06-11 21:02:29', 0);
-INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'taobao_ios', '淘宝', 'iOS', 'http://image.aa.com/taobao_logo.jpg', '', '2025-06-11 20:58:17', 0, '2025-06-11 21:02:29', 0);
+INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 'jd_android', '京东', 'Android', 'http://image.aa.com/jd_logo.jpg', '', now(), 1, now(), 1);
+INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 'jd_ios', '京东', 'iOS', 'http://image.aa.com/jd_logo.jpg', '', now(), 1, now(), 1);
+INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'taobao_android', '淘宝', 'Android', 'http://image.aa.com/taobao_logo.jpg', '', now(), 1, now(), 1);
+INSERT INTO `app_info` (`id`, `app_code`, `app_name`, `platform`, `logo`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'taobao_ios', '淘宝', 'iOS', 'http://image.aa.com/taobao_logo.jpg', '', now(), 1, now(), 1);
 
 CREATE TABLE `app_version` (
   `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
@@ -40,7 +40,7 @@ CREATE TABLE `app_version` (
   KEY `idx_appcode_releasetime` (`app_code`,`release_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='APP版本';
 
-INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 'jd_android', '1.0.0', '1.0.0', '2025-06-11 21:00:20', 'https://dw.jd.com/jd_andriod_1.0.0.apk', '第一版', '', '2025-06-11 21:00:20', 0, '2025-06-11 21:01:42', 0);
-INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 'jd_android', '1.0.1', '1.0.0', '2025-06-11 21:00:20', 'https://dw.jd.com/jd_andriod_1.0.1.apk', '修复了用户体验', '', '2025-06-11 21:00:20', 0, '2025-06-11 21:01:42', 0);
-INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'taobao_android', '1.0.0', '1.0.0', '2025-06-11 21:00:20', 'https://dw.jd.com/taobao_andriod_1.0.1.apk', '第一版', '', '2025-06-11 21:00:20', 0, '2025-06-11 21:01:42', 0);
-INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'jd_android', '1.0.2', '1.0.1', '2025-06-11 21:00:20', 'https://dw.jd.com/jd_andriod_1.0.2.apk', '修复了1.0.0中的重大bug，不再支持1.0.0版本', '', '2025-06-11 21:00:20', 0, '2025-06-12 10:15:37', 0);
+INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 'jd_android', '1.0.0', '1.0.0', '2025-06-11 21:00:20', 'https://dw.jd.com/jd_andriod_1.0.0.apk', '第一版', '', now(), 1, now(), 1);
+INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 'jd_android', '1.0.1', '1.0.0', '2025-06-11 21:00:20', 'https://dw.jd.com/jd_andriod_1.0.1.apk', '修复了用户体验', '', now(), 1, now(), 1);
+INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'taobao_android', '1.0.0', '1.0.0', '2025-06-11 21:00:20', 'https://dw.jd.com/taobao_andriod_1.0.1.apk', '第一版', '', now(), 1, now(), 1);
+INSERT INTO `app_version` (`id`, `app_code`, `version`, `min_supported_version`, `release_time`, `download_url`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'jd_android', '1.0.2', '1.0.1', '2025-06-11 21:00:20', 'https://dw.jd.com/jd_andriod_1.0.2.apk', '修复了1.0.0中的重大bug，不再支持1.0.0版本', '', now(), 1, now(), 1);

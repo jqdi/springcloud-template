@@ -1,6 +1,7 @@
 package com.company.framework.i18n;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.context.MessageSource;
@@ -31,7 +32,7 @@ public class I18nAutoConfiguration {
      * 简化MessageSource的API调用，避免重复传Locale
      */
     @Bean
-    @ConditionalOnBean(MessageSource.class)
+    @ConditionalOnMissingBean
     public MessageSourceAccessor messageSourceAccessor(MessageSource messageSource) {
         return new MessageSourceAccessor(messageSource);
     }
@@ -41,6 +42,7 @@ public class I18nAutoConfiguration {
      */
 //    @Bean
     @ConditionalOnBean(MessageSourceResolver.class)
+    @ConditionalOnMissingBean
     public MessageSourceAccessor messageSourceAccessorBak(MessageSource messageSource, MessageSourceResolver messageSourceResolver,
         CacheManager cacheManager) {
         Cache cache = cacheManager.getCache(CACHE_NAME);

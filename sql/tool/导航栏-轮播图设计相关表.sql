@@ -15,13 +15,13 @@ CREATE TABLE `banner_show_condition` (
 
 -- 测试数据
 INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 'banner-SenceCondition', '场景', 0, '参数：sences(mini_home:首页,takeout_index:外卖首页)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'banner-PushAreaCondition', '推送地区', 0, '参数：cityCodes', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'banner-PushPlatformCondition', '推送平台', 0, '参数：platforms(0:小程序·安卓, 1:小程序·IOS, 2:APP·安卓, 3:APP·IOS)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (5, 'banner-SourceCondition', '来源渠道', 0, '参数：sources', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (6, 'banner-SpecifyUserCondition', '指定用户', 0, '参数：appUserIds', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (7, 'banner-LoginedCondition', '已登录用户', 0, '', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (8, 'banner-TimeRangeCondition', '指定时间段', 0, '参数：beginTime，endTime(格式HH-MM-SS)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (11, 'banner-WeekDayCondition', '指定星期几', 0, '参数：weekDays(1表示周日，2表示周一)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'banner-PushAreaCondition', '推送地区', 0, '参数：cityCodes', now(), 1, now(), 1);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'banner-PushPlatformCondition', '推送平台', 0, '参数：platforms(0:小程序·安卓, 1:小程序·IOS, 2:APP·安卓, 3:APP·IOS)', now(), 1, now(), 1);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (5, 'banner-SourceCondition', '来源渠道', 0, '参数：sources', now(), 1, now(), 1);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (6, 'banner-SpecifyUserCondition', '指定用户', 0, '参数：appUserIds', now(), 1, now(), 1);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (7, 'banner-LoginedCondition', '已登录用户', 0, '', now(), 1, now(), 1);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (8, 'banner-TimeRangeCondition', '指定时间段', 0, '参数：beginTime，endTime(格式HH-MM-SS)', now(), 1, now(), 1);
+INSERT INTO `banner_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (11, 'banner-WeekDayCondition', '指定星期几', 0, '参数：weekDays(1表示周日，2表示周一)', now(), 1, now(), 1);
 
 
 DROP TABLE IF EXISTS `banner`;

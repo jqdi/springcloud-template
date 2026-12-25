@@ -14,7 +14,7 @@ CREATE TABLE `common_i18n` (
   UNIQUE KEY `uniq_businessid_businesstype_locale` (`business_id`,`business_type`,`locale`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='通用国际化';
 
-INSERT INTO `common_i18n` (`id`, `business_id`, `business_type`, `locale`, `i18n_text`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'banner.title', 'en-US', 'Banner-Common', '', '2026-02-11 17:47:56', 1, '2026-02-11 17:50:14', 1);
+INSERT INTO `common_i18n` (`id`, `business_id`, `business_type`, `locale`, `i18n_text`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'banner.title', 'en-US', 'Banner-Common', '', now(), 1, now(), 1);
 
 
 -- 根据业务分表存储的国际化翻译
@@ -35,7 +35,7 @@ CREATE TABLE `banner_i18n` (
 
 -- 测试数据
 INSERT INTO `banner_i18n` (`id`, `banner_id`, `locale`, `title`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'zh-CN', '轮播图', '', '2026-02-11 17:47:56', 1, '2026-02-11 17:50:14', 1);
-INSERT INTO `banner_i18n` (`id`, `banner_id`, `locale`, `title`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 1, 'en-US', 'Banner', '', '2026-02-11 17:47:56', 1, '2026-02-11 17:50:14', 1);
+INSERT INTO `banner_i18n` (`id`, `banner_id`, `locale`, `title`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 1, 'en-US', 'Banner', '', now(), 1, now(), 1);
 
 -- app_version国际化翻译表
 CREATE TABLE `app_version_i18n` (
@@ -52,5 +52,5 @@ CREATE TABLE `app_version_i18n` (
   UNIQUE KEY `uniq_appversionid_locale` (`app_version_id`,`locale`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='APP版本-国际化';
 
-INSERT INTO `app_version_i18n` (`id`, `app_version_id`, `locale`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 4, 'en-US', 'Major bugs in version 1.0.0 have been fixed, and version 1.0.0 is no longer supported', '', '2026-02-11 17:47:56', 1, '2026-02-11 17:50:14', 1);
+INSERT INTO `app_version_i18n` (`id`, `app_version_id`, `locale`, `release_notes`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 4, 'en-US', 'Major bugs in version 1.0.0 have been fixed, and version 1.0.0 is no longer supported', '', now(), 1, now(), 1);
 

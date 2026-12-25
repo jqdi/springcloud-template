@@ -12,7 +12,7 @@ CREATE TABLE `user_info` (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
 
-INSERT INTO `user_info` (`id`, `nickname`, `avatar`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, '管理员', 'https://vue.ruoyi.vip/static/img/profile.473f5971.jpg', NULL, '2026-12-19 18:46:18', 1, '2026-12-19 18:47:12', 1);
+INSERT INTO `user_info` (`id`, `nickname`, `avatar`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, '管理员', 'https://vue.ruoyi.vip/static/img/profile.473f5971.jpg', NULL, now(), 1, now(), 1);
 
 DROP TABLE IF EXISTS `user_oauth`;
 CREATE TABLE `user_oauth` (
@@ -32,7 +32,7 @@ CREATE TABLE `user_oauth` (
   UNIQUE KEY `uniq_identifier_it` (`identifier`,`identity_type`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='用户认证表';
 
-INSERT INTO `user_oauth` (`id`, `user_id`, `identity_type`, `identifier`, `certificate`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'username', 'admin', '', NULL, '2026-01-17 14:49:26', 1, '2026-12-19 18:52:11', 1);
+INSERT INTO `user_oauth` (`id`, `user_id`, `identity_type`, `identifier`, `certificate`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'username', 'admin', '', NULL, now(), 1, now(), 1);
 
 DROP TABLE IF EXISTS `user_client`;
 CREATE TABLE `user_client` (
@@ -49,7 +49,7 @@ CREATE TABLE `user_client` (
   UNIQUE KEY `uniq_ui_ct` (`user_id`,`client_type`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='用户客户端表';
 
-INSERT INTO `user_client` (`id`, `user_id`, `client_type`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'MANAGE', '', '2026-12-19 18:07:13', 1, '2026-12-19 18:52:24', 1);
+INSERT INTO `user_client` (`id`, `user_id`, `client_type`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'MANAGE', '', now(), 1, now(), 1);
 
 DROP TABLE IF EXISTS `user_password`;
 CREATE TABLE `user_password`  (
@@ -68,7 +68,7 @@ CREATE TABLE `user_password`  (
   INDEX `idx_userid`(`user_id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COMMENT = '用户密码表';
 
-INSERT INTO `user_password` (`id`, `user_id`, `password`, `expire_time`, `expire_login_times`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'e10adc3949ba59abbe56e057f20f883e', '9999-12-31 23:59:59', 0, '', '2026-12-19 18:39:35', 1, '2026-12-19 18:49:38', 1);
+INSERT INTO `user_password` (`id`, `user_id`, `password`, `expire_time`, `expire_login_times`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'e10adc3949ba59abbe56e057f20f883e', '9999-12-31 23:59:59', 0, '密码:123456', now(), 1, now(), 1);
 
 DROP TABLE IF EXISTS `login_record`;
 CREATE TABLE `login_record`  (

@@ -15,13 +15,13 @@ CREATE TABLE `nav_item_show_condition` (
 
 -- 测试数据
 INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 'nav-SenceCondition', '场景', 0, '参数：sences(mini_home:首页,takeout_index:外卖首页)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'nav-PushAreaCondition', '推送地区', 0, '参数：cityCodes', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'nav-PushPlatformCondition', '推送平台', 0, '参数：platforms(0:小程序·安卓, 1:小程序·IOS, 2:APP·安卓, 3:APP·IOS)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (5, 'nav-SourceCondition', '来源渠道', 0, '参数：sources', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (6, 'nav-SpecifyUserCondition', '指定用户', 0, '参数：appUserIds', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (7, 'nav-LoginedCondition', '已登录用户', 0, '', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (8, 'nav-TimeRangeCondition', '指定时间段', 0, '参数：beginTime，endTime(格式HH-MM-SS)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
-INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (11, 'nav-WeekDayCondition', '指定星期几', 0, '参数：weekDays(1表示周日，2表示周一)', '2023-09-21 11:52:34', 0, '2023-09-21 11:52:42', 0);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 'nav-PushAreaCondition', '推送地区', 0, '参数：cityCodes', now(), 1, now(), 1);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (4, 'nav-PushPlatformCondition', '推送平台', 0, '参数：platforms(0:小程序·安卓, 1:小程序·IOS, 2:APP·安卓, 3:APP·IOS)', now(), 1, now(), 1);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (5, 'nav-SourceCondition', '来源渠道', 0, '参数：sources', now(), 1, now(), 1);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (6, 'nav-SpecifyUserCondition', '指定用户', 0, '参数：appUserIds', now(), 1, now(), 1);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (7, 'nav-LoginedCondition', '已登录用户', 0, '', now(), 1, now(), 1);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (8, 'nav-TimeRangeCondition', '指定时间段', 0, '参数：beginTime，endTime(格式HH-MM-SS)', now(), 1, now(), 1);
+INSERT INTO `nav_item_show_condition` (`id`, `bean_name`, `description`, `sort`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (11, 'nav-WeekDayCondition', '指定星期几', 0, '参数：weekDays(1表示周日，2表示周一)', now(), 1, now(), 1);
 
 
 DROP TABLE IF EXISTS `nav_item`;
@@ -49,8 +49,8 @@ CREATE TABLE `nav_item` (
 
 -- 测试数据
 INSERT INTO `nav_item` (`id`, `begin_time`, `end_time`, `status`, `position`, `priority`, `title`, `logo`, `type`, `value`, `attach_json`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, '2024-03-26 15:35:22', '2025-03-26 15:35:21', 'on', 1, 9, '测试1', 'http://www.soiadsa.com/iamge/aaa.jpg', 'redirect_mini', '/pagesLocalcityfastfood/goupfoodonlineactivity/webview?fullPath=%2FcircleReward%3FactivityId%3D99', '{\"tagValue\":\"111\",\"aaa\":133}', '', '2024-03-26 15:35:22', 0, '2024-03-26 15:46:55', 0);
-INSERT INTO `nav_item` (`id`, `begin_time`, `end_time`, `status`, `position`, `priority`, `title`, `logo`, `type`, `value`, `attach_json`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, '2024-03-26 15:35:22', '2025-03-26 15:35:21', 'on', 1, 11, '测试2', 'http://www.soiadsa.com/iamge/aaa.jpg', 'redirect_other_mini', 'wx3c82b96ef51cda47|?VerseId=10003&Channel=mypay&OutUid={userId}|trial', '{}', '', '2024-03-26 15:35:22', 0, '2024-03-27 10:08:41', 0);
-INSERT INTO `nav_item` (`id`, `begin_time`, `end_time`, `status`, `position`, `priority`, `title`, `logo`, `type`, `value`, `attach_json`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, '2024-03-26 15:35:22', '2025-03-26 15:35:21', 'on', 99, 0, '榜单-{bdgoods.name}', '{bdgoods.image}', 'redirect_mini', '/pagesLocalcityfastfood/aaaa?productCode={bdgoods.code}', '{}', '', '2024-03-26 15:35:22', 0, '2024-03-27 10:06:14', 0);
+INSERT INTO `nav_item` (`id`, `begin_time`, `end_time`, `status`, `position`, `priority`, `title`, `logo`, `type`, `value`, `attach_json`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, '2024-03-26 15:35:22', '2025-03-26 15:35:21', 'on', 1, 11, '测试2', 'http://www.soiadsa.com/iamge/aaa.jpg', 'redirect_other_mini', 'wx3c82b96ef51cda47|?VerseId=10003&Channel=mypay&OutUid={userId}|trial', '{}', '', now(), 1, now(), 1);
+INSERT INTO `nav_item` (`id`, `begin_time`, `end_time`, `status`, `position`, `priority`, `title`, `logo`, `type`, `value`, `attach_json`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, '2024-03-26 15:35:22', '2025-03-26 15:35:21', 'on', 99, 0, '榜单-{bdgoods.name}', '{bdgoods.image}', 'redirect_mini', '/pagesLocalcityfastfood/aaaa?productCode={bdgoods.code}', '{}', '', now(), 1, now(), 1);
 
 
 DROP TABLE IF EXISTS `nav_item_condition`;
@@ -71,6 +71,6 @@ CREATE TABLE `nav_item_condition` (
 
 -- 测试数据
 INSERT INTO `nav_item_condition` (`id`, `nav_item_id`, `show_condition`, `show_condition_value`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (1, 1, 'nav-SenceCondition', '{\"sences\":\"a\"}', '', '2024-03-26 15:36:32', 0, '2024-03-26 15:37:10', 0);
-INSERT INTO `nav_item_condition` (`id`, `nav_item_id`, `show_condition`, `show_condition_value`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 2, 'nav-SenceCondition', '{\"sences\":\"a\"}', '', '2024-03-26 15:36:32', 0, '2024-03-26 15:39:56', 0);
-INSERT INTO `nav_item_condition` (`id`, `nav_item_id`, `show_condition`, `show_condition_value`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 3, 'nav-SenceCondition', '{\"sences\":\"a\"}', '', '2024-03-26 15:36:32', 0, '2024-03-26 15:39:56', 0);
+INSERT INTO `nav_item_condition` (`id`, `nav_item_id`, `show_condition`, `show_condition_value`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (2, 2, 'nav-SenceCondition', '{\"sences\":\"a\"}', '', now(), 1, now(), 1);
+INSERT INTO `nav_item_condition` (`id`, `nav_item_id`, `show_condition`, `show_condition_value`, `remark`, `create_time`, `create_by`, `update_time`, `update_by`) VALUES (3, 3, 'nav-SenceCondition', '{\"sences\":\"a\"}', '', now(), 1, now(), 1);
 
